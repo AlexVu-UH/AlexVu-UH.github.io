@@ -196,3 +196,9 @@ dialog.proj::backdrop{background:rgba(5,8,16,.8);backdrop-filter:blur(4px);-webk
 .gallery figure:only-child img{max-height:min(62dvh,34rem)}
 
 .card.wide .media img[src*="basketball-inside"]{object-position:50% 60%}
+
+/* ---- Card slideshows ----------------------------------------------------- */
+.card .media.slides img{opacity:0;transition:opacity .9s ease}
+.card .media.slides img.on{opacity:1}
+.card .media.slides img[src*="basketball-finished"],.card .media.slides img[src*="basketball-cabinet"]{object-position:50% 45%}
+@media (prefers-reduced-motion:reduce){.card .media.slides img{transition:none}}

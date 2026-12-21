@@ -45,7 +45,7 @@
           <a class="btn" href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a>
         </div>
-        <p class="open-line"><span class="chip open">Open to internships and co-ops</span></p>
+        <p class="open-line"></p>
       </div>
 
     </div>
@@ -97,7 +97,7 @@
             </svg>
           </div>
           <div class="body">
-            <div class="meta"><span class="chip done">Design complete</span><span>Summer 2026</span></div>
+            <div class="meta"><span>Summer 2026</span></div>
             <h3><button type="button" class="open" data-open="d-buck">12 V to 5 V power supply board</button></h3>
             <p class="desc">A small board that turns 12 volts into a steady 5 volts, like the power circuit inside a phone charger. I designed it on paper and checked it in simulation.</p>
             <div class="tags"><span class="chip">Power electronics</span><span class="chip">KiCad</span><span class="chip">LTspice</span></div>
@@ -105,11 +105,13 @@
           </div>
         </article>
         <article class="card">
-          <div class="media">
-            <img src="/assets/media/breaker-build-main-board.jpg" alt="Breadboard with many colored jumper wires, resistors and chips, the main circuit of the electronic circuit breaker" decoding="async">
+          <div class="media slides" data-slides>
+            <img src="/assets/media/breaker-build-main-board.jpg" alt="The main breadboard circuit of the electronic circuit breaker" class="on" decoding="async">
+            <img src="/assets/media/breaker-build-both-boards.jpg" alt="Two breadboards: the main circuit above and a smaller one with two LEDs below" aria-hidden="true" class="" decoding="async">
+            <img src="/assets/media/breaker-build-indicator-board.jpg" alt="The second breadboard with a green LED, a red LED and one chip" aria-hidden="true" class="" decoding="async">
           </div>
           <div class="body">
-            <div class="meta"><span class="chip done">Complete</span><span>Fall 2026 · group project</span></div>
+            <div class="meta"><span>Fall 2026 · group project</span></div>
             <h3><button type="button" class="open" data-open="d-breaker">Electronic circuit breaker</button></h3>
             <p class="desc">A breaker with no moving parts. It watches the current going to a load and switches it off when the current gets too high: slowly for a small overload, right away for a big one.</p>
             <div class="tags"><span class="chip">Protection</span><span class="chip">Op-amps</span><span class="chip">Group project</span></div>
@@ -128,7 +130,7 @@
             </svg>
           </div>
           <div class="body">
-            <div class="meta"><span class="chip done">Firmware complete</span><span>Winter 2026</span></div>
+            <div class="meta"><span>Winter 2026</span></div>
             <h3><button type="button" class="open" data-open="d-relay">Motor protection relay</button></h3>
             <p class="desc">Firmware for a small controller that watches a motor's current and shuts the motor off if it is overloaded. A mild overload takes a second or two to trip, and a severe one trips in a fraction of a second.</p>
             <div class="tags"><span class="chip">Protection</span><span class="chip">Embedded</span><span class="chip">Assembly</span></div>
@@ -146,7 +148,7 @@
             </svg>
           </div>
           <div class="body">
-            <div class="meta"><span class="chip done">Complete</span><span>Spring 2026</span></div>
+            <div class="meta"><span>Spring 2026</span></div>
             <h3><button type="button" class="open" data-open="d-opamp">Op-amp filter</button></h3>
             <p class="desc">A circuit built around an LM741 chip that boosts higher-pitched signals and holds back low ones. I tested it with signals from 500 Hz to 500 kHz and recorded how strong and how delayed the output was.</p>
             <div class="tags"><span class="chip">Op-amps</span><span class="chip">Lab testing</span><span class="chip">LM741</span></div>
@@ -154,11 +156,13 @@
           </div>
         </article>
         <article class="card wide">
-          <div class="media">
-            <img src="/assets/media/basketball-inside.jpg" alt="Inside the basketball game: a red LaunchPad board and a breadboard with a row of score LEDs, two push buttons and a buzzer, with the hoop and servo above and wooden skewers across the box" decoding="async">
+          <div class="media slides" data-slides>
+            <img src="/assets/media/basketball-inside.jpg" alt="Inside the basketball game: a LaunchPad board and a breadboard with score LEDs, buttons and a buzzer, with the hoop and servo above" class="on" decoding="async">
+            <img src="/assets/media/basketball-finished.jpg" alt="The finished basketball game cabinet covered in printed photos, with the score LEDs on a breadboard at the side" aria-hidden="true" class="" decoding="async">
+            <img src="/assets/media/basketball-cabinet.jpg" alt="The basketball game cabinet: a snack box with a small hoop and backboard at the back" aria-hidden="true" class="" decoding="async">
           </div>
           <div class="body">
-            <div class="meta"><span class="chip done">Complete</span><span>Fall 2026 · team project</span></div>
+            <div class="meta"><span>Fall 2026 · team project</span></div>
             <h3><button type="button" class="open" data-open="d-basketball">Basketball arcade game</button></h3>
             <p class="desc">A tabletop basketball game run by a microcontroller programmed in assembly. A sensor spots each made basket, a moving defender makes shots harder, and the score lights up in binary.</p>
             <div class="tags"><span class="chip">Microcontroller</span><span class="chip">ARM assembly</span><span class="chip">Sensors</span></div>
@@ -170,7 +174,7 @@
             <video src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted loop playsinline preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
           </div>
           <div class="body">
-            <div class="meta"><span class="chip done">Complete</span><span>Spring 2026</span></div>
+            <div class="meta"><span>Spring 2026</span></div>
             <h3><button type="button" class="open" data-open="d-traffic">Traffic light controller</button></h3>
             <p class="desc">Two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.</p>
             <div class="tags"><span class="chip">Digital logic</span><span class="chip">Breadboard</span><span class="chip">Boolean algebra</span></div>
@@ -253,7 +257,7 @@
               </g>
             </svg></div>
     <div class="d-body">
-      <div class="meta"><span class="chip done">Design complete</span><span>Summer 2026</span></div>
+      <div class="meta"><span>Summer 2026</span></div>
       <h2 id="d-buck-h">12 V to 5 V power supply board</h2>
       <h3>About this project</h3>
       <p>Most electronics need a steady voltage that is different from the supply they are given. This board takes 12 volts in and gives 5 volts out using a switching regulator chip, which wastes much less energy as heat than a simple linear regulator.</p>
@@ -271,7 +275,7 @@
     <div class="d-media"><div class="gallery" tabindex="0" aria-label="Photos of the build, scroll sideways"><figure><img src="/assets/media/breaker-build-both-boards.jpg" alt="Two breadboards stacked on a table: a dense main circuit above and a smaller one with two LEDs below, joined by long jumper wires" loading="lazy" decoding="async"><figcaption>The full build: the main circuit on top, a second board below.</figcaption></figure><figure><img src="/assets/media/breaker-build-main-board.jpg" alt="Breadboard with many colored jumper wires, resistors and chips, the main circuit of the electronic circuit breaker" loading="lazy" decoding="async"><figcaption>The main circuit up close.</figcaption></figure><figure><img src="/assets/media/breaker-build-indicator-board.jpg" alt="A second breadboard with a green LED, a red LED, resistors and one chip, wired to the main board" loading="lazy" decoding="async"><figcaption>The second board, with a green and a red LED.</figcaption></figure></div>
     </div>
     <div class="d-body">
-      <div class="meta"><span class="chip done">Complete</span><span>Fall 2026 · group project</span></div>
+      <div class="meta"><span>Fall 2026 · group project</span></div>
       <h2 id="d-breaker-h">Electronic circuit breaker</h2>
       <h3>About this project</h3>
       <p>A household breaker cuts power with a spring and a magnet. This one uses a transistor as the switch and a few op-amp chips to decide when to cut power, so nothing moves. A small overload trips it after a delay that gets shorter as the overload gets bigger, and a large surge trips it immediately. It runs from 12 volts, and the trip level can be set anywhere from 50 to 150 milliamps.</p>
@@ -295,7 +299,7 @@
               <g fill="var(--muted)" font-size="19"><text x="70" y="44">Time before shut-off</text><text x="590" y="326" text-anchor="end">Size of overload</text><text x="140" y="160" fill="var(--ink)">Mild: takes longer</text><text x="380" y="262" fill="var(--ink)">Severe: almost at once</text></g>
             </svg></div>
     <div class="d-body">
-      <div class="meta"><span class="chip done">Firmware complete</span><span>Winter 2026</span></div>
+      <div class="meta"><span>Winter 2026</span></div>
       <h2 id="d-relay-h">Motor protection relay</h2>
       <h3>About this project</h3>
       <p>A motor can be damaged if it draws too much current for too long, but it also draws extra current for a moment when it starts. A protection relay has to tell the two apart: it waits longer on a mild overload and acts almost at once on a severe one.</p>
@@ -318,7 +322,7 @@
               <g fill="var(--muted)" font-size="19"><text x="70" y="44">Signal strength</text><text x="590" y="330" text-anchor="end">Frequency</text><text x="72" y="330">Low: held back</text><text x="235" y="92" fill="var(--ink)">Middle: boosted</text><text x="395" y="232">High: fades out</text></g>
             </svg></div>
     <div class="d-body">
-      <div class="meta"><span class="chip done">Complete</span><span>Spring 2026</span></div>
+      <div class="meta"><span>Spring 2026</span></div>
       <h2 id="d-opamp-h">Op-amp filter</h2>
       <h3>About this project</h3>
       <p>An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones. I designed this one for a gain of about 6.7 times with a corner near 10.6 kHz, which is the point where it starts letting signals through.</p>
@@ -336,7 +340,7 @@
     <div class="d-media"><div class="gallery" tabindex="0" aria-label="Photos of the game, scroll sideways"><figure><img src="/assets/media/basketball-inside.jpg" alt="Inside the basketball game: a red LaunchPad board and a breadboard with a row of score LEDs, two push buttons and a buzzer, with the hoop and servo above and wooden skewers across the box" loading="lazy" decoding="async"><figcaption>Inside the game: the LaunchPad board, the breadboard with the score LEDs, buttons and buzzer, and the servo above the hoop.</figcaption></figure><figure><img src="/assets/media/basketball-cabinet.jpg" alt="The basketball game cabinet: a cardboard snack box angled toward the player, with a small hoop and backboard at the back" loading="lazy" decoding="async"><figcaption>The game cabinet, built from a snack box with the hoop at the back.</figcaption></figure><figure><img src="/assets/media/basketball-finished.jpg" alt="The finished basketball game from the side: the cabinet covered in printed photos, with the hoop, a wooden skewer, the buzzer and a row of score LEDs on a breadboard at the left" loading="lazy" decoding="async"><figcaption>The finished game, with the score LEDs on a breadboard at the left.</figcaption></figure></div>
     </div>
     <div class="d-body">
-      <div class="meta"><span class="chip done">Complete</span><span>Fall 2026 · team project</span></div>
+      <div class="meta"><span>Fall 2026 · team project</span></div>
       <h2 id="d-basketball-h">Basketball arcade game</h2>
       <h3>About this project</h3>
       <p>A team project for our microprocessor systems class. Press a button to start, then score as many baskets as you can before time runs out. An infrared sensor detects each basket, a buzzer sounds on a score and at the end, and a small motor swings a defender paddle above the hoop to make it harder.</p>
@@ -353,7 +357,7 @@
     <button type="button" class="d-close" data-close aria-label="Close project">×</button>
     <div class="d-media"><video data-src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" controls muted loop playsinline preload="none" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video></div>
     <div class="d-body">
-      <div class="meta"><span class="chip done">Complete</span><span>Spring 2026</span></div>
+      <div class="meta"><span>Spring 2026</span></div>
       <h2 id="d-traffic-h">Traffic light controller</h2>
       <h3>About this project</h3>
       <p>Instead of a microcontroller, this uses basic logic chips. Four flip-flops remember where the lights are in the cycle, and a few gates work out the next step and which lights to turn on. The cycle has ten steps, and if the circuit ever powers up in one of the unused combinations, it returns to the normal cycle by itself within one clock tick.</p>
@@ -382,6 +386,22 @@
       });
     },{threshold:.35}).observe(v);
   }
+
+
+  // Photo slideshows on cards: change every few seconds while the card is on screen.
+  [].forEach.call(document.querySelectorAll('[data-slides]'),function(box){
+    var imgs=[].slice.call(box.querySelectorAll('img')),k=0,t=null;
+    if(imgs.length<2||reduce)return;
+    function show(n){
+      imgs[k].classList.remove('on');imgs[k].setAttribute('aria-hidden','true');
+      k=n%imgs.length;imgs[k].classList.add('on');imgs[k].removeAttribute('aria-hidden');
+    }
+    function start(){if(!t)t=setInterval(function(){show(k+1);},3500);}
+    function stop(){clearInterval(t);t=null;}
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop();});},{threshold:.4}).observe(box);
+    }
+  });
 
   // Project pop-ups.
   function openDlg(d){
