@@ -107,8 +107,8 @@
         <article class="card">
           <div class="media slides" data-slides>
             <img src="/assets/media/breaker-build-main-board.jpg" alt="The main breadboard circuit of the electronic circuit breaker" class="on" decoding="async">
-            <img src="/assets/media/breaker-build-both-boards.jpg" alt="Two breadboards: the main circuit above and a smaller one with two LEDs below" aria-hidden="true" class="" decoding="async">
-            <img src="/assets/media/breaker-build-indicator-board.jpg" alt="The second breadboard with a green LED, a red LED and one chip" aria-hidden="true" class="" decoding="async">
+            <img src="/assets/media/breaker-build-both-boards.jpg" alt="Two breadboards: the main circuit above and the indicator board with two LEDs below" aria-hidden="true" class="" decoding="async">
+            <img src="/assets/media/breaker-build-indicator-board.jpg" alt="The indicator board: a green LED and a red LED show whether the breaker has tripped" aria-hidden="true" class="" decoding="async">
           </div>
           <div class="body">
             <div class="meta"><span>Fall 2026 · group project</span></div>
@@ -273,7 +273,7 @@
 <dialog class="proj" id="d-breaker" aria-labelledby="d-breaker-h">
   <div class="d-inner">
     <button type="button" class="d-close" data-close aria-label="Close project">×</button>
-    <div class="d-media"><div class="gallery" tabindex="0" aria-label="Photos of the build, scroll sideways"><figure><img src="/assets/media/breaker-build-both-boards.jpg" alt="Two breadboards stacked on a table: a dense main circuit above and a smaller one with two LEDs below, joined by long jumper wires" loading="lazy" decoding="async"><figcaption>The full build: the main circuit on top, a second board below.</figcaption></figure><figure><img src="/assets/media/breaker-build-main-board.jpg" alt="Breadboard with many colored jumper wires, resistors and chips, the main circuit of the electronic circuit breaker" loading="lazy" decoding="async"><figcaption>The main circuit up close.</figcaption></figure><figure><img src="/assets/media/breaker-build-indicator-board.jpg" alt="A second breadboard with a green LED, a red LED, resistors and one chip, wired to the main board" loading="lazy" decoding="async"><figcaption>The second board, with a green and a red LED.</figcaption></figure></div>
+    <div class="d-media"><div class="gallery" tabindex="0" aria-label="Photos of the build, scroll sideways"><figure><img src="/assets/media/breaker-build-both-boards.jpg" alt="Two breadboards stacked on a table: a dense main circuit above and a smaller indicator board with two LEDs below, joined by long jumper wires" loading="lazy" decoding="async"><figcaption>The full build: the main circuit on top, and below it the board whose LEDs show whether the breaker has tripped.</figcaption></figure><figure><img src="/assets/media/breaker-build-main-board.jpg" alt="Breadboard with many colored jumper wires, resistors and chips, the main circuit of the electronic circuit breaker" loading="lazy" decoding="async"><figcaption>The main circuit up close.</figcaption></figure><figure><img src="/assets/media/breaker-build-indicator-board.jpg" alt="The indicator breadboard with a green LED, a red LED, resistors and one chip, wired to the main board" loading="lazy" decoding="async"><figcaption>The indicator board: its green and red LEDs show whether the breaker has tripped.</figcaption></figure></div>
     </div>
     <div class="d-body">
       <div class="meta"><span>Fall 2026 · group project</span></div>
@@ -381,7 +381,7 @@
   // Video card: play the video once, show the photo for a few seconds, then play the video again.
   [].forEach.call(document.querySelectorAll('[data-mixed]'),function(box){
     var v=box.querySelector('video'),im=box.querySelector('img'),t=null,live=false;
-    if(reduce||!('IntersectionObserver' in window)){v.setAttribute('controls','');return;}
+    if(!('IntersectionObserver' in window)){v.setAttribute('controls','');return;}
     function showVideo(){im.classList.remove('on');im.setAttribute('aria-hidden','true');v.classList.add('on');v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}
     function showPhoto(){v.classList.remove('on');im.classList.add('on');im.removeAttribute('aria-hidden');t=setTimeout(function(){if(live)showVideo();},4000);}
     v.addEventListener('ended',function(){if(live)showPhoto();});
@@ -396,12 +396,13 @@
   // Photo slideshows on cards: change every few seconds while the card is on screen.
   [].forEach.call(document.querySelectorAll('[data-slides]'),function(box){
     var imgs=[].slice.call(box.querySelectorAll('img')),k=0,t=null;
-    if(imgs.length<2||reduce)return;
+    if(imgs.length<2)return;
     function show(n){
       imgs[k].classList.remove('on');imgs[k].setAttribute('aria-hidden','true');
       k=n%imgs.length;imgs[k].classList.add('on');imgs[k].removeAttribute('aria-hidden');
     }
-    function start(){if(!t)t=setInterval(function(){show(k+1);},3500);}
+    var hold=false;box.addEventListener('mouseenter',function(){hold=true;});box.addEventListener('mouseleave',function(){hold=false;});
+    function start(){if(!t)t=setInterval(function(){if(!hold)show(k+1);},3500);}
     function stop(){clearInterval(t);t=null;}
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop();});},{threshold:.4}).observe(box);
