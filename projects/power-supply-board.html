@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 V to 5 V power supply board · Alex Vu</title>
+<meta name="description" content="A small board that turns 12 volts into a steady 5 volts, like the power circuit inside a phone charger. I designed it on paper and checked it in simulation.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://alexvu-uh.github.io/projects/power-supply-board.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="12 V to 5 V power supply board · Alex Vu">
+<meta property="og:description" content="A small board that turns 12 volts into a steady 5 volts, like the power circuit inside a phone charger. I designed it on paper and checked it in simulation.">
+<meta property="og:url" content="https://alexvu-uh.github.io/projects/power-supply-board.html">
+<meta property="og:image" content="https://alexvu-uh.github.io/assets/media/web/buck-3d.jpg">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="../index.html" aria-label="Alex Vu, home"><i aria-hidden="true">AV</i><span>Alex Vu</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap wrap-narrow">
+    <div class="crumbs"><a class="back" href="../index.html#projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a></div>
+
+    <header class="p-head">
+      <p class="label copper">Summer 2026</p>
+      <h1>12 V to 5 V power supply board</h1>
+      <p class="lede">A small board that turns 12 volts into a steady 5 volts, like the power circuit inside a phone charger. I designed it on paper and checked it in simulation.</p>
+      <dl class="facts"><div><dt>Status</dt><dd class="st">Designed and simulated</dd></div><div><dt>When</dt><dd>Summer 2026</dd></div><div><dt>Conversion</dt><dd>12 V in, 5 V out</dd></div><div><dt>Tools</dt><dd>KiCad, LTspice</dd></div></dl>
+    </header>
+
+    <div class="gallery">
+      <figure><img src="../assets/media/web/buck-3d.jpg" alt="3D render of the 12 volt to 5 volt power supply board: two green screw terminals, a large round inductor, a small chip and a few small surface-mount parts on a dark green board" decoding="async"><figcaption>3D render of the board, made in KiCad.</figcaption></figure>
+      <figure><img src="../assets/media/web/buck-layout.jpg" alt="Layout view of the power supply board in KiCad: red copper traces and pads, a screw terminal at each end and the large inductor in the middle" loading="lazy" decoding="async"><figcaption>The board layout in KiCad: copper traces and pads.</figcaption></figure>
+      <figure class="drawing"><svg viewBox="0 0 640 220" role="img" aria-label="Diagram: 12 volts goes into the regulator chip and coil, and a steady 5 volts comes out">
+<g fill="none" stroke-width="2" stroke-linejoin="round">
+<rect x="20" y="50" width="150" height="120" rx="12" fill="#F6F7F9" stroke="#CBD2DC"/>
+<rect x="245" y="35" width="150" height="150" rx="12" fill="#EEF3FE" stroke="#1D4ED8"/>
+<rect x="470" y="50" width="150" height="120" rx="12" fill="#F6F7F9" stroke="#CBD2DC"/>
+<path d="M170 110H238M395 110H463" stroke="#5B6577"/><path d="M228 102l10 8-10 8M453 102l10 8-10 8" stroke="#5B6577"/>
+<path d="M280 145v-22h16v22h16v-22h16v22h16" stroke="#1D4ED8" stroke-linecap="round"/>
+</g>
+<g font-family="IBM Plex Sans, sans-serif" text-anchor="middle">
+<text x="95" y="112" font-size="32" font-weight="600" fill="#0F1B2D">12 V</text><text x="95" y="140" font-size="15" fill="#5B6577">goes in</text>
+<text x="320" y="78" font-size="15" fill="#334155">Regulator chip</text><text x="320" y="98" font-size="15" fill="#334155">and coil</text>
+<text x="545" y="112" font-size="32" font-weight="600" fill="#1D4ED8">5 V</text><text x="545" y="140" font-size="15" fill="#5B6577">steady out</text>
+</g></svg><figcaption>The idea: 12 volts in, a steady 5 volts out.</figcaption></figure>
+    </div>
+
+    <div class="prose">
+      <h2>About this project</h2>
+      <p>Most electronics need a steady voltage that is different from the supply they are given. This board takes 12 volts in and gives 5 volts out using a switching regulator chip, which wastes much less energy as heat than a simple linear regulator.</p>
+      <h2>What I did</h2>
+      <ul><li>Picked the regulator chip and sized the main parts by hand: the coil, the capacitors and the resistors that set the output voltage.</li><li>Checked the design in a circuit simulator.</li><li>Drew the schematic and the board layout in KiCad.</li></ul>
+      <h2>How it went</h2>
+      <p>My hand estimate of the output ripple landed within about 3% of the simulation.</p>
+      <div class="note"><h2>Limits</h2><p>Every number comes from hand calculation and simulation. I have not measured this board on the bench.</p></div>
+      <p class="label">Power electronics · KiCad · LTspice</p>
+    </div>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="prev" href="circuit-breaker.html"><span class="label">← Previous</span>Electronic circuit breaker</a>
+      <a class="next" href="motor-protection-relay.html"><span class="label">Next →</span>Motor protection relay</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><span>© 2026 Alex Vu · <a href="mailto:avu77329@gmail.com">avu77329@gmail.com</a></span><a href="../index.html">Back to home</a></div>
+</footer>
+</body>
+</html>

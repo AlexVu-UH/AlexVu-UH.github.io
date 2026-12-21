@@ -1,23 +1,21 @@
 # Alex Vu — portfolio
 
-One-page portfolio site for GitHub Pages. Plain HTML, CSS and a little inline JavaScript. No build step.
+Portfolio site for GitHub Pages. Plain HTML and CSS, no JavaScript, no build step.
 
 ## Structure
 
 ```
-index.html            the whole site (hero, About, Projects, Experience, Contact)
-404.html              not-found page
-assets/css/style.css  all styles
-assets/fonts/         self-hosted Space Grotesk and IBM Plex Mono
-assets/media/         project photos and videos
+index.html                 home page (hero, projects, experience, involvement, skills, contact)
+projects/*.html            one page per project
+404.html                   not-found page
+assets/css/site.css        all styles
+assets/fonts/              self-hosted IBM Plex Sans and IBM Plex Mono
+assets/media/covers/       4:3 card images
+assets/media/web/          resized photos for project pages
+assets/media/              original photos, videos and posters
+DESIGN.md                  layout plan, page template, colors and type
 sitemap.xml, robots.txt, .nojekyll
 ```
-
-## How projects work
-
-Each project is a card in `index.html` (`article.card`) and a pop-up (`<dialog class="proj" id="d-NAME">`) near the end of the file. The card title button has `data-open="d-NAME"`.
-
-To add photos or video to a project, put the files in `assets/media/` and replace the drawing in the pop-up's `.d-media` with an `<img>` or `<video>`. Do the same in the card's `.media` if it should show on the card.
 
 ## Local preview
 
@@ -27,6 +25,6 @@ python3 -m http.server 8765
 
 Then open http://localhost:8765/
 
-## Deploy
+## Branches
 
-GitHub Pages is currently off. To publish: Settings → Pages → Deploy from branch → `main` / root.
+`main` is the live site. `redesign` holds the new design until it is reviewed; see DESIGN.md for how to merge it or take parts of it.

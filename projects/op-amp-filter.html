@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Op-amp filter · Alex Vu</title>
+<meta name="description" content="A circuit built around an LM741 chip that boosts higher-pitched signals and holds back low ones. I tested it with signals from 500 Hz to 500 kHz and recorded how strong and how delayed the output was.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://alexvu-uh.github.io/projects/op-amp-filter.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Op-amp filter · Alex Vu">
+<meta property="og:description" content="A circuit built around an LM741 chip that boosts higher-pitched signals and holds back low ones. I tested it with signals from 500 Hz to 500 kHz and recorded how strong and how delayed the output was.">
+<meta property="og:url" content="https://alexvu-uh.github.io/projects/op-amp-filter.html">
+<meta property="og:image" content="https://alexvu-uh.github.io/assets/media/web/opamp-bench.jpg">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="../index.html" aria-label="Alex Vu, home"><i aria-hidden="true">AV</i><span>Alex Vu</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap wrap-narrow">
+    <div class="crumbs"><a class="back" href="../index.html#projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a></div>
+
+    <header class="p-head">
+      <p class="label copper">Spring 2026</p>
+      <h1>Op-amp filter</h1>
+      <p class="lede">A circuit built around an LM741 chip that boosts higher-pitched signals and holds back low ones. I tested it with signals from 500 Hz to 500 kHz and recorded how strong and how delayed the output was.</p>
+      <dl class="facts"><div><dt>Status</dt><dd class="st">Built and tested</dd></div><div><dt>When</dt><dd>Spring 2026</dd></div><div><dt>Test range</dt><dd>500 Hz to 500 kHz</dd></div><div><dt>Chip</dt><dd>LM741 op-amp</dd></div></dl>
+    </header>
+
+    <div class="gallery">
+      <figure><img src="../assets/media/web/opamp-bench.jpg" alt="The LM741 op-amp filter circuit on a breadboard, with one eight-pin chip and a few resistors, wired to a bench power supply and an oscilloscope showing a sine wave" decoding="async"><figcaption>The LM741 circuit on the bench, with the power supply and oscilloscope.</figcaption></figure>
+      <figure class="drawing"><svg viewBox="0 0 640 300" role="img" aria-label="Chart: the filter holds back low frequencies, boosts the middle, and fades at very high frequencies where the chip runs out of speed">
+<g stroke="#E2E6EC" stroke-width="1"><path d="M80 80H610M80 140H610M80 200H610"/></g>
+<path d="M80 40V250H614" fill="none" stroke="#5B6577" stroke-width="2"/>
+<path d="M90 238C170 238 220 96 310 86H400C490 86 550 170 606 226" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round"/>
+<g font-family="IBM Plex Sans, sans-serif" font-size="16" fill="#334155">
+<text x="86" y="30">Signal strength</text><text x="612" y="282" text-anchor="end">Frequency</text>
+<text x="96" y="222">Low: held back</text><text x="355" y="70" text-anchor="middle" fill="#0F1B2D" font-weight="600">Middle: boosted</text><text x="470" y="200">High: chip runs out of speed</text>
+</g></svg><figcaption>The idea: weak at low pitch, boosted in the middle, fading at high.</figcaption></figure>
+    </div>
+
+    <div class="prose">
+      <h2>About this project</h2>
+      <p>An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones. I designed this one for a gain of about 6.7 times with a corner near 10.6 kHz, which is the point where it starts letting signals through.</p>
+      <h2>What I did</h2>
+      <ul><li>Built the circuit and measured the output at ten frequencies from 500 Hz to 500 kHz.</li><li>Recorded the strength and the delay of the output at each frequency and compared them with the ideal curve.</li></ul>
+      <h2>How it went</h2>
+      <p>The overall shape matched the theory. Above about 20 kHz the chip itself ran out of speed, so the output fell below the ideal curve. The gain read about twice what I calculated, by the same factor at every frequency up to 20 kHz. That points to how the input signal was set up rather than the circuit.</p>
+      <p class="label">Op-amps · Lab testing · LM741</p>
+    </div>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="prev" href="motor-protection-relay.html"><span class="label">← Previous</span>Motor protection relay</a>
+      <a class="next" href="basketball-game.html"><span class="label">Next →</span>Basketball arcade game</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><span>© 2026 Alex Vu · <a href="mailto:avu77329@gmail.com">avu77329@gmail.com</a></span><a href="../index.html">Back to home</a></div>
+</footer>
+</body>
+</html>

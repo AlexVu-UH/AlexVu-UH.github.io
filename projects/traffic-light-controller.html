@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic light controller · Alex Vu</title>
+<meta name="description" content="Two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://alexvu-uh.github.io/projects/traffic-light-controller.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Traffic light controller · Alex Vu">
+<meta property="og:description" content="Two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.">
+<meta property="og:url" content="https://alexvu-uh.github.io/projects/traffic-light-controller.html">
+<meta property="og:image" content="https://alexvu-uh.github.io/assets/media/web/traffic-light-photo.jpg">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="../index.html" aria-label="Alex Vu, home"><i aria-hidden="true">AV</i><span>Alex Vu</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap wrap-narrow">
+    <div class="crumbs"><a class="back" href="../index.html#projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a></div>
+
+    <header class="p-head">
+      <p class="label copper">Spring 2026</p>
+      <h1>Traffic light controller</h1>
+      <p class="lede">Two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.</p>
+      <dl class="facts"><div><dt>Status</dt><dd class="st">Finished and working</dd></div><div><dt>When</dt><dd>Spring 2026</dd></div><div><dt>Logic</dt><dd>4 flip-flops, 1 XOR, 7 AND gates</dd></div><div><dt>Speed</dt><dd>About 1 step per second</dd></div></dl>
+    </header>
+
+    <div class="gallery two">
+      <figure class="vid"><video src="../assets/media/traffic-light.mp4" poster="../assets/media/traffic-light-poster.jpg" controls playsinline preload="none" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video><figcaption>The finished build running at about once a second. No sound.</figcaption></figure>
+      <figure><img src="../assets/media/web/traffic-light-photo.jpg" alt="The traffic light controller breadboard with its tangle of jumper wires and a column of green, yellow and red LEDs" loading="lazy" decoding="async"><figcaption>The breadboard, with the lights on the right.</figcaption></figure>
+    </div>
+
+    <div class="prose">
+      <h2>About this project</h2>
+      <p>Instead of a microcontroller, this uses basic logic chips. Four flip-flops remember where the lights are in the cycle, and a few gates work out the next step and which lights to turn on. The cycle has ten steps, and if the circuit ever powers up in one of the unused combinations, it returns to the normal cycle by itself within one clock tick.</p>
+      <h2>What I did</h2>
+      <ul><li>Worked out the logic by hand using Boolean algebra and Karnaugh maps, which are a way to simplify logic.</li><li>Reduced it to four flip-flops, one XOR gate and seven AND gates.</li><li>Wired it on a breadboard and ran it at about 1 Hz.</li></ul>
+      <h2>How it went</h2>
+      <p>Every light behaved as designed.</p>
+      <p class="label">Digital logic · Breadboard · Boolean algebra</p>
+    </div>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="prev" href="basketball-game.html"><span class="label">← Previous</span>Basketball arcade game</a>
+      <a class="next" href="circuit-breaker.html"><span class="label">Next →</span>Electronic circuit breaker</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><span>© 2026 Alex Vu · <a href="mailto:avu77329@gmail.com">avu77329@gmail.com</a></span><a href="../index.html">Back to home</a></div>
+</footer>
+</body>
+</html>

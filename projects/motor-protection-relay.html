@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor protection relay · Alex Vu</title>
+<meta name="description" content="Firmware for a small controller that watches a motor&#x27;s current and shuts the motor off if it is overloaded. A mild overload takes a second or two to trip, and a severe one trips in a fraction of a second.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://alexvu-uh.github.io/projects/motor-protection-relay.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Motor protection relay · Alex Vu">
+<meta property="og:description" content="Firmware for a small controller that watches a motor&#x27;s current and shuts the motor off if it is overloaded. A mild overload takes a second or two to trip, and a severe one trips in a fraction of a second.">
+<meta property="og:url" content="https://alexvu-uh.github.io/projects/motor-protection-relay.html">
+<meta property="og:image" content="https://alexvu-uh.github.io/assets/media/covers/buck.jpg">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="../index.html" aria-label="Alex Vu, home"><i aria-hidden="true">AV</i><span>Alex Vu</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap wrap-narrow">
+    <div class="crumbs"><a class="back" href="../index.html#projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>All projects</a></div>
+
+    <header class="p-head">
+      <p class="label copper">Winter 2026</p>
+      <h1>Motor protection relay</h1>
+      <p class="lede">Firmware for a small controller that watches a motor&#x27;s current and shuts the motor off if it is overloaded. A mild overload takes a second or two to trip, and a severe one trips in a fraction of a second.</p>
+      <dl class="facts"><div><dt>Status</dt><dd class="st">In progress</dd></div><div><dt>When</dt><dd>Winter 2026</dd></div><div><dt>Board</dt><dd>TI LaunchPad</dd></div><div><dt>Language</dt><dd>ARM assembly</dd></div></dl>
+    </header>
+
+    <div class="gallery">
+      <figure class="drawing"><svg viewBox="0 0 640 340" role="img" aria-label="Chart: the bigger the overload, the faster the relay shuts the motor off, and it always acts before the backup fuse">
+<g stroke="#E2E6EC" stroke-width="1"><path d="M90 80H610M90 140H610M90 200H610M90 260H610M190 50V300M290 50V300M390 50V300M490 50V300"/></g>
+<path d="M90 44V300H614" fill="none" stroke="#5B6577" stroke-width="2"/>
+<path d="M142 50C172 190 236 252 372 272S560 284 612 286" fill="none" stroke="#A4501A" stroke-width="2.5" stroke-dasharray="8 7"/>
+<path d="M108 58C134 196 196 250 330 268S540 280 612 282" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round"/>
+<path d="M144 166L200 146" stroke="#94A3B8" stroke-width="1.5"/><circle cx="137" cy="170" r="7" fill="#fff" stroke="#1D4ED8" stroke-width="3"/>
+<circle cx="420" cy="275" r="7" fill="#fff" stroke="#1D4ED8" stroke-width="3"/>
+<g font-family="IBM Plex Sans, sans-serif" font-size="16" fill="#334155">
+<text x="96" y="34">Time to trip</text><text x="612" y="328" text-anchor="end">Size of the overload</text>
+<text x="206" y="150">Mild overload: waits longer</text><text x="412" y="252" text-anchor="middle">Severe: trips almost at once</text>
+</g>
+<g font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">
+<rect x="456" y="70" width="14" height="4" fill="#1D4ED8"/><text x="478" y="77" fill="#0F1B2D">Relay</text>
+<rect x="456" y="98" width="14" height="4" fill="#A4501A"/><text x="478" y="105" fill="#0F1B2D">1.6 A fuse, backup</text>
+</g></svg><figcaption>How it decides: the bigger the overload, the sooner it trips, and always before the backup fuse.</figcaption></figure>
+    </div>
+
+    <div class="prose">
+      <h2>About this project</h2>
+      <p>A motor can be damaged if it draws too much current for too long, but it also draws extra current for a moment when it starts. A protection relay has to tell the two apart: it waits longer on a mild overload and acts almost at once on a severe one.</p>
+      <h2>What I did</h2>
+      <ul><li>Wrote the firmware in ARM assembly for a Texas Instruments LaunchPad board.</li><li>The program reads the current, keeps track of how long the overload has lasted, and trips along a standard time-versus-current curve.</li><li>Set it so the relay acts before a 1.6 A fuse would, which leaves the fuse as a backup.</li></ul>
+      <h2>How it went</h2>
+      <p>The firmware passed my bench tests using simulated current signals.</p>
+      <div class="note"><h2>Limits</h2><p>The results so far come from simulated current signals, not a real motor. Testing with real motor current is still ahead.</p></div>
+      <p class="label">Protection · Embedded · ARM assembly</p>
+    </div>
+
+    <nav class="pager" aria-label="More projects">
+      <a class="prev" href="power-supply-board.html"><span class="label">← Previous</span>12 V to 5 V power supply board</a>
+      <a class="next" href="op-amp-filter.html"><span class="label">Next →</span>Op-amp filter</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><span>© 2026 Alex Vu · <a href="mailto:avu77329@gmail.com">avu77329@gmail.com</a></span><a href="../index.html">Back to home</a></div>
+</footer>
+</body>
+</html>
