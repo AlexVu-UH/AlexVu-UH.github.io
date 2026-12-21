@@ -170,8 +170,9 @@
           </div>
         </article>
         <article class="card wide">
-          <div class="media">
-            <video src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted loop playsinline preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
+          <div class="media mixed" data-mixed>
+            <video class="on" src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted playsinline preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
+            <img src="/assets/media/traffic-light-photo.jpg" alt="The traffic light controller breadboard with its tangle of jumper wires and a column of green, yellow and red LEDs" aria-hidden="true" decoding="async">
           </div>
           <div class="body">
             <div class="meta"><span>Spring 2026</span></div>
@@ -355,7 +356,7 @@
 <dialog class="proj" id="d-traffic" aria-labelledby="d-traffic-h">
   <div class="d-inner">
     <button type="button" class="d-close" data-close aria-label="Close project">×</button>
-    <div class="d-media"><video data-src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" controls muted loop playsinline preload="none" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video></div>
+    <div class="d-media"><div class="gallery" tabindex="0" aria-label="Video and photo, click to switch"><figure><video data-src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" controls muted loop playsinline preload="none" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video><figcaption>The finished build running at about once a second. No sound.</figcaption></figure><figure><img src="/assets/media/traffic-light-photo.jpg" alt="The traffic light controller breadboard with its tangle of jumper wires and a column of green, yellow and red LEDs" loading="lazy" decoding="async"><figcaption>The breadboard, with the lights on the right.</figcaption></figure></div></div>
     <div class="d-body">
       <div class="meta"><span>Spring 2026</span></div>
       <h2 id="d-traffic-h">Traffic light controller</h2>
@@ -376,17 +377,21 @@
 
 <script>
 (function(){
-  // Card video: play only while visible, never when the visitor prefers reduced motion.
-  var v=document.querySelector('.card video');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(v&&!reduce&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}
-      });
-    },{threshold:.35}).observe(v);
-  }
-
+  // Video card: play the video once, show the photo for a few seconds, then play the video again.
+  [].forEach.call(document.querySelectorAll('[data-mixed]'),function(box){
+    var v=box.querySelector('video'),im=box.querySelector('img'),t=null,live=false;
+    if(reduce||!('IntersectionObserver' in window)){v.setAttribute('controls','');return;}
+    function showVideo(){im.classList.remove('on');im.setAttribute('aria-hidden','true');v.classList.add('on');v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}
+    function showPhoto(){v.classList.remove('on');im.classList.add('on');im.removeAttribute('aria-hidden');t=setTimeout(function(){if(live)showVideo();},4000);}
+    v.addEventListener('ended',function(){if(live)showPhoto();});
+    box.addEventListener('click',function(){if(!v.classList.contains('on')){clearTimeout(t);showVideo();}else if(v.paused){v.play();}else{v.pause();}});
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      live=e.isIntersecting;
+      if(live){v.classList.contains('on')?(v.play()&&0):0;if(v.classList.contains('on')){var p=v.play();if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}else{t=setTimeout(function(){if(live)showVideo();},4000);}}
+      else{v.pause();clearTimeout(t);}
+    });},{threshold:.35}).observe(box);
+  });
 
   // Photo slideshows on cards: change every few seconds while the card is on screen.
   [].forEach.call(document.querySelectorAll('[data-slides]'),function(box){
@@ -415,7 +420,7 @@
     var cnt=nav.querySelector('.g-count');
     function show(n){
       k=(n+figs.length)%figs.length;
-      figs.forEach(function(f,i){f.classList.toggle('on',i===k);var im=f.querySelector('img');if(im&&i===k)im.loading='eager';});
+      figs.forEach(function(f,i){f.classList.toggle('on',i===k);var im=f.querySelector('img');if(im&&i===k)im.loading='eager';var vv=f.querySelector('video');if(vv){if(i===k){if(vv.getAttribute('data-src')&&!vv.getAttribute('src')&&g.closest('dialog').open)vv.src=vv.getAttribute('data-src');if(g.closest('dialog').open){var pp=vv.play();if(pp&&pp.catch)pp.catch(function(){});}}else{vv.pause();}}});
       cnt.textContent=(k+1)+' / '+figs.length;
     }
     nav.querySelector('.g-prev').addEventListener('click',function(e){e.stopPropagation();show(k-1);});
@@ -432,10 +437,9 @@
     var gg=d.querySelector('.gallery');if(gg&&gg.__show)gg.__show(0);
     var dv=d.querySelector('video[data-src]');
     if(dv){if(!dv.getAttribute('src'))dv.src=dv.getAttribute('data-src');var p=dv.play();if(p&&p.catch)p.catch(function(){});}
-    if(v)v.pause();
   }
   function closeDlg(d){
-    var dv=d.querySelector('video');if(dv)dv.pause();
+    [].forEach.call(d.querySelectorAll('video'),function(x){x.pause();});
     d.close();
   }
   [].forEach.call(document.querySelectorAll('[data-open]'),function(b){
@@ -445,7 +449,7 @@
     d.addEventListener('click',function(e){
       if(e.target===d||e.target.hasAttribute('data-close'))closeDlg(d);
     });
-    d.addEventListener('close',function(){var dv=d.querySelector('video');if(dv)dv.pause();});
+    d.addEventListener('close',function(){[].forEach.call(d.querySelectorAll('video'),function(x){x.pause();});});
   });
 
   // Menu: highlight the section being read.

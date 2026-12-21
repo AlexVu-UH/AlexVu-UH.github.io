@@ -213,3 +213,12 @@ dialog.proj::backdrop{background:rgba(5,8,16,.8);backdrop-filter:blur(4px);-webk
 .g-nav button:hover{border-color:var(--accent);color:var(--accent)}
 .g-count{font:500 .8rem var(--mono);color:var(--muted);letter-spacing:.1em;min-width:4rem;text-align:center}
 .gallery.cycle figcaption{border-top:0}
+
+/* ---- Video + photo card -------------------------------------------------- */
+.card .media.mixed{position:relative;overflow:hidden;cursor:pointer;background:#000}
+.card .media.mixed video,.card .media.mixed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.card .media.mixed .on{opacity:1}
+.card.wide .media.mixed{aspect-ratio:1/1;max-height:26rem}
+@media (min-width:820px){.card.wide .media.mixed{aspect-ratio:auto;max-height:none;min-height:16rem}}
+.gallery video{width:100%;max-height:min(62dvh,34rem);object-fit:contain;display:block;background:#000}
+@media (prefers-reduced-motion:reduce){.card .media.mixed video,.card .media.mixed img{transition:none}}
