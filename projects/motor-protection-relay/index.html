@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motor-Protection Relay · Alex Vu</title>
-<meta name="description" content="In-progress project: an overcurrent trip relay for a motor load, built on a TM4C123 LaunchPad in ARM assembly, starting from a time-current coordination study.">
+<meta name="description" content="An overcurrent trip relay for a motor load on a TM4C123 LaunchPad, written in ARM assembly with an IEC standard-inverse curve. Firmware verified on the bench; hardware build in progress.">
 <meta name="theme-color" content="#0B1120">
 <link rel="canonical" href="https://alexvu-uh.github.io/projects/motor-protection-relay/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://alexvu-uh.github.io/projects/motor-protection-relay/">
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,8 +38,14 @@
 
   <header class="proj-hero">
     <h1>Motor-protection relay</h1>
-    <p class="lede">An overcurrent trip relay for a motor load, built on a TM4C123 LaunchPad in ARM assembly. The aim is to learn protection by building it: study the time-current coordination first, then make the firmware match.</p>
-    <div class="meta"><span class="chip state">In progress</span><span>Dec 2026 – Jan 2027</span><span class="chip">ARM assembly</span><span class="chip">TM4C123</span><span class="chip">Protection</span></div>
+    <p class="lede">An overcurrent trip relay for a motor load, built on a TM4C123 LaunchPad in ARM assembly. The firmware is written and bench-tested. The hardware build and the comparison of measured trip times against the standard curve come next.</p>
+    <div class="meta"><span class="chip state">Firmware verified · hardware build next</span><span>Dec 2026 – Jan 2027</span><span class="chip">ARM assembly</span><span class="chip">TM4C123</span><span class="chip">Protection</span></div>
+    <dl class="spec">
+      <div><dt>Shunt</dt><dd>0.1 Ω</dd></div>
+      <div><dt>Amp gain</dt><dd>≈ 10.1</dd></div>
+      <div><dt>Sensitivity</dt><dd>≈ 1.01 V/A</dd></div>
+      <div><dt>Upstream fuse</dt><dd>1.6 A</dd></div>
+    </dl>
   </header>
 
   <div class="article">
@@ -51,11 +58,11 @@
     </section>
 
     <section id="plan">
-      <h2><span class="idx">02</span>Planned architecture</h2>
+      <h2><span class="idx">02</span>Architecture</h2>
       <figure>
         <div class="fig scroll">
           <svg viewBox="0 0 720 190" role="img" aria-labelledby="arch-t arch-d">
-            <title id="arch-t">Planned relay architecture</title>
+            <title id="arch-t">Relay architecture</title>
             <desc id="arch-d">Current sensing feeds an ADC on the TM4C123, which feeds trip logic written in ARM assembly, which drives a trip output that disconnects the load.</desc>
             <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
             <rect x="196" y="22" width="368" height="146" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 5"/>
@@ -79,31 +86,73 @@
             </g>
           </svg>
         </div>
-        <figcaption>Fig. 1. Planned signal chain. This is the design intent, not a finished build.</figcaption>
+        <figcaption>Fig. 1. Signal chain. The firmware stages are tested on the bench; the front end and load are the next build stages.</figcaption>
       </figure>
     </section>
 
+    <section id="design-values">
+      <h2><span class="idx">03</span>Sensing chain</h2>
+      <p>A 0.1 Ω shunt in the low side of the load produces a small voltage. A non-inverting MCP6022 stage amplifies it into the 12-bit ADC range of the TM4C123 (input PE3):</p>
+      <div class="eq">
+        $$G=1+\frac{R_f}{R_g}=1+\frac{100\ \text{k}\Omega}{11\ \text{k}\Omega}\approx 10.09\qquad \frac{V_{ADC}}{I}=G\,R_{sh}\approx 1.01\ \text{V/A}$$
+        $$\text{LSB}=\frac{3.3\ \text{V}}{4096}=0.806\ \text{mV}\ \Rightarrow\ \approx 0.8\ \text{mA per count},\qquad I_{FS}\approx 3.27\ \text{A}$$
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Quantity</th><th>Value</th><th>Basis</th></tr></thead>
+          <tbody>
+            <tr><td>Shunt</td><td class="num">0.1 Ω</td><td>Ohmite 13FR100E</td></tr>
+            <tr><td>Motor resistance</td><td class="num">≈ 11 Ω</td><td>Measured at the motor tabs</td></tr>
+            <tr><td>Stall current at 6 V</td><td class="num">≈ 0.55 A</td><td>$6\ \text{V}/11\ \Omega$</td></tr>
+            <tr><td>Shunt burden at stall</td><td class="num">55 mV · 30 mW</td><td>$I R_{sh}$ and $I^2 R_{sh}$</td></tr>
+            <tr><td>ADC reading at stall</td><td class="num">≈ 690 counts</td><td>$0.55\ \text{A} \times 1.01\ \text{V/A} / 0.806\ \text{mV}$</td></tr>
+            <tr><td>Upstream device</td><td class="num">1.6 A time-lag fuse</td><td>Littelfuse 0215 series</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Trip characteristic</h3>
+      <p>The inverse-time element uses the IEC standard-inverse curve, stored as a lookup table in flash:</p>
+      <div class="eq">$$t(I)=\frac{\text{TMS}\cdot k}{\left(I/I_p\right)^{\alpha}-1},\qquad k=0.14,\ \alpha=0.02$$</div>
+      <p>An instantaneous element (the 50 function) trips when the reading stays above a high threshold for three consecutive samples. Pickup and TMS are chosen after the motor's running current is measured, so the relay rides through the starting surge and trips on a stall.</p>
+    </section>
+
+    <section id="tests">
+      <h2><span class="idx">04</span>Firmware bench tests</h2>
+      <p>Before any real current flows, I tested the firmware with resistor dividers standing in for the amplified shunt signal. These tests check the clock, the ADC and the trip logic. They do not yet carry motor current.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Test</th><th>What it checks</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>1 · UART and clock</td><td>Timing base for trip times</td><td class="ok">About 0.1% error</td></tr>
+            <tr><td>2 · ADC dividers</td><td>Counts at known voltages</td><td class="ok">Noise about 3 counts</td></tr>
+            <tr><td>3 · Trip logic</td><td>51 inverse-time and 50 instantaneous</td><td class="ok">51 timed trips; 50 latches</td></tr>
+            <tr><td>4 · Trip output</td><td>PB2 drives the switch</td><td class="ok">High = on, low = tripped</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="scope">
-      <h2><span class="idx">03</span>Scope and constraints</h2>
+      <h2><span class="idx">05</span>Scope and constraints</h2>
       <ul class="bul">
-        <li><strong>Simulate, then build.</strong> An Excel coordination study comes first, so the firmware implements a characteristic I have already analyzed.</li>
-        <li><strong>Bench scale.</strong> The demo uses a low-voltage battery-powered load and a multimeter for verification. It demonstrates the logic. It is not a certified protection device and does not switch mains power.</li>
+        <li><strong>Simulate, then build.</strong> An Excel coordination workbook sets the settings and models the 1.6 A fuse as the upstream device, so the relay is checked to clear a fault first.</li>
+        <li><strong>Bench scale.</strong> A 6 V battery pack powers the load, with the fuse in series. The demo shows the logic. It is not a certified protection device and does not switch mains power.</li>
         <li><strong>Firmware in assembly.</strong> Writing the sampling and trip logic in ARM assembly keeps the timing and arithmetic explicit.</li>
       </ul>
     </section>
 
     <section id="status">
-      <h2><span class="idx">04</span>Status</h2>
+      <h2><span class="idx">06</span>Status</h2>
       <ol class="timeline">
-        <li class="now"><b>Excel coordination study</b><small>Time-current characteristic and trip settings</small></li>
-        <li><b>Current-sense front end and ADC sampling</b><small>Next</small></li>
-        <li><b>Trip logic in ARM assembly</b><small>Next</small></li>
-        <li><b>Bench demonstration</b><small>Trip times compared against the study</small></li>
+        <li class="done"><b>Design memo and Excel coordination workbook</b><small>Drafted</small></li>
+        <li class="done"><b>Firmware through bench test 4</b><small>Tested with divider-simulated signals</small></li>
+        <li class="now"><b>Build the front end and calibrate the gain</b><small>Parts arriving late December</small></li>
+        <li><b>Load bank and motor tests with real current</b><small>Trip times compared against the curve</small></li>
         <li><b>Repository and write-up</b><small>Target: late January 2027</small></li>
       </ol>
       <div class="callout">
         <strong>What I will add</strong>
-        <p>The coordination spreadsheet, the firmware repository, a short video of the relay tripping on the bench, and a table of measured against predicted trip times.</p>
+        <p>The coordination workbook, the firmware repository, a short video of the relay tripping on the bench, and a table of measured against predicted trip times with percent error.</p>
       </div>
     </section>
 
@@ -114,6 +163,8 @@
     <ol>
       <li><a href="#why">Why</a></li>
       <li><a href="#plan">Architecture</a></li>
+      <li><a href="#design-values">Sensing chain</a></li>
+      <li><a href="#tests">Bench tests</a></li>
       <li><a href="#scope">Scope</a></li>
       <li><a href="#status">Status</a></li>
     </ol>
@@ -134,5 +185,10 @@
     <span>Static site, no trackers. Built by hand.</span>
   </div>
 </footer>
+<script src="/assets/vendor/katex/katex.min.js"></script>
+<script src="/assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+</script>
 </body>
 </html>

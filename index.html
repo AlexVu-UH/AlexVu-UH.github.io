@@ -105,9 +105,13 @@
           <!-- Motor protection relay -->
           <article class="card compact">
             <div class="card-body">
-              <div class="meta"><span class="chip state">In progress</span><span>Dec 2026 – Jan 2027</span></div>
+              <div class="meta"><span class="chip state">Firmware verified · build next</span><span>Dec 2026 – Jan 2027</span></div>
               <h3><a href="/projects/motor-protection-relay/">Motor-protection relay</a></h3>
-              <p>An overcurrent trip relay on a TM4C123 LaunchPad, written in ARM assembly. Starting with an Excel coordination study, then firmware, then a bench demo.</p>
+              <p>An overcurrent trip relay on a TM4C123 LaunchPad in ARM assembly, with an IEC standard-inverse curve and a 1.6 A fuse as the upstream device.</p>
+              <ul class="facts">
+                <li>Firmware passes four bench tests on simulated current signals</li>
+                <li>Hardware build and measured-versus-curve validation are next</li>
+              </ul>
               <div class="meta"><span class="chip">ARM assembly</span><span class="chip">TM4C123</span><span class="chip">Protection</span></div>
               <span class="more">See the plan →</span>
             </div>
