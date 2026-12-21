@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solid-State DC Circuit Breaker · Alex Vu</title>
+<meta name="description" content="Case study: a 12 V solid-state DC circuit breaker with adjustable pickup and both inverse-time and instantaneous trips, built by a team of five with an LM324 and an LM339.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://alexvu-uh.github.io/projects/solid-state-circuit-breaker/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solid-State DC Circuit Breaker">
+<meta property="og:description" content="A 12 V breaker with adjustable pickup, inverse-time and instantaneous trips.">
+<meta property="og:url" content="https://alexvu-uh.github.io/projects/solid-state-circuit-breaker/">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Alex Vu, home"><span class="brand-mark" aria-hidden="true">AV</span><span>Alex Vu</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <p class="crumbs"><a href="/#work">Work</a> / Solid-state circuit breaker</p>
+
+  <header class="proj-hero">
+    <h1>Solid-state DC circuit breaker</h1>
+    <p class="lede">A 12 V breaker with no mechanical contacts. It senses load current across a shunt, compares it to an adjustable pickup, and trips on either an inverse-time overload or an instantaneous fault. Built for ECE 3155 by a team of five.</p>
+    <div class="meta"><span class="chip done">Complete</span><span>Fall 2026</span><span class="chip">LM324</span><span class="chip">LM339</span><span class="chip">Protection</span><span class="chip">Team of 5</span></div>
+    <dl class="spec">
+      <div><dt>Supply</dt><dd>12 V DC</dd></div>
+      <div><dt>Pickup</dt><dd>50–150 mA</dd></div>
+      <div><dt>Shunt</dt><dd>2 Ω</dd></div>
+      <div><dt>Instantaneous</dt><dd>300% of setting</dd></div>
+    </dl>
+  </header>
+
+  <div class="article">
+  <div class="prose">
+
+    <section id="goal">
+      <h2><span class="idx">01</span>Goal</h2>
+      <p>Our team chose its own project: a breaker that behaves like the protective devices used in power systems. It had to tolerate a small overload for a while, trip faster as the overload grows, and open immediately on a large fault. That is the same logic a motor or feeder relay uses, built from two ICs on a breadboard.</p>
+    </section>
+
+    <section id="design">
+      <h2><span class="idx">02</span>How it works</h2>
+      <figure>
+        <div class="fig scroll">
+          <svg viewBox="0 0 760 150" role="img" aria-labelledby="cb-t cb-d">
+            <title id="cb-t">Simplified breaker signal chain</title>
+            <desc id="cb-d">A 12 volt source feeds a 2 ohm current shunt. The shunt voltage is amplified by an LM324 stage and compared with a pickup threshold by an LM339 comparator. The comparator output drives a solid-state switch in series with the load.</desc>
+            <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+            <g stroke="var(--ink)" stroke-width="1.75" fill="var(--paper)">
+              <rect x="10" y="45" width="110" height="60" rx="3"/>
+              <rect x="160" y="45" width="110" height="60" rx="3"/>
+              <rect x="310" y="45" width="130" height="60" rx="3"/>
+              <rect x="480" y="45" width="130" height="60" rx="3"/>
+              <rect x="650" y="45" width="100" height="60" rx="3"/>
+            </g>
+            <g fill="var(--ink)" font-size="13" text-anchor="middle">
+              <text x="65" y="72">12 V</text><text x="65" y="90">source</text>
+              <text x="215" y="72">2 Ω</text><text x="215" y="90">shunt</text>
+              <text x="375" y="72">LM324</text><text x="375" y="90">amplify</text>
+              <text x="545" y="72">LM339</text><text x="545" y="90">compare</text>
+              <text x="700" y="72">Switch</text><text x="700" y="90">+ load</text>
+            </g>
+            <g fill="var(--accent)" font-size="11" text-anchor="middle"><text x="545" y="30">pickup 50–150 mA</text></g>
+            <g stroke="var(--muted)" stroke-width="1.75" marker-end="url(#ah2)">
+              <line x1="120" y1="75" x2="156" y2="75"/><line x1="270" y1="75" x2="306" y2="75"/><line x1="440" y1="75" x2="476" y2="75"/><line x1="610" y1="75" x2="646" y2="75"/>
+            </g>
+            <line x1="545" y1="34" x2="545" y2="41" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah2)"/>
+          </svg>
+        </div>
+        <figcaption>Fig. 1. Simplified signal chain showing the stages in order. The full circuit has more detail than this block diagram.</figcaption>
+      </figure>
+
+      <p>Load current develops a small voltage across the shunt, and the comparator trips when that signal crosses the level set by the pickup control. The design arithmetic at the two ends of the pickup range:</p>
+      <div class="eq">
+        $$V_{shunt}=I\,R_{shunt}:\quad (50\ \text{mA})(2\ \Omega)=100\ \text{mV}\ \ \text{to}\ \ (150\ \text{mA})(2\ \Omega)=300\ \text{mV}$$
+        $$I_{inst}=3\times I_{pickup}:\quad 150\ \text{mA}\ \ \text{to}\ \ 450\ \text{mA}$$
+      </div>
+      <p>The overload trip follows an IEC-style inverse-time characteristic, so a larger overcurrent opens the breaker sooner. The instantaneous element trips at 300% of the pickup setting.</p>
+    </section>
+
+    <section id="role">
+      <h2><span class="idx">03</span>My contribution</h2>
+      <ul class="bul">
+        <li><strong>Schematic.</strong> I designed the circuit schematic. A teammate caught and fixed one or two errors in review.</li>
+        <li><strong>Test data.</strong> I measured the breaker's performance against our written specifications.</li>
+        <li><strong>Build.</strong> The group assembled the breadboard from our shared simulation file. I could not get to campus for the build, so I did not do the physical assembly.</li>
+      </ul>
+    </section>
+
+    <section id="results">
+      <h2><span class="idx">04</span>Verification</h2>
+      <p>We tested the breaker against 10 written performance specifications using multimeter current readings. The measured values agreed with the calculated and simulated numbers.</p>
+      <h3>A failure that taught something</h3>
+      <p>The original load resistors overheated during testing. We resized the load to 100 Ω at 5 W. At 12 V, a 100 Ω load dissipates:</p>
+      <div class="eq">$$P=\frac{V^2}{R}=\frac{(12\ \text{V})^2}{100\ \Omega}=1.44\ \text{W}$$</div>
+      <p>That sits well inside the 5 W rating. Checking power dissipation, not only resistance, is now part of how I size any load or sense resistor.</p>
+      <div class="callout">
+        <strong>What I did not measure</strong>
+        <p>We had no timer, so trip times were too imprecise to report. I make no claim about the inverse-time curve's accuracy. Measuring it with an oscilloscope against the standard curve is the natural next step.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#goal">Goal</a></li>
+      <li><a href="#design">How it works</a></li>
+      <li><a href="#role">My contribution</a></li>
+      <li><a href="#results">Verification</a></li>
+    </ol>
+  </aside>
+  </div>
+
+  <nav class="next-prev" aria-label="Projects">
+    <a href="/projects/buck-converter/">← Buck converter</a>
+    <a href="/projects/motor-protection-relay/">Motor-protection relay →</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Alex Vu</span>
+    <span>Static site, no trackers. Built by hand.</span>
+  </div>
+</footer>
+
+<script src="/assets/vendor/katex/katex.min.js"></script>
+<script src="/assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+</script>
+</body>
+</html>

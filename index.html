@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>John · Electrical Engineering · Power Electronics &amp; Protection</title>
-<meta name="description" content="Electrical engineering student at the University of Houston focused on power systems. Portfolio of power electronics, protection and embedded hardware projects.">
-<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)">
+<title>Alex Vu · Electrical Engineering · Power Electronics &amp; Protection</title>
+<meta name="description" content="Alex Vu, electrical engineering student at the University of Houston (3.75 GPA, Dean's List) focused on power systems. Power electronics, protection and embedded hardware projects.">
+<meta name="theme-color" content="#0B1120">
 <link rel="canonical" href="https://alexvu-uh.github.io/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="John · Electrical Engineering · Power Electronics &amp; Protection">
+<meta property="og:title" content="Alex Vu · Electrical Engineering · Power Electronics &amp; Protection">
 <meta property="og:description" content="Power electronics, protection and embedded hardware projects from an EE student at the University of Houston.">
 <meta property="og:url" content="https://alexvu-uh.github.io/">
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,9 +21,10 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Home"><span class="brand-mark" aria-hidden="true">JW</span><span>John</span></a>
+    <a class="brand" href="/" aria-label="Alex Vu, home"><span class="brand-mark" aria-hidden="true">AV</span><span>Alex Vu</span></a>
     <nav class="nav" aria-label="Primary">
       <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -35,14 +35,23 @@
 
   <div class="hero">
     <div class="wrap">
-      <p class="eyebrow"><span>Electrical Engineering</span><span>University of Houston</span><span>Houston, TX</span></p>
+      <p class="eyebrow"><span>Electrical Engineering</span><span>University of Houston</span><span>Class of 2028</span><span>Houston, TX</span></p>
       <h1>I design and build <em>power electronics</em> and protection hardware.</h1>
-      <p class="lede">Power systems student working from first-principles calculations, through simulation, to boards and firmware I can measure. Currently documenting a buck converter and a motor-protection relay end to end.</p>
+      <p class="lede">I work from first-principles calculations, through simulation, to circuits I can measure, and I write down every tradeoff along the way. On the Dean's List since Fall 2024, and working since December 2024.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#work">View projects <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="mailto:avu77329@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="btn" href="https://github.com/AlexVu-UH" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="status">Open to summer 2027 internships · power systems, oil &amp; gas</p>
+      <p class="status">Open to internships and co-ops · power systems, oil &amp; gas</p>
+
+      <div class="proof" role="list" aria-label="At a glance">
+        <div role="listitem"><b>3.75</b><span>GPA, B.S. Electrical Engineering</span></div>
+        <div role="listitem"><b>Dean's List</b><span>Every semester since Fall 2024</span></div>
+        <div role="listitem"><b>May 2028</b><span>Expected graduation</span></div>
+        <div role="listitem"><b>8+</b><span>Patients a day as an optometric technician, alongside classes</span></div>
+      </div>
     </div>
   </div>
 
@@ -60,23 +69,38 @@
               <path d="M70,110 L70,50 L137,50 L137,110 L230,110 L230,50 L297,50 L297,110 L390,110 L390,50 L457,50 L457,110 L550,110" fill="none" stroke="var(--ink)" stroke-width="2.25" stroke-linejoin="round"/>
               <path d="M70,225 L137,165 L230,225 L297,165 L390,225 L457,165 L550,225" fill="none" stroke="var(--accent)" stroke-width="2.25" stroke-linejoin="round"/>
               <g fill="var(--muted)" font-size="12" text-anchor="end"><text x="60" y="54">12 V</text><text x="60" y="114">0 V</text><text x="60" y="169">2.2 A</text><text x="60" y="229">1.6 A</text></g>
-              <g fill="var(--muted)" font-size="12"><text x="76" y="132" fill="var(--ink)">V(SW)</text><text x="76" y="187" fill="var(--accent)">I(L)</text></g>
+              <g font-size="12"><text x="76" y="132" fill="var(--ink)">V(SW)</text><text x="76" y="187" fill="var(--accent)">I(L)</text></g>
             </svg>
           </div>
           <div class="card-body">
-            <div class="meta"><span class="chip state">Rev 4 · pre-fabrication</span><span>2026</span></div>
+            <div class="meta"><span class="chip state">Rev 4 · pre-fabrication</span><span>Summer 2026</span></div>
             <h3><a href="/projects/buck-converter/">12 V → 5 V buck converter</a></h3>
             <p>A full design cycle on a TPS54331D regulator: hand design, LTspice validation, KiCad layout, and a board ready for fabrication.</p>
             <ul class="facts">
-              <li>Hand-calculated ripple matched simulation within 3.4%</li>
-              <li>Found the inductor DCR dominates the loss budget in the first-pass model</li>
-              <li>Layout built around the hot loop; zero violations in scripted clearance checks</li>
+              <li>Hand-calculated output ripple matched simulation within 3.4%</li>
+              <li>Found that inductor DCR dominates the loss budget in the first-pass model</li>
+              <li>Layout built around the switching loop; zero violations in scripted clearance checks</li>
             </ul>
             <span class="more">Read the case study →</span>
           </div>
         </article>
 
         <div class="cards two">
+
+          <!-- Circuit breaker -->
+          <article class="card compact">
+            <div class="card-body">
+              <div class="meta"><span class="chip done">Complete</span><span>Fall 2026 · team of 5</span></div>
+              <h3><a href="/projects/solid-state-circuit-breaker/">Solid-state DC circuit breaker</a></h3>
+              <p>A 12 V breaker with adjustable pickup and both inverse-time and instantaneous trips. I designed the schematic and took the test data.</p>
+              <ul class="facts">
+                <li>Pickup adjustable from 50 to 150 mA</li>
+                <li>Measured values agreed with calculated and simulated values</li>
+              </ul>
+              <div class="meta"><span class="chip">LM324</span><span class="chip">LM339</span><span class="chip">Protection</span></div>
+              <span class="more">Read the case study →</span>
+            </div>
+          </article>
 
           <!-- Motor protection relay -->
           <article class="card compact">
@@ -94,12 +118,26 @@
             <div class="card-body">
               <div class="meta"><span class="chip done">Complete</span><span>May 2026</span></div>
               <h3>Op-amp high-pass filter</h3>
-              <p>Simulated inverting and non-inverting LM741 filters in LTspice, then measured the bench frequency response against theory.</p>
+              <p>Simulated inverting and non-inverting LM741 filters in LTspice, then measured the bench frequency response from 0.1 kHz to 100 kHz.</p>
               <ul class="facts">
                 <li>Within 8% of theory through 20 kHz</li>
-                <li>Traced the 39.5% error at 100 kHz to the op-amp's gain-bandwidth limit</li>
+                <li>Traced the 39.5% error at 100 kHz to the op-amp's gain-bandwidth limit, not measurement error</li>
               </ul>
               <div class="meta"><span class="chip">LM741</span><span class="chip">LTspice</span><span class="chip">Bench test</span></div>
+            </div>
+          </article>
+
+          <!-- Traffic light controller -->
+          <article class="card compact">
+            <div class="card-body">
+              <div class="meta"><span class="chip done">Complete</span><span>April 2026</span></div>
+              <h3>Traffic light controller</h3>
+              <p>A 4-bit state machine covering 10 of 16 possible states, with next-state and output logic derived by Boolean algebra and Karnaugh maps.</p>
+              <ul class="facts">
+                <li>A custom Johnson-counter sequence cut the design from about 25 to 30 gates to about 16 components</li>
+                <li>Built on a breadboard and tested for phase timing and state transitions</li>
+              </ul>
+              <div class="meta"><span class="chip">Digital logic</span><span class="chip">Karnaugh maps</span><span class="chip">Breadboard</span></div>
             </div>
           </article>
 
@@ -115,18 +153,52 @@
     </div>
   </section>
 
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="section-head"><span class="idx">02</span><h2 id="exp-h">Experience</h2></div>
+      <div class="jobs">
+
+        <article class="job">
+          <div class="when">Dec 2024 – present</div>
+          <div>
+            <h3>Optometric Technician</h3>
+            <p class="org">Refined Sight · Missouri City, TX</p>
+            <ul class="facts">
+              <li>See 8+ patients a day for full pre-exam workups: visual acuity, color vision and eye-pressure testing on the Optomap and autorefractor.</li>
+              <li>Operate and calibrate diagnostic equipment to keep measurements accurate, and flag anomalies in the electronic medical record before they reach the doctor.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when">Sep 2020 – Mar 2022</div>
+          <div>
+            <h3>Co-Founder &amp; Technician</h3>
+            <p class="org">Sienna Pro Detail · Houston, TX</p>
+            <ul class="facts">
+              <li>Co-founded and ran a small business from the ground up, with scheduling and inventory systems that supported 3+ vehicles a week.</li>
+              <li>Managed customers and operations independently, with no direct oversight.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
   <section id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <div class="section-head"><span class="idx">02</span><h2 id="about-h">About</h2></div>
+      <div class="section-head"><span class="idx">03</span><h2 id="about-h">About</h2></div>
       <div class="about">
         <div>
           <p>I am a junior studying electrical engineering at the University of Houston with a power systems focus. I want to work where large amounts of electrical power meet heavy industry, especially oil and gas and LNG facilities.</p>
-          <p>I learn by taking a design all the way to hardware. I choose the specification, calculate the parts, simulate to check the math, lay out the board, and write down every tradeoff, so the next revision starts from the reasons for the last one.</p>
+          <p>I learn by taking a design all the way to hardware. I choose the specification, calculate the parts, simulate to check the math, build or lay out the circuit, and write down every tradeoff, so the next revision starts from the reasons for the last one.</p>
         </div>
         <dl class="kv">
-          <dt>Degree</dt><dd>B.S. Electrical Engineering</dd>
+          <dt>Degree</dt><dd>B.S. Electrical Engineering, May 2028</dd>
           <dt>School</dt><dd>University of Houston, Cullen College of Engineering</dd>
-          <dt>Focus</dt><dd>Power systems</dd>
+          <dt>Standing</dt><dd>3.75 GPA · Dean's List, Fall 2024 to present</dd>
+          <dt>Coursework</dt><dd>Electromagnetic Waves, Signals &amp; Systems, Microprocessors, Electronics</dd>
           <dt>Location</dt><dd>Houston, TX</dd>
         </dl>
       </div>
@@ -135,11 +207,13 @@
 
   <section id="skills" aria-labelledby="skills-h">
     <div class="wrap">
-      <div class="section-head"><span class="idx">03</span><h2 id="skills-h">Tools</h2></div>
+      <div class="section-head"><span class="idx">04</span><h2 id="skills-h">Tools</h2></div>
       <div class="skills">
-        <div><h3>Design &amp; simulation</h3><ul><li>KiCad</li><li>LTspice</li></ul></div>
-        <div><h3>Build &amp; test</h3><ul><li>JLCPCB fabrication workflow</li><li>Bench measurement</li></ul></div>
-        <div><h3>Embedded &amp; control</h3><ul><li>ARM assembly <small>TM4C123</small></li><li>TwinCAT PLC simulation</li></ul></div>
+        <div><h3>Circuits &amp; analysis</h3><ul><li>AC/DC and phasor analysis</li><li>RLC circuits, RC filters</li><li>Op-amp configurations</li><li>Frequency response</li></ul></div>
+        <div><h3>Simulation &amp; test</h3><ul><li>LTspice</li><li>KiCad</li><li>Oscilloscope, multimeter</li><li>Breadboard prototyping</li></ul></div>
+        <div><h3>Hardware</h3><ul><li>Hand soldering</li><li>Bench bring-up and validation</li><li>JLCPCB fabrication workflow</li></ul></div>
+        <div><h3>Digital &amp; embedded</h3><ul><li>State machine design</li><li>Boolean minimization</li><li>ARM assembly <small>TM4C123</small></li></ul></div>
+        <div><h3>Programming</h3><ul><li>Python</li><li>MATLAB</li><li>C</li></ul></div>
         <div><h3>Power systems</h3><ul><li>Overcurrent protection <small>in progress</small></li><li>ETAP <small>learning</small></li></ul></div>
       </div>
     </div>
@@ -147,9 +221,11 @@
 
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <div class="section-head"><span class="idx">04</span><h2 id="contact-h">Contact</h2></div>
-      <p style="max-width:56ch">If you are hiring for a power, protection or controls internship, I would like to hear from you.</p>
+      <div class="section-head"><span class="idx">05</span><h2 id="contact-h">Contact</h2></div>
+      <p style="max-width:56ch">I am looking for an internship or co-op in power systems, protection or controls. If you are hiring, I would like to hear from you.</p>
       <div class="contact-grid">
+        <a class="btn primary" href="mailto:avu77329@gmail.com">avu77329@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="btn" href="https://github.com/AlexVu-UH" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -159,7 +235,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 John</span>
+    <span>© 2026 Alex Vu</span>
     <span>Static site, no trackers. Built by hand.</span>
   </div>
 </footer>

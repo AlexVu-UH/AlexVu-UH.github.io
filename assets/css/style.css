@@ -1,7 +1,7 @@
 /* ==========================================================================
    Portfolio stylesheet
    Design language: engineering drawing — paper, ink, one copper accent,
-   monospace for data. Light by default, dark via prefers-color-scheme.
+   monospace for data. Dark navy theme.
    ========================================================================== */
 
 /* ---- Fonts (self-hosted, latin subset) ---------------------------------- */
@@ -12,36 +12,27 @@
 @font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
 
 /* ---- Tokens ------------------------------------------------------------- */
+/* Palette: navy = trust and competence, blue = reliability and precision,
+   amber = energy and work, used sparingly to mark what matters. */
 :root{
-  --paper:#f5f2ea;
-  --surface:#ece8dc;
-  --ink:#16191c;
-  --muted:#565d64;
-  --rule:#d8d2c3;
-  --accent:#b0420d;          /* text-safe on --paper (≈5.6:1) */
-  --accent-soft:#f0d9cb;
-  --ok:#2f6b3a;
-  --grid:rgba(22,25,28,.045);
+  color-scheme:dark;
+  --paper:#0B1120;            /* page background */
+  --surface:#131C31;          /* cards, figures */
+  --ink:#F1F5F9;              /* primary text */
+  --muted:#94A3B8;            /* secondary text */
+  --rule:#243049;             /* hairlines */
+  --accent:#38BDF8;           /* engineering blue: links, CTAs */
+  --accent-deep:#2563EB;      /* fills only, not text */
+  --amber:#F59E0B;            /* key numbers, in-progress states */
+  --ok:#34D399;               /* pass / available */
+  --grid:rgba(56,189,248,.05);
 
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 
   --w:1080px;
   --gutter:clamp(1.25rem,4vw,2.5rem);
-  --radius:4px;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --paper:#0f1214;
-    --surface:#171b1e;
-    --ink:#e9e6de;
-    --muted:#9aa1a8;
-    --rule:#2a3035;
-    --accent:#ff9a62;
-    --accent-soft:#2b1d14;
-    --ok:#7bc58a;
-    --grid:rgba(233,230,222,.04);
-  }
+  --radius:6px;
 }
 
 /* ---- Base --------------------------------------------------------------- */
@@ -54,9 +45,11 @@ body{
   color:var(--ink);
   background:var(--paper);
   background-image:
+    radial-gradient(60rem 28rem at 15% -5%,rgba(37,99,235,.22),transparent 70%),
     linear-gradient(var(--grid) 1px,transparent 1px),
     linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:32px 32px;
+  background-size:auto,32px 32px,32px 32px;
+  background-repeat:no-repeat,repeat,repeat;
 }
 img,svg{max-width:100%;height:auto;display:block}
 a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -88,12 +81,13 @@ ul{margin:0;padding:0}
 .eyebrow span+span::before{content:"/";margin-right:1rem;color:var(--rule)}
 .hero h1{font-size:clamp(2.25rem,6vw,4.1rem);max-width:19ch;letter-spacing:-.025em;font-weight:600}
 .hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1 em.amber{color:var(--amber)}
 .lede{font-size:clamp(1.1rem,2vw,1.3rem);color:var(--muted);max-width:56ch;margin-top:1.5rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.25rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;font:500 .9rem var(--mono);text-decoration:none;padding:.8rem 1.15rem;border:1.5px solid var(--ink);border-radius:var(--radius);color:var(--ink);background:transparent;transition:background .15s,color .15s,transform .15s}
-.btn:hover{background:var(--ink);color:var(--paper)}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:500 .9rem var(--mono);text-decoration:none;padding:.8rem 1.15rem;border:1.5px solid var(--rule);border-radius:var(--radius);color:var(--ink);background:var(--surface);transition:border-color .15s,color .15s,background .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .status{display:inline-flex;align-items:center;gap:.6rem;margin-top:2.25rem;font:400 .85rem var(--mono);color:var(--muted)}
 .status::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
 
@@ -105,10 +99,10 @@ section{padding:clamp(2.5rem,6vw,4.5rem) 0}
 
 /* ---- Project cards ------------------------------------------------------ */
 .cards{display:grid;gap:1.5rem}
-.card{background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;display:grid;position:relative;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;display:grid;position:relative;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent)}
 .card.featured{grid-template-columns:1.05fr 1fr}
-.card-fig{background:var(--surface);border-right:1px solid var(--rule);padding:1.25rem;display:grid;place-items:center}
+.card-fig{background:var(--paper);border-right:1px solid var(--rule);padding:1.25rem;display:grid;place-items:center}
 .card-fig svg{width:100%}
 .card-body{padding:clamp(1.25rem,3vw,2rem);display:flex;flex-direction:column;gap:.9rem}
 .card h3{font-size:1.45rem}
@@ -117,8 +111,8 @@ section{padding:clamp(2.5rem,6vw,4.5rem) 0}
 .card p{color:var(--muted);margin:0}
 .meta{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;font:400 .78rem var(--mono);color:var(--muted)}
 .chip{display:inline-block;padding:.15rem .55rem;border:1px solid var(--rule);border-radius:99px;font:500 .72rem var(--mono);letter-spacing:.02em;color:var(--muted);background:var(--paper)}
-.chip.state{border-color:var(--accent);color:var(--accent)}
-.chip.done{border-color:var(--ok);color:var(--ok)}
+.chip.state{border-color:var(--amber);color:var(--amber)}
+.chip.done{border-color:var(--accent);color:var(--accent)}
 .facts{list-style:none;display:grid;gap:.35rem;font-size:.95rem;color:var(--ink)}
 .facts li{padding-left:1.2rem;position:relative}
 .facts li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
@@ -151,11 +145,11 @@ section{padding:clamp(2.5rem,6vw,4.5rem) 0}
 .proj-hero h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em;max-width:22ch}
 .proj-hero .lede{margin-top:1.1rem}
 .proj-hero .meta{margin-top:1.5rem}
-.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:2rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper)}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:2rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface)}
 .spec div{padding:.9rem 1.1rem;border-right:1px solid var(--rule)}
 .spec div:last-child{border-right:0}
 .spec dt{font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-.spec dd{margin:.25rem 0 0;font:500 1.05rem var(--mono)}
+.spec dd{margin:.25rem 0 0;font:500 1.05rem var(--mono);color:var(--amber)}
 @media (max-width:640px){.spec div{border-right:0;border-bottom:1px solid var(--rule)}.spec div:last-child{border-bottom:0}}
 
 .article{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:clamp(2rem,5vw,4rem);align-items:start;padding-bottom:3rem}
@@ -174,10 +168,10 @@ section{padding:clamp(2.5rem,6vw,4.5rem) 0}
 .toc a:hover{color:var(--accent)}
 @media (max-width:900px){.article{grid-template-columns:1fr}.toc{display:none}.card.featured{grid-template-columns:1fr}.card-fig{border-right:0;border-bottom:1px solid var(--rule)}.about{grid-template-columns:1fr}.cards.two{grid-template-columns:1fr}}
 
-.eq{margin:1.1rem 0;padding:.9rem 1.1rem;background:var(--surface);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;overflow-x:auto}
+.eq{margin:1.1rem 0;padding:.9rem 1.1rem;background:var(--surface);border-left:3px solid var(--accent-deep);border-radius:0 var(--radius) var(--radius) 0;overflow-x:auto}
 .eq .katex-display{margin:.35rem 0}
-.callout{margin:1.5rem 0;padding:1rem 1.2rem;border:1px solid var(--rule);border-left:3px solid var(--accent);background:var(--paper);border-radius:0 var(--radius) var(--radius) 0}
-.callout strong{font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:.3rem}
+.callout{margin:1.5rem 0;padding:1rem 1.2rem;border:1px solid var(--rule);border-left:3px solid var(--amber);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0}
+.callout strong{font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--amber);display:block;margin-bottom:.3rem}
 .callout p{margin:0;max-width:none}
 
 figure{margin:1.75rem 0}
@@ -186,26 +180,26 @@ figcaption{font:400 .8rem/1.5 var(--mono);color:var(--muted);margin-top:.6rem}
 .fig svg text{font-family:var(--mono)}
 
 .table-wrap{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--rule);border-radius:var(--radius)}
-table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--surface)}
 th,td{text-align:left;padding:.65rem .9rem;border-bottom:1px solid var(--rule);white-space:nowrap}
 tr:last-child td{border-bottom:0}
-th{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--surface)}
+th{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--paper)}
 td.num,th.num{text-align:right;font-family:var(--mono)}
 td.ok{color:var(--ok);font-family:var(--mono);font-weight:500}
 
 .bars{list-style:none;display:grid;gap:.7rem;margin:1.25rem 0}
 .bars li{display:grid;grid-template-columns:9.5rem 1fr 7.5rem;gap:.9rem;align-items:center;font-size:.92rem}
 .bars .track{height:.9rem;background:var(--surface);border-radius:2px;overflow:hidden}
-.bars .fill{display:block;height:100%;width:var(--v);background:var(--ink);border-radius:2px}
-.bars li:first-child .fill{background:var(--accent)}
+.bars .fill{display:block;height:100%;width:var(--v);background:var(--accent-deep);border-radius:2px}
+.bars li:first-child .fill{background:var(--amber)}
 .bars .val{font:400 .82rem var(--mono);text-align:right;color:var(--muted)}
 @media (max-width:560px){.bars li{grid-template-columns:1fr 6.5rem}.bars .track{grid-column:1/-1;grid-row:2}}
 
 .timeline{list-style:none;border-left:1px solid var(--rule);margin:1.25rem 0;display:grid;gap:1rem;padding-left:1.3rem}
 .timeline li{position:relative}
 .timeline li::before{content:"";position:absolute;left:calc(-1.3rem - 5px);top:.55rem;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--muted)}
-.timeline li.done::before{background:var(--ok);border-color:var(--ok)}
-.timeline li.now::before{background:var(--accent);border-color:var(--accent)}
+.timeline li.done::before{background:var(--accent);border-color:var(--accent)}
+.timeline li.now::before{background:var(--amber);border-color:var(--amber)}
 .timeline b{font-weight:500}
 .timeline small{display:block;font:400 .78rem var(--mono);color:var(--muted)}
 
@@ -220,3 +214,29 @@ td.ok{color:var(--ok);font-family:var(--mono);font-weight:500}
 /* ---- Scrollable figure for wide diagrams on small screens --------------- */
 .fig.scroll{overflow-x:auto}
 .fig.scroll svg{min-width:560px}
+
+
+/* ---- Proof strip (credentials at a glance) ------------------------------ */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);margin-top:3rem;overflow:hidden}
+.proof div{padding:1.1rem 1.25rem;border-right:1px solid var(--rule)}
+.proof div:last-child{border-right:0}
+.proof b{display:block;font:500 1.6rem/1.1 var(--mono);color:var(--amber);letter-spacing:-.02em}
+.proof span{display:block;margin-top:.4rem;font:400 .78rem/1.4 var(--mono);color:var(--muted)}
+@media (max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof div:nth-child(2){border-right:0}.proof div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+/* ---- Experience --------------------------------------------------------- */
+.jobs{display:grid;gap:2rem}
+.job{display:grid;grid-template-columns:11rem 1fr;gap:1rem 2rem}
+.job .when{font:400 .8rem/1.5 var(--mono);color:var(--muted);padding-top:.3rem}
+.job h3{font-size:1.15rem}
+.job .org{color:var(--muted);font-size:.95rem;margin:.15rem 0 .7rem}
+@media (max-width:700px){.job{grid-template-columns:1fr}}
+
+/* ---- Small screens: keep the header on one line ------------------------- */
+.brand{white-space:nowrap}
+@media (max-width:520px){
+  .brand span:not(.brand-mark){display:none}
+  .nav{gap:.9rem}
+  .nav a{font-size:.72rem;letter-spacing:.04em}
+  .proof b{font-size:1.2rem;overflow-wrap:anywhere}
+}
