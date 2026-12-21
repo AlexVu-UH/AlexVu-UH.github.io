@@ -122,10 +122,11 @@
             <div class="card-body">
               <div class="meta"><span class="chip done">Complete</span><span>May 2026</span></div>
               <h3>Op-amp high-pass filter</h3>
-              <p>Simulated inverting and non-inverting LM741 filters in LTspice, then measured the bench frequency response from 0.1 kHz to 100 kHz.</p>
+              <p>Designed an inverting active high-pass filter (1.5 k&Omega; input resistor, 10 k&Omega; feedback, 10.6 nF), simulated it in LTspice, then measured its frequency response from 0.1 kHz to 100 kHz.</p>
               <ul class="facts">
+                <li>Passband gain of 6.7 (16.5 dB) with a corner near 10 kHz, from the component values</li>
                 <li>Within 8% of theory through 20 kHz</li>
-                <li>Traced the 39.5% error at 100 kHz to the op-amp's gain-bandwidth limit, not measurement error</li>
+                <li>Traced the 39.5% error at 100 kHz to the op-amp's gain-bandwidth limit, not measurement error. A single-pole model with a gain-bandwidth product near 0.5 MHz reproduces both the 8% and 39.5% figures</li>
               </ul>
               <div class="meta"><span class="chip">LM741</span><span class="chip">LTspice</span><span class="chip">Bench test</span></div>
             </div>
