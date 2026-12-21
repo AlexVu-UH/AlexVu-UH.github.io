@@ -106,9 +106,10 @@
         </article>
         <article class="card">
           <div class="media slides" data-slides>
-            <img src="/assets/media/breaker-build-main-board.jpg" alt="The main breadboard circuit of the electronic circuit breaker" class="on" decoding="async">
-            <img src="/assets/media/breaker-build-both-boards.jpg" alt="Two breadboards: the main circuit above and the indicator board with two LEDs below" aria-hidden="true" class="" decoding="async">
-            <img src="/assets/media/breaker-build-indicator-board.jpg" alt="The indicator board: a green LED and a red LED show whether the breaker has tripped" aria-hidden="true" class="" decoding="async">
+            <span class="cap" aria-hidden="true"></span>
+            <img data-cap="The main circuit" src="/assets/media/breaker-build-main-board.jpg" alt="The main breadboard circuit of the electronic circuit breaker" class="on" decoding="async">
+            <img data-cap="The full build: main circuit and indicator board" src="/assets/media/breaker-build-both-boards.jpg" alt="Two breadboards: the main circuit above and the indicator board with two LEDs below" aria-hidden="true" class="" decoding="async">
+            <img data-cap="Indicator board: LEDs show tripped or not" src="/assets/media/breaker-build-indicator-board.jpg" alt="The indicator board: a green LED and a red LED show whether the breaker has tripped" aria-hidden="true" class="" decoding="async">
           </div>
           <div class="body">
             <div class="meta"><span>Fall 2026 · group project</span></div>
@@ -138,14 +139,16 @@
           </div>
         </article>
         <article class="card">
-          <div class="media">
-            <svg viewBox="0 0 640 360" role="img" aria-label="Chart: the filter holds back low frequencies and boosts higher ones, then fades at very high frequencies">
+          <div class="media slides" data-slides>
+            <span class="cap" aria-hidden="true"></span>
+            <div class="sl on" data-cap="The idea: weak at low pitch, boosted in the middle, fading at high"><svg viewBox="0 0 640 360" role="img" aria-label="Chart: the filter holds back low frequencies and boosts higher ones, then fades at very high frequencies">
               <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M60 50V300H590" stroke="var(--rule)"/>
                 <path d="M70 285C150 285 200 125 290 112H380C470 112 530 205 585 262" stroke="var(--accent)"/>
               </g>
               <g fill="var(--muted)" font-size="19"><text x="70" y="44">Signal strength</text><text x="590" y="330" text-anchor="end">Frequency</text><text x="72" y="330">Low: held back</text><text x="235" y="92" fill="var(--ink)">Middle: boosted</text><text x="395" y="232">High: fades out</text></g>
-            </svg>
+            </svg></div>
+            <img data-cap="The circuit on the bench with power supply and scope" src="/assets/media/opamp-bench.jpg" alt="The op-amp filter circuit on a breadboard, with one eight-pin chip and a few resistors, wired to a bench power supply and an oscilloscope showing a sine wave" aria-hidden="true" decoding="async">
           </div>
           <div class="body">
             <div class="meta"><span>Spring 2026</span></div>
@@ -157,9 +160,10 @@
         </article>
         <article class="card wide">
           <div class="media slides" data-slides>
-            <img src="/assets/media/basketball-inside.jpg" alt="Inside the basketball game: a LaunchPad board and a breadboard with score LEDs, buttons and a buzzer, with the hoop and servo above" class="on" decoding="async">
-            <img src="/assets/media/basketball-finished.jpg" alt="The finished basketball game cabinet covered in printed photos, with the score LEDs on a breadboard at the side" aria-hidden="true" class="" decoding="async">
-            <img src="/assets/media/basketball-cabinet.jpg" alt="The basketball game cabinet: a snack box with a small hoop and backboard at the back" aria-hidden="true" class="" decoding="async">
+            <span class="cap" aria-hidden="true"></span>
+            <img data-cap="Inside: LaunchPad, score LEDs, buttons, buzzer and servo" src="/assets/media/basketball-inside.jpg" alt="Inside the basketball game: a LaunchPad board and a breadboard with score LEDs, buttons and a buzzer, with the hoop and servo above" class="on" decoding="async">
+            <img data-cap="The finished game" src="/assets/media/basketball-finished.jpg" alt="The finished basketball game cabinet covered in printed photos, with the score LEDs on a breadboard at the side" aria-hidden="true" class="" decoding="async">
+            <img data-cap="The cabinet and hoop" src="/assets/media/basketball-cabinet.jpg" alt="The basketball game cabinet: a snack box with a small hoop and backboard at the back" aria-hidden="true" class="" decoding="async">
           </div>
           <div class="body">
             <div class="meta"><span>Fall 2026 · team project</span></div>
@@ -171,8 +175,9 @@
         </article>
         <article class="card wide">
           <div class="media mixed" data-mixed>
-            <video class="on" src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted playsinline preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
-            <img src="/assets/media/traffic-light-photo.jpg" alt="The traffic light controller breadboard with its tangle of jumper wires and a column of green, yellow and red LEDs" aria-hidden="true" decoding="async">
+            <span class="cap" aria-hidden="true"></span>
+            <video data-cap="The build running, about once a second" class="on" src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted playsinline preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
+            <img data-cap="The breadboard and its lights" src="/assets/media/traffic-light-photo.jpg" alt="The traffic light controller breadboard with its tangle of jumper wires and a column of green, yellow and red LEDs" aria-hidden="true" decoding="async">
           </div>
           <div class="body">
             <div class="meta"><span>Spring 2026</span></div>
@@ -315,13 +320,14 @@
 <dialog class="proj" id="d-opamp" aria-labelledby="d-opamp-h">
   <div class="d-inner">
     <button type="button" class="d-close" data-close aria-label="Close project">×</button>
-    <div class="d-media"><svg viewBox="0 0 640 360" role="img" aria-label="Chart: the filter holds back low frequencies and boosts higher ones, then fades at very high frequencies">
+    <div class="d-media"><div class="gallery" tabindex="0" aria-label="Drawing and photo, click to switch"><figure><svg viewBox="0 0 640 360" role="img" aria-label="Chart: the filter holds back low frequencies and boosts higher ones, then fades at very high frequencies">
               <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M60 50V300H590" stroke="var(--rule)"/>
                 <path d="M70 285C150 285 200 125 290 112H380C470 112 530 205 585 262" stroke="var(--accent)"/>
               </g>
               <g fill="var(--muted)" font-size="19"><text x="70" y="44">Signal strength</text><text x="590" y="330" text-anchor="end">Frequency</text><text x="72" y="330">Low: held back</text><text x="235" y="92" fill="var(--ink)">Middle: boosted</text><text x="395" y="232">High: fades out</text></g>
-            </svg></div>
+            </svg><figcaption>The idea: weak at low pitch, boosted in the middle, fading at high.</figcaption></figure><figure><img src="/assets/media/opamp-bench.jpg" alt="The op-amp filter circuit on a breadboard, with one eight-pin chip and a few resistors, wired to a bench power supply and an oscilloscope showing a sine wave" loading="lazy" decoding="async"><figcaption>The circuit on the bench, with the power supply and oscilloscope.</figcaption></figure></div>
+    </div>
     <div class="d-body">
       <div class="meta"><span>Spring 2026</span></div>
       <h2 id="d-opamp-h">Op-amp filter</h2>
@@ -380,10 +386,11 @@
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Video card: play the video once, show the photo for a few seconds, then play the video again.
   [].forEach.call(document.querySelectorAll('[data-mixed]'),function(box){
-    var v=box.querySelector('video'),im=box.querySelector('img'),t=null,live=false;
+    var v=box.querySelector('video'),im=box.querySelector('img'),t=null,live=false,cap=box.querySelector('.cap');
+    function say(el){if(cap)cap.textContent=el.getAttribute('data-cap')||'';}say(v);
     if(!('IntersectionObserver' in window)){v.setAttribute('controls','');return;}
-    function showVideo(){im.classList.remove('on');im.setAttribute('aria-hidden','true');v.classList.add('on');v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}
-    function showPhoto(){v.classList.remove('on');im.classList.add('on');im.removeAttribute('aria-hidden');t=setTimeout(function(){if(live)showVideo();},4000);}
+    function showVideo(){say(v);im.classList.remove('on');im.setAttribute('aria-hidden','true');v.classList.add('on');v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}
+    function showPhoto(){say(im);v.classList.remove('on');im.classList.add('on');im.removeAttribute('aria-hidden');t=setTimeout(function(){if(live)showVideo();},4000);}
     v.addEventListener('ended',function(){if(live)showPhoto();});
     box.addEventListener('click',function(){if(!v.classList.contains('on')){clearTimeout(t);showVideo();}else if(v.paused){v.play();}else{v.pause();}});
     new IntersectionObserver(function(es){es.forEach(function(e){
@@ -395,11 +402,12 @@
 
   // Photo slideshows on cards: change every few seconds while the card is on screen.
   [].forEach.call(document.querySelectorAll('[data-slides]'),function(box){
-    var imgs=[].slice.call(box.querySelectorAll('img')),k=0,t=null;
+    var imgs=[].slice.call(box.querySelectorAll('img,.sl')),k=0,t=null,cap=box.querySelector('.cap');
+    function setCap(){if(cap)cap.textContent=imgs[k].getAttribute('data-cap')||'';}setCap();
     if(imgs.length<2)return;
     function show(n){
       imgs[k].classList.remove('on');imgs[k].setAttribute('aria-hidden','true');
-      k=n%imgs.length;imgs[k].classList.add('on');imgs[k].removeAttribute('aria-hidden');
+      k=n%imgs.length;imgs[k].classList.add('on');imgs[k].removeAttribute('aria-hidden');setCap();
     }
     var hold=false;box.addEventListener('mouseenter',function(){hold=true;});box.addEventListener('mouseleave',function(){hold=false;});
     function start(){if(!t)t=setInterval(function(){if(!hold)show(k+1);},3500);}
