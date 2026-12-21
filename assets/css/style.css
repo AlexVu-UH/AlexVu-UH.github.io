@@ -240,3 +240,5 @@ dialog.proj::backdrop{background:rgba(5,8,16,.8);backdrop-filter:blur(4px);-webk
 .media .snd{position:absolute;top:.6rem;right:.6rem;z-index:5;padding:.4rem .7rem;border-radius:999px;border:1px solid var(--rule);background:rgba(11,17,32,.85);color:var(--ink);font:500 .74rem/1 var(--mono);cursor:pointer}
 .media .snd:hover,.media .snd:focus-visible{border-color:var(--accent);color:var(--accent)}
 .media .snd[hidden]{display:none}
+
+.card.no-media{align-self:start}
