@@ -113,27 +113,47 @@
       <h3>Trip characteristic</h3>
       <p>The inverse-time element uses the IEC standard-inverse curve, stored as a lookup table in flash:</p>
       <div class="eq">$$t(I)=\frac{\text{TMS}\cdot k}{\left(I/I_p\right)^{\alpha}-1},\qquad k=0.14,\ \alpha=0.02$$</div>
-      <p>An instantaneous element (the 50 function) trips when the reading stays above a high threshold for three consecutive samples. Pickup and TMS are chosen after the motor's running current is measured, so the relay rides through the starting surge and trips on a stall.</p>
+      <p>An instantaneous element (the 50 function) trips when the reading stays above a high threshold for three consecutive samples. The initial pickup sits below the predicted stall current of about 0.5 A. It will be moved once the motor's running current is measured through the shunt.</p>
     </section>
 
-    <section id="tests">
-      <h2><span class="idx">04</span>Firmware bench tests</h2>
-      <p>Before any real current flows, I tested the firmware with resistor dividers standing in for the amplified shunt signal. These tests check the clock, the ADC and the trip logic. They do not yet carry motor current.</p>
+    <section id="settings">
+      <h2><span class="idx">04</span>Settings and coordination</h2>
+      <p>The firmware starts with initial settings of 0.40 A pickup (501 ADC counts), TMS 0.1, and an instantaneous element at 2.32 A (about 5.8 × pickup). Timing begins at 1.05 × pickup. These get refined once the motor's running current is measured through the shunt.</p>
+      <p>The 1.6 A time-lag fuse is the upstream device. The rule I check against its datasheet curve is that the fuse's minimum melting time must exceed the relay's trip time by at least 0.3 s and by a factor of at least 1.33:</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Test</th><th>What it checks</th><th>Result</th></tr></thead>
+          <thead><tr><th>Fault level</th><th class="num">Current</th><th class="num">Relay trip time</th><th class="num">Fuse minimum time</th><th>Margin</th></tr></thead>
           <tbody>
-            <tr><td>1 · UART and clock</td><td>Timing base for trip times</td><td class="ok">About 0.1% error</td></tr>
-            <tr><td>2 · ADC dividers</td><td>Counts at known voltages</td><td class="ok">Noise about 3 counts</td></tr>
-            <tr><td>3 · Trip logic</td><td>51 inverse-time and 50 instantaneous</td><td class="ok">51 timed trips; 50 latches</td></tr>
-            <tr><td>4 · Trip output</td><td>PB2 drives the switch</td><td class="ok">High = on, low = tripped</td></tr>
+            <tr><td>6 × pickup</td><td class="num">2.4 A</td><td class="num">0.384 s</td><td class="num">3600 s</td><td class="ok">Relay first</td></tr>
+            <tr><td>11 × pickup</td><td class="num">4.4 A</td><td class="num">0.285 s</td><td class="num">0.75 s</td><td class="ok">+0.47 s</td></tr>
           </tbody>
         </table>
       </div>
+      <p>Above about 6 × pickup the inverse-time element alone no longer coordinates with the fuse, so the instantaneous element covers that range.</p>
+    </section>
+
+    <section id="tests">
+      <h2><span class="idx">05</span>Firmware bench tests</h2>
+      <p>Before any real current flows, I tested the firmware with resistor dividers standing in for the amplified shunt signal. These tests check the clock, the ADC and the trip logic. They do not yet carry motor current.</p>
+      <div class="table-wrap">
+        <table class="wrapcells">
+          <thead><tr><th>Test</th><th>Measured</th><th>Expected</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Clock</td><td class="num">717 counts</td><td class="num">716 (PC time), about 0.1%</td></tr>
+            <tr><td>2 · ADC dividers</td><td class="num">2054–2057 · 370–375 · 3723–3727</td><td class="num">2048 · 372 · 3723</td></tr>
+            <tr><td>3 · 51 inverse-time trip</td><td class="num">1934 ms · 1051 ms</td><td class="num">1932–1936 ms · 1051–1052 ms</td></tr>
+            <tr><td>3 · 50 instantaneous trip</td><td class="num">Trips and latches</td><td class="num">Trips and latches</td></tr>
+            <tr><td>4 · Trip output</td><td class="num">PB2 low from the trip sample</td><td class="num">Low when tripped</td></tr>
+            <tr><td>5 · Reset lockout</td><td class="num">60 s lockout, then re-trip at 1051 ms</td><td class="num">60 s lockout</td></tr>
+            <tr><td>6 · Pulse timing</td><td class="num">3000 ms · 1000 ms</td><td class="num">3000 ms · 1000 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>ADC readings sit within a few counts of the divider values, and both trip times land inside the predicted windows from the standard-inverse curve.</p>
     </section>
 
     <section id="scope">
-      <h2><span class="idx">05</span>Scope and constraints</h2>
+      <h2><span class="idx">06</span>Scope and constraints</h2>
       <ul class="bul">
         <li><strong>Simulate, then build.</strong> An Excel coordination workbook sets the settings and models the 1.6 A fuse as the upstream device, so the relay is checked to clear a fault first.</li>
         <li><strong>Bench scale.</strong> A 6 V battery pack powers the load, with the fuse in series. The demo shows the logic. It is not a certified protection device and does not switch mains power.</li>
@@ -142,7 +162,7 @@
     </section>
 
     <section id="status">
-      <h2><span class="idx">06</span>Status</h2>
+      <h2><span class="idx">07</span>Status</h2>
       <ol class="timeline">
         <li class="done"><b>Design memo and Excel coordination workbook</b><small>Drafted</small></li>
         <li class="done"><b>Firmware through bench test 4</b><small>Tested with divider-simulated signals</small></li>
@@ -164,6 +184,7 @@
       <li><a href="#why">Why</a></li>
       <li><a href="#plan">Architecture</a></li>
       <li><a href="#design-values">Sensing chain</a></li>
+      <li><a href="#settings">Coordination</a></li>
       <li><a href="#tests">Bench tests</a></li>
       <li><a href="#scope">Scope</a></li>
       <li><a href="#status">Status</a></li>
@@ -173,7 +194,7 @@
 
   <nav class="next-prev" aria-label="Projects">
     <a href="/projects/solid-state-circuit-breaker/">← Solid-state circuit breaker</a>
-    <a href="/#work">All projects →</a>
+    <a href="/projects/traffic-light-controller/">Traffic light controller →</a>
   </nav>
 
 </div>

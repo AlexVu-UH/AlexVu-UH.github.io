@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic Light Controller · Alex Vu</title>
+<meta name="description" content="Case study: a four-bit state machine that runs a ten-state traffic light cycle, derived with Karnaugh maps and built from 7474, 7486 and 7408 logic ICs.">
+<meta name="theme-color" content="#0B1120">
+<link rel="canonical" href="https://alexvu-uh.github.io/projects/traffic-light-controller/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Traffic Light Controller">
+<meta property="og:description" content="A four-bit, ten-state controller derived with Karnaugh maps and built from discrete logic ICs.">
+<meta property="og:url" content="https://alexvu-uh.github.io/projects/traffic-light-controller/">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Alex Vu, home"><span class="brand-mark" aria-hidden="true">AV</span><span>Alex Vu</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <p class="crumbs"><a href="/#work">Work</a> / Traffic light controller</p>
+
+  <header class="proj-hero">
+    <h1>Traffic light controller</h1>
+    <p class="lede">A four-bit state machine that runs a ten-state North-South / East-West light cycle. I derived the logic with Karnaugh maps, simulated it, then wired it on a breadboard from 74-series ICs.</p>
+    <div class="meta"><span class="chip done">Complete</span><span>Spring 2026 · ECE 3441</span><span class="chip">Digital logic</span><span class="chip">Karnaugh maps</span><span class="chip">7474 / 7486 / 7408</span></div>
+    <dl class="spec">
+      <div><dt>State bits</dt><dd>4 (10 of 16)</dd></div>
+      <div><dt>Flip-flops</dt><dd>4 × D</dd></div>
+      <div><dt>Gates</dt><dd>1 XOR · 7 AND</dd></div>
+      <div><dt>Supply</dt><dd>5 V TTL</dd></div>
+    </dl>
+  </header>
+
+  <div class="article">
+  <div class="prose">
+
+    <section id="goal">
+      <h2><span class="idx">01</span>Goal</h2>
+      <p>Control six lamps (red, yellow and green for each street) through a repeating ten-clock cycle. Each street gets four green cycles, one yellow and five red, with the East-West pattern shifted to follow the North-South pattern.</p>
+      <p>The design lab compared three ways to build it, then I wired the best one myself in the follow-up lab.</p>
+    </section>
+
+    <section id="encoding">
+      <h2><span class="idx">02</span>Choosing the encoding</h2>
+      <div class="table-wrap">
+        <table class="wrapcells">
+          <thead><tr><th>Approach</th><th class="num">Flip-flops</th><th>Outcome</th></tr></thead>
+          <tbody>
+            <tr><td>8-bit, one bit per lamp state</td><td class="num">8</td><td>256 states, 246 unused (96.1%): impractical to minimize</td></tr>
+            <tr><td>4-bit binary count 0 to 9</td><td class="num">4</td><td>16-row table; states 10 to 15 are don't-cares</td></tr>
+            <tr><td><strong>4-bit custom sequence</strong></td><td class="num">4</td><td>State codes chosen from the lamp pattern; the shortest equations</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In the custom sequence, the lamp outputs reduce to one or two terms. North-South red is just flip-flop A, and East-West red is its complement.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>State</th><th class="num">ABCD</th><th>North-South</th><th>East-West</th></tr></thead>
+          <tbody>
+            <tr><td>1 – 4</td><td class="num">0000 → 0100 → 0110 → 0010</td><td>Green</td><td>Red</td></tr>
+            <tr><td>5</td><td class="num">0001</td><td>Yellow</td><td>Red</td></tr>
+            <tr><td>6 – 9</td><td class="num">1000 → 1100 → 1110 → 1010</td><td>Red</td><td>Green</td></tr>
+            <tr><td>10</td><td class="num">1001</td><td>Red</td><td>Yellow</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="logic">
+      <h2><span class="idx">03</span>Derived logic</h2>
+      <p>Karnaugh maps, with the six unused codes as don't-cares, gave these next-state and output equations:</p>
+      <div class="eq">
+        $$A^{+}=A\oplus D\qquad B^{+}=\overline{C}\,\overline{D}\qquad C^{+}=B\,\overline{D}\qquad D^{+}=\overline{B}\,C$$
+        $$\begin{aligned}R_{NS}&=A & Y_{NS}&=\overline{A}D & G_{NS}&=\overline{A}\,\overline{D}\\ R_{EW}&=\overline{A} & Y_{EW}&=AD & G_{EW}&=A\,\overline{D}\end{aligned}$$
+      </div>
+      <p>I checked every transition by hand against these equations. All ten states advance in the intended order, and the sequence wraps from 1001 back to 0000. Each of the six unused codes returns to the main cycle on the next clock, so a bad power-up state corrects itself.</p>
+      <figure>
+        <div class="fig scroll">
+          <svg viewBox="0 0 680 262" role="img" aria-labelledby="tl-t tl-d">
+<title id="tl-t">Lamp timing over one ten-clock cycle</title>
+<desc id="tl-d">North-south green is on for clock cycles 1 to 4, yellow for cycle 5, red for cycles 6 to 10. East-west red is on for cycles 1 to 5, green for cycles 6 to 9, yellow for cycle 10.</desc>
+<line x1="118" y1="52" x2="118" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="145.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">1</text>
+<text x="145.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">0000</text>
+<line x1="172" y1="52" x2="172" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="199.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">2</text>
+<text x="199.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">0100</text>
+<line x1="226" y1="52" x2="226" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="253.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">3</text>
+<text x="253.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">0110</text>
+<line x1="280" y1="52" x2="280" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="307.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">4</text>
+<text x="307.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">0010</text>
+<line x1="334" y1="52" x2="334" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="361.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">5</text>
+<text x="361.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">0001</text>
+<line x1="388" y1="52" x2="388" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="415.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">6</text>
+<text x="415.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">1000</text>
+<line x1="442" y1="52" x2="442" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="469.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">7</text>
+<text x="469.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">1100</text>
+<line x1="496" y1="52" x2="496" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="523.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">8</text>
+<text x="523.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">1110</text>
+<line x1="550" y1="52" x2="550" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="577.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">9</text>
+<text x="577.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">1010</text>
+<line x1="604" y1="52" x2="604" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="631.0" y="22" text-anchor="middle" fill="var(--muted)" font-size="11">10</text>
+<text x="631.0" y="42" text-anchor="middle" fill="var(--ink)" font-size="11">1001</text>
+<line x1="658" y1="52" x2="658" y2="250" stroke="var(--rule)" stroke-width="1"/>
+<text x="10" y="22" fill="var(--muted)" font-size="11">clock</text><text x="10" y="42" fill="var(--muted)" font-size="11">ABCD</text>
+<text x="10" y="88" fill="var(--ink)" font-size="12">GNS</text>
+<rect x="120" y="74" width="50" height="20" rx="2" fill="#34D399" opacity=".9"/>
+<rect x="174" y="74" width="50" height="20" rx="2" fill="#34D399" opacity=".9"/>
+<rect x="228" y="74" width="50" height="20" rx="2" fill="#34D399" opacity=".9"/>
+<rect x="282" y="74" width="50" height="20" rx="2" fill="#34D399" opacity=".9"/>
+<text x="10" y="118" fill="var(--ink)" font-size="12">YNS</text>
+<rect x="336" y="104" width="50" height="20" rx="2" fill="#F59E0B" opacity=".9"/>
+<text x="10" y="148" fill="var(--ink)" font-size="12">RNS</text>
+<rect x="390" y="134" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+<rect x="444" y="134" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+<rect x="498" y="134" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+<rect x="552" y="134" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+<rect x="606" y="134" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+<text x="10" y="178" fill="var(--ink)" font-size="12">GEW</text>
+<rect x="390" y="164" width="50" height="20" rx="2" fill="#34D399" opacity=".9"/>
+<rect x="444" y="164" width="50" height="20" rx="2" fill="#34D399" opacity=".9"/>
+<rect x="498" y="164" width="50" height="20" rx="2" fill="#34D399" opacity=".9"/>
+<rect x="552" y="164" width="50" height="20" rx="2" fill="#34D399" opacity=".9"/>
+<text x="10" y="208" fill="var(--ink)" font-size="12">YEW</text>
+<rect x="606" y="194" width="50" height="20" rx="2" fill="#F59E0B" opacity=".9"/>
+<text x="10" y="238" fill="var(--ink)" font-size="12">REW</text>
+<rect x="120" y="224" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+<rect x="174" y="224" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+<rect x="228" y="224" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+<rect x="282" y="224" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+<rect x="336" y="224" width="50" height="20" rx="2" fill="#F87171" opacity=".9"/>
+</svg>
+        </div>
+        <figcaption>Fig. 1. Lamp timing over one ten-clock cycle, generated from the equations above. At a 1 Hz clock the cycle repeats every 10 seconds.</figcaption>
+      </figure>
+    </section>
+
+    <section id="build">
+      <h2><span class="idx">04</span>Hardware</h2>
+      <p>The final lab was individual. I wired the circuit on a breadboard at 5 V TTL from:</p>
+      <ul class="bul">
+        <li><strong>2 × 7474</strong> dual D flip-flops, four in total for bits A to D.</li>
+        <li><strong>1 × 7486</strong> quad XOR, using one gate for $A^{+}=A\oplus D$.</li>
+        <li><strong>2 × 7408</strong> quad AND, using seven gates for $B^{+}$, $C^{+}$, $D^{+}$ and four lamp outputs.</li>
+        <li><strong>Six LEDs</strong> with 330 Ω resistors, about 10 mA each at 5 V, and a clock of about 1 Hz.</li>
+      </ul>
+      <p>No inverter chip is needed. The 7474's complementary outputs supply $\overline{A}$, $\overline{B}$, $\overline{C}$ and $\overline{D}$ directly, and the two red lamps connect straight to flip-flop A's outputs with no gate at all.</p>
+      <p>The check procedure is to reset to 0000, clock through all ten states at about 1 Hz, and confirm that exactly the expected lamps are lit at each step.</p>
+    </section>
+
+  </div>
+
+  <aside class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#goal">Goal</a></li>
+      <li><a href="#encoding">Encoding</a></li>
+      <li><a href="#logic">Derived logic</a></li>
+      <li><a href="#build">Hardware</a></li>
+    </ol>
+  </aside>
+  </div>
+
+  <nav class="next-prev" aria-label="Projects">
+    <a href="/projects/motor-protection-relay/">← Motor-protection relay</a>
+    <a href="/#work">All projects →</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Alex Vu</span>
+    <span>Static site, no trackers. Built by hand.</span>
+  </div>
+</footer>
+
+<script src="/assets/vendor/katex/katex.min.js"></script>
+<script src="/assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+</script>
+</body>
+</html>
