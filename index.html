@@ -64,8 +64,7 @@
     <div class="wrap">
       <div class="s-head"><h2 id="about-h">About</h2><div class="bar" aria-hidden="true"></div></div>
       <div class="about">
-        <p>I am a junior studying electrical engineering at the University of Houston, focused on <strong>power systems</strong>. I want to work in oil and gas or LNG, helping keep large electrical equipment running safely.</p>
-        <p>I have worked since 2020, first co-founding a small business and now as an optometric technician alongside classes, and I have made the Dean's List every semester since Fall 2024. My projects are about protecting equipment from too much current and building reliable circuits. I am looking for an internship or co-op where I can learn how it is done on real systems.</p>
+        <p>I am a junior studying electrical engineering at the University of Houston, focused on <strong>power systems</strong>. I like designing circuits and then building them to see how they behave in real life.</p>
       </div>
     </div>
   </section>
@@ -192,7 +191,7 @@
 
         <article class="card wide">
           <div class="media">
-            <video src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted loop playsinline preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
+            <video src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
           </div>
           <div class="body">
             <div class="meta"><span class="chip done">Complete</span><span>Spring 2026</span></div>
@@ -213,7 +212,7 @@
 
       </div>
 
-      <h3 style="font:700 1.4rem var(--sans);margin:3.2rem 0 1.2rem">Also built</h3>
+      <h3 class="sub-h">Also built</h3>
       <div class="mini">
         <article><h3>Spiral inductor calculator</h3><p>A small tool that estimates the inductance of a flat spiral coil from its dimensions.</p></article>
         <article><h3>Filter lab</h3><p>Built a low-pass, a high-pass and a notch filter on the bench and compared how each responds to different frequencies.</p></article>
@@ -249,14 +248,14 @@
       <div class="cloud">
         <span>LTspice</span><span>KiCad</span><span>Python</span><span>MATLAB</span><span>C</span><span>ARM assembly</span>
         <span>Digital logic</span><span>Op-amps</span><span>Oscilloscope and multimeter</span><span>Soldering</span><span>Breadboarding</span>
-        <span>Overcurrent protection <small>in progress</small></span><span>ETAP <small>learning</small></span>
+        <span>Overcurrent protection</span><span>ETAP <small>learning</small></span>
       </div>
     </div>
   </section>
 
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap contact">
-      <h2 id="contact-h" class="big">Looking for an internship or co-op in power systems? I would like to hear from you.</h2>
+      <h2 id="contact-h" class="big">Looking for an internship or co-op? I would like to hear from you.</h2>
       <div class="actions">
         <a class="btn primary" href="mailto:avu77329@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a>
@@ -268,22 +267,44 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">© 2026 Alex Vu</div>
+  <div class="wrap"><span>© 2026 Alex Vu</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
 <script>
 (function(){
+  // Video: play only while visible, never when the visitor prefers reduced motion.
   var v=document.querySelector('video');
-  if(!v)return;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){v.controls=true;return;}
-  if(!('IntersectionObserver' in window)){v.controls=true;return;}
-  new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}
-      else{v.pause();}
+  if(v){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduce&&'IntersectionObserver' in window){
+      v.controls=false;
+      v.addEventListener('click',function(){v.paused?v.play():v.pause();});
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}
+          else{v.pause();}
+        });
+      },{threshold:.35}).observe(v);
+    }
+  }
+  // Menu: highlight the section being read.
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var ticking=false;
+  function mark(){
+    ticking=false;
+    var line=window.innerHeight*0.35,cur=0;
+    secs.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<=line)cur=i;});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs.length-1;
+    if(window.scrollY<60)cur=-1;
+    links.forEach(function(a,i){
+      if(i===cur){a.classList.add('active');a.setAttribute('aria-current','true');}
+      else{a.classList.remove('active');a.removeAttribute('aria-current');}
     });
-  },{threshold:.35}).observe(v);
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(mark);}},{passive:true});
+  window.addEventListener('resize',mark);
+  mark();
 })();
 </script>
 </body>
