@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alexvu-uh.github.io/</loc></url>
+  <url><loc>https://alexvu-uh.github.io/projects/circuit-breaker.html</loc></url>
+  <url><loc>https://alexvu-uh.github.io/projects/power-supply-board.html</loc></url>
+  <url><loc>https://alexvu-uh.github.io/projects/motor-protection-relay.html</loc></url>
+  <url><loc>https://alexvu-uh.github.io/projects/op-amp-filter.html</loc></url>
+  <url><loc>https://alexvu-uh.github.io/projects/basketball-game.html</loc></url>
+  <url><loc>https://alexvu-uh.github.io/projects/traffic-light-controller.html</loc></url>
 </urlset>

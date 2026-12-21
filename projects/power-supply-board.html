@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-bg="glow" data-fx="spot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{var t=localStorage.getItem("av-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<title>12 V to 5 V power supply board · Alex Vu</title>
+<meta name="claude:search" content="Personal engineering portfolio of Alex Vu, an electrical engineering student, with project pages, experience, involvement and skills. Light or dark theme. Preview of a redesign.">
+<meta name="description" content="12 V to 5 V power supply board: a project by Alex Vu, electrical engineering student at the University of Houston.">
+<meta name="theme-color" content="#F6F7F9">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://alexvu-uh.github.io/projects/power-supply-board.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="12 V to 5 V power supply board · Alex Vu">
+<meta property="og:description" content="12 V to 5 V power supply board: a project by Alex Vu, electrical engineering student at the University of Houston.">
+<meta property="og:url" content="https://alexvu-uh.github.io/projects/power-supply-board.html">
+<meta property="og:image" content="https://alexvu-uh.github.io/assets/media/buck-3d.jpg">
+<link rel="stylesheet" href="../assets/css/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="pill">
+<a class="mark" href="../index.html#top" aria-label="Alex Vu, home"><i aria-hidden="true">AV</i><span>Alex Vu</span></a>
+<nav class="nav" aria-label="Primary"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a></nav>
+<button type="button" class="tbtn" aria-label="Switch between dark and light theme"><svg class="t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="t-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+<a class="btn primary sm" href="../index.html#contact">Contact</a>
+</div></header>
+<main id="main">
+<div class="proj-head"><div class="wrap">
+<a class="back" href="../index.html#projects">← All projects</a>
+<div style="margin-top:1.2rem"><span class="label">Summer 2026</span></div>
+<h1>12 V to 5 V power supply board</h1>
+<div class="tags"><span class="chip">Power electronics</span><span class="chip">KiCad</span><span class="chip">LTspice</span></div>
+</div></div>
+<div class="wrap"><div class="d-media"><div class="gallery" tabindex="0" aria-label="Drawing and board pictures, click to switch"><figure><svg viewBox="0 0 640 360" role="img" aria-label="Diagram: 12 volts in, power chip, 5 volts out">
+              <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="40" y="125" width="150" height="110" rx="14" stroke="var(--rule)" fill="var(--surface)"/>
+                <rect x="250" y="95" width="140" height="170" rx="14" stroke="var(--accent)" fill="var(--surface-2)"/>
+                <rect x="450" y="125" width="150" height="110" rx="14" stroke="var(--amber)" fill="var(--surface)"/>
+                <path d="M190 180H250M390 180H450" stroke="var(--muted)"/>
+                <path d="M205 172l15 8-15 8M405 172l15 8-15 8" stroke="var(--muted)"/>
+                <path d="M278 215v-32h22v32h22v-32h22" stroke="var(--accent)"/>
+              </g>
+              <g text-anchor="middle" fill="var(--ink)">
+                <text x="115" y="188" font-size="38" font-weight="700">12 V</text><text x="115" y="215" font-size="19" fill="var(--muted)">goes in</text>
+                <text x="320" y="132" font-size="19" fill="var(--muted)">Power chip</text>
+                <text x="525" y="188" font-size="38" font-weight="700" fill="var(--amber)">5 V</text><text x="525" y="215" font-size="19" fill="var(--muted)">steady out</text>
+              </g>
+            </svg><figcaption>The idea: 12 volts in, a steady 5 volts out.</figcaption></figure><figure><img src="../assets/media/buck-3d.jpg" alt="3D render of the 12 volt to 5 volt power supply board: two green screw terminals, a large round inductor, a small chip and a few small surface-mount parts on a dark green board" loading="lazy" decoding="async"><figcaption>3D render of the board, made in KiCad.</figcaption></figure><figure><img src="../assets/media/buck-layout.jpg" alt="Layout view of the power supply board in KiCad: red copper traces and pads, a screw terminal at each end and the large inductor in the middle" loading="lazy" decoding="async"><figcaption>The board layout in KiCad: copper traces and pads.</figcaption></figure></div>
+    </div>
+<div class="proj-body"><div><h2>About this project</h2><p>Most electronics need a steady voltage that is different from the supply they are given. This board takes 12 volts in and gives 5 volts out using a switching regulator chip, which wastes much less energy as heat than a simple linear regulator.</p></div><div><h2>What I did</h2><ul><li>Picked the regulator chip and sized the main parts by hand: the coil, the capacitors and the resistors that set the output voltage.</li><li>Checked the design in a circuit simulator.</li><li>Drew the schematic and the board layout in KiCad.</li></ul></div><div><h2>How it went</h2><p>My hand estimate of the output ripple landed within about 3% of the simulation.</p></div><div><h2>Limits</h2><p>Every number comes from hand calculation and simulation. I have not measured this board on the bench.</p></div></div>
+<nav class="pn" aria-label="More projects"><a href="circuit-breaker.html"><small>← Previous</small><b>Electronic circuit breaker</b></a><a href="motor-protection-relay.html"><small>Next →</small><b>Motor protection relay</b></a></nav>
+</div></main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Alex Vu</span><nav aria-label="Footer"><a href="mailto:avu77329@gmail.com">Email</a><a href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a><a href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a></nav></div></footer>
+
+<script src="../assets/js/v2.js"></script>
+</body></html>
