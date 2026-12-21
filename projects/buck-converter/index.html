@@ -151,9 +151,15 @@
             <tr><td>Output capacitance</td><td>3.75 µF</td><td>2 × 33 µF</td></tr>
             <tr><td>Rectifier</td><td>1N5819 / ideal</td><td>B340A Schottky</td></tr>
             <tr><td>Compensation</td><td>Type III (analysis)</td><td>Type II: R3 = 49.9 kΩ, C6 = 4700 pF, C7 = 39 pF</td></tr>
+            <tr><td>Feedback divider</td><td>None (open loop)</td><td>R5 = 10 kΩ, R6 = 1.91 kΩ</td></tr>
+            <tr><td>Enable divider</td><td>None</td><td>R1 = 332 kΩ, R2 = 68.1 kΩ</td></tr>
+            <tr><td>Soft start</td><td>None</td><td>C5 = 10 nF</td></tr>
           </tbody>
         </table>
       </div>
+
+      <p>The feedback divider sets the regulated output. With the regulator's 0.8 V reference:</p>
+      <div class="eq">$$V_{OUT}=V_{REF}\left(1+\frac{R_5}{R_6}\right)=0.8\left(1+\frac{10\ \text{k}\Omega}{1.91\ \text{k}\Omega}\right)\approx 4.99\ \text{V}$$</div>
 
       <h3>Layout decisions</h3>
       <ul class="bul">
