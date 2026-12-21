@@ -403,10 +403,33 @@
     }
   });
 
+
+  // Pop-up galleries: show one photo at a time; click the photo or the arrows to go on.
+  [].forEach.call(document.querySelectorAll('.gallery'),function(g){
+    var figs=[].slice.call(g.querySelectorAll('figure'));
+    if(figs.length<2){g.classList.add('single');return;}
+    var k=0;g.classList.add('cycle');g.removeAttribute('tabindex');
+    var nav=document.createElement('div');nav.className='g-nav';
+    nav.innerHTML='<button type="button" class="g-prev" aria-label="Previous photo">‹</button><span class="g-count" aria-live="polite"></span><button type="button" class="g-next" aria-label="Next photo">›</button>';
+    g.appendChild(nav);
+    var cnt=nav.querySelector('.g-count');
+    function show(n){
+      k=(n+figs.length)%figs.length;
+      figs.forEach(function(f,i){f.classList.toggle('on',i===k);var im=f.querySelector('img');if(im&&i===k)im.loading='eager';});
+      cnt.textContent=(k+1)+' / '+figs.length;
+    }
+    nav.querySelector('.g-prev').addEventListener('click',function(e){e.stopPropagation();show(k-1);});
+    nav.querySelector('.g-next').addEventListener('click',function(e){e.stopPropagation();show(k+1);});
+    figs.forEach(function(f){f.addEventListener('click',function(){show(k+1);});});
+    g.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show(k+1);}else if(e.key==='ArrowLeft'){show(k-1);}});
+    g.__show=show;show(0);
+  });
+
   // Project pop-ups.
   function openDlg(d){
     if(!d||typeof d.showModal!=='function')return;
     d.showModal();
+    var gg=d.querySelector('.gallery');if(gg&&gg.__show)gg.__show(0);
     var dv=d.querySelector('video[data-src]');
     if(dv){if(!dv.getAttribute('src'))dv.src=dv.getAttribute('data-src');var p=dv.play();if(p&&p.catch)p.catch(function(){});}
     if(v)v.pause();

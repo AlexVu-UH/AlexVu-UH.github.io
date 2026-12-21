@@ -202,3 +202,14 @@ dialog.proj::backdrop{background:rgba(5,8,16,.8);backdrop-filter:blur(4px);-webk
 .card .media.slides img.on{opacity:1}
 .card .media.slides img[src*="basketball-finished"],.card .media.slides img[src*="basketball-cabinet"]{object-position:50% 45%}
 @media (prefers-reduced-motion:reduce){.card .media.slides img{transition:none}}
+
+/* ---- Click-through gallery ---------------------------------------------- */
+.gallery.cycle{display:block;overflow:visible;position:relative;scroll-snap-type:none}
+.gallery.cycle figure{display:none;cursor:pointer}
+.gallery.cycle figure.on{display:grid}
+.gallery.cycle img{background:#05080F}
+.g-nav{display:flex;align-items:center;justify-content:center;gap:1rem;padding:.6rem 1rem;background:var(--surface);border-top:1px solid var(--rule)}
+.g-nav button{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:400 1.5rem/1 var(--sans);cursor:pointer}
+.g-nav button:hover{border-color:var(--accent);color:var(--accent)}
+.g-count{font:500 .8rem var(--mono);color:var(--muted);letter-spacing:.1em;min-width:4rem;text-align:center}
+.gallery.cycle figcaption{border-top:0}
