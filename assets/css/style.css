@@ -96,7 +96,7 @@ section{padding:clamp(3rem,6vw,4.5rem) 0}
 /* ---- Project cards ------------------------------------------------------ */
 .grid{display:grid;gap:1.5rem}
 @media (min-width:820px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
 .card:hover{border-color:rgba(56,189,248,.5);transform:translateY(-2px)}
 .card .media{background:linear-gradient(160deg,#0F1830,#16264A);border-bottom:1px solid var(--rule);aspect-ratio:16/9;display:grid;place-items:center}
 .card .media svg{width:100%;height:100%}
@@ -105,15 +105,7 @@ section{padding:clamp(3rem,6vw,4.5rem) 0}
 .card h3{font:700 1.55rem/1.15 var(--sans);letter-spacing:-.01em}
 .card .desc{color:#CBD5E1}
 .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto}
-details{border-top:1px solid var(--rule);padding-top:.8rem}
-summary{cursor:pointer;font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);list-style:none;display:flex;align-items:center;gap:.5rem}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.1rem;line-height:1}
-details[open] summary::after{content:"\2212"}
-details ul{margin-top:.8rem;display:grid;gap:.6rem}
-details li{position:relative;padding-left:1.1rem;color:#CBD5E1;font-size:.98rem}
-details li::before{content:"";position:absolute;left:0;top:.62em;width:.4rem;height:.4rem;border-radius:50%;background:var(--amber)}
-
+details[open] 
 .card.wide{flex-direction:column}
 @media (min-width:820px){
   .card.wide{flex-direction:row}
@@ -121,7 +113,6 @@ details li::before{content:"";position:absolute;left:0;top:.62em;width:.4rem;hei
 }
 .card.wide video{width:100%;height:100%;object-fit:cover;aspect-ratio:1080/1520;background:#000}
 @media (min-width:820px){.card.wide video{aspect-ratio:auto}}
-.caption{font-size:.85rem;color:var(--muted)}
 
 /* ---- Also built --------------------------------------------------------- */
 .mini{display:grid;gap:1rem}
@@ -159,3 +150,34 @@ details li::before{content:"";position:absolute;left:0;top:.62em;width:.4rem;hei
   html{scroll-behavior:auto}
   .card,.btn{transition:none}
 }
+
+/* ---- Clickable cards ----------------------------------------------------- */
+.open{all:unset;cursor:pointer;color:inherit}
+.open::after{content:"";position:absolute;inset:0;z-index:2}
+.card:has(.open:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.card:hover .open{color:var(--accent)}
+.view{font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);display:flex;align-items:center;gap:.5rem}
+.view b{font-weight:500;font-size:1.1rem;line-height:1}
+.card.wide .media svg{height:auto;aspect-ratio:4/5;max-height:26rem;margin-inline:auto}
+@media (min-width:820px){.card.wide .media svg{max-height:none;height:100%;aspect-ratio:auto}}
+
+/* ---- Project pop-up ------------------------------------------------------ */
+html:has(dialog[open]){overflow:hidden}
+dialog.proj{padding:0;border:1px solid var(--rule);border-radius:18px;background:var(--surface);color:var(--ink);width:min(54rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+dialog.proj::backdrop{background:rgba(5,8,16,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.d-inner{position:relative}
+.d-close{position:sticky;top:.8rem;float:right;margin:.8rem .8rem -3.4rem 0;z-index:5;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--rule);background:rgba(11,17,32,.85);color:var(--ink);font:400 1.6rem/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.d-close:hover{border-color:var(--accent);color:var(--accent)}
+.d-media{background:linear-gradient(160deg,#0F1830,#16264A);border-bottom:1px solid var(--rule);display:grid;place-items:center}
+.d-media svg{width:100%;height:auto;max-height:min(55dvh,26rem)}
+.d-media video{width:auto;max-width:100%;max-height:min(62dvh,34rem);background:#000}
+.d-body{padding:1.6rem clamp(1.2rem,4vw,2.2rem) 2rem;display:grid;gap:.9rem}
+.d-body .meta{display:flex;flex-wrap:wrap;gap:.5rem .7rem;align-items:center;color:var(--muted);font:400 .78rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.d-body h2{font:700 clamp(1.7rem,4vw,2.3rem)/1.1 var(--sans);letter-spacing:-.02em}
+.d-body h3{font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--amber);margin-top:.8rem}
+.d-body p,.d-body li{color:#CBD5E1;font-size:1.05rem}
+.d-body ul{display:grid;gap:.55rem}
+.d-body li{position:relative;padding-left:1.1rem}
+.d-body li::before{content:"";position:absolute;left:0;top:.7em;width:.4rem;height:.4rem;border-radius:50%;background:var(--amber)}
+.d-body .tags{margin-top:.8rem}
+@media (prefers-reduced-motion:no-preference){dialog.proj[open]{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}}

@@ -98,18 +98,12 @@
           </div>
           <div class="body">
             <div class="meta"><span class="chip done">Design complete</span><span>Summer 2026</span></div>
-            <h3>12 V to 5 V power supply board</h3>
+            <h3><button type="button" class="open" data-open="d-buck">12 V to 5 V power supply board</button></h3>
             <p class="desc">A small board that turns 12 volts into a steady 5 volts, like the power circuit inside a phone charger. I designed it on paper and checked it in simulation.</p>
-            <details>
-              <summary>More detail</summary>
-              <ul>
-                <li>I chose the parts by hand calculation, then checked the numbers in a circuit simulator. My estimate of the output ripple landed within about 3% of the simulation.</li>
-              </ul>
-            </details>
             <div class="tags"><span class="chip">Power electronics</span><span class="chip">KiCad</span><span class="chip">LTspice</span></div>
+            <span class="view" aria-hidden="true">View project <b>+</b></span>
           </div>
         </article>
-
         <article class="card">
           <div class="media">
             <svg viewBox="0 0 640 360" role="img" aria-label="Chart: current rises past a limit, then power is cut off">
@@ -124,20 +118,12 @@
           </div>
           <div class="body">
             <div class="meta"><span class="chip done">Complete</span><span>Fall 2026 · group project</span></div>
-            <h3>Electronic circuit breaker</h3>
+            <h3><button type="button" class="open" data-open="d-breaker">Electronic circuit breaker</button></h3>
             <p class="desc">A breaker with no moving parts. It watches the current going to a load and switches it off when the current gets too high: slowly for a small overload, right away for a big one.</p>
-            <details>
-              <summary>More detail</summary>
-              <ul>
-                <li>The trip level can be set anywhere from 50 to 150 milliamps.</li>
-                <li>I drew the circuit schematic and collected the test readings. Our measurements agreed with the calculated and simulated numbers.</li>
-                <li>I did not measure how fast it trips, so I make no claim about trip speed.</li>
-              </ul>
-            </details>
             <div class="tags"><span class="chip">Protection</span><span class="chip">Op-amps</span><span class="chip">Group project</span></div>
+            <span class="view" aria-hidden="true">View project <b>+</b></span>
           </div>
         </article>
-
         <article class="card">
           <div class="media">
             <svg viewBox="0 0 640 360" role="img" aria-label="Chart: the bigger the overload, the faster the motor is shut off">
@@ -151,19 +137,12 @@
           </div>
           <div class="body">
             <div class="meta"><span class="chip done">Firmware complete</span><span>Winter 2026</span></div>
-            <h3>Motor protection relay</h3>
+            <h3><button type="button" class="open" data-open="d-relay">Motor protection relay</button></h3>
             <p class="desc">Firmware for a small controller that watches a motor's current and shuts the motor off if it is overloaded. A mild overload takes a second or two to trip, and a severe one trips in a fraction of a second.</p>
-            <details>
-              <summary>More detail</summary>
-              <ul>
-                <li>The firmware is written in assembly for a Texas Instruments LaunchPad board. It passed my bench tests using simulated current signals.</li>
-                <li>It is set so the relay acts before a 1.6 A fuse would, so the fuse is only a backup.</li>
-              </ul>
-            </details>
             <div class="tags"><span class="chip">Protection</span><span class="chip">Embedded</span><span class="chip">Assembly</span></div>
+            <span class="view" aria-hidden="true">View project <b>+</b></span>
           </div>
         </article>
-
         <article class="card">
           <div class="media">
             <svg viewBox="0 0 640 360" role="img" aria-label="Chart: the filter holds back low frequencies and boosts higher ones, then fades at very high frequencies">
@@ -176,37 +155,49 @@
           </div>
           <div class="body">
             <div class="meta"><span class="chip done">Complete</span><span>Spring 2026</span></div>
-            <h3>Op-amp filter</h3>
+            <h3><button type="button" class="open" data-open="d-opamp">Op-amp filter</button></h3>
             <p class="desc">A circuit built around an LM741 chip that boosts higher-pitched signals and holds back low ones. I tested it with signals from 500 Hz to 500 kHz and recorded how strong and how delayed the output was.</p>
-            <details>
-              <summary>More detail</summary>
-              <ul>
-                <li>The overall shape matched the theory. Above about 20 kHz the chip itself ran out of speed, so the output fell below the ideal curve.</li>
-                <li>The gain read about twice what I calculated, by the same factor at every frequency up to 20 kHz. That points to how the input signal was set up, not the circuit.</li>
-              </ul>
-            </details>
             <div class="tags"><span class="chip">Op-amps</span><span class="chip">Lab testing</span><span class="chip">LM741</span></div>
+            <span class="view" aria-hidden="true">View project <b>+</b></span>
           </div>
         </article>
-
         <article class="card wide">
           <div class="media">
-            <video src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
+            <svg viewBox="0 0 400 500" role="img" aria-label="Drawing of a tabletop basketball game with a hoop, a moving defender paddle, a ball and score lights">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="70" y="50" width="260" height="360" rx="18" stroke="var(--rule)" fill="var(--surface)"/>
+    <rect x="150" y="105" width="100" height="70" rx="5" stroke="var(--ink)"/>
+    <rect x="180" y="135" width="40" height="30" rx="2" stroke="var(--muted)"/>
+    <rect x="135" y="80" width="130" height="12" rx="6" fill="var(--accent)" stroke="var(--accent)"/>
+    <path d="M118 86H100M110 79l-10 7 10 7M282 86H300M290 79l10 7-10 7" stroke="var(--accent)"/>
+    <ellipse cx="200" cy="200" rx="36" ry="9" stroke="var(--amber)"/>
+    <path d="M165 202l12 46M200 209v42M235 202l-12 46" stroke="var(--muted)"/>
+    <path d="M296 345C312 220 262 130 206 190" stroke="var(--muted)" stroke-dasharray="7 9"/>
+    <circle cx="296" cy="345" r="24" fill="var(--amber)" stroke="var(--amber)"/>
+    <path d="M272 345h48M296 321v48" stroke="var(--bg)" stroke-width="2"/>
+  </g>
+  <g stroke-width="2.5"><circle cx="130" cy="436" r="10" fill="var(--accent)" stroke="var(--accent)"/><circle cx="165" cy="436" r="10" fill="none" stroke="var(--rule)"/><circle cx="200" cy="436" r="10" fill="var(--accent)" stroke="var(--accent)"/><circle cx="235" cy="436" r="10" fill="none" stroke="var(--rule)"/><circle cx="270" cy="436" r="10" fill="none" stroke="var(--rule)"/></g>
+  <text x="200" y="478" text-anchor="middle" font-size="17" fill="var(--muted)">Score shown in binary</text>
+</svg>
+          </div>
+          <div class="body">
+            <div class="meta"><span class="chip done">Complete</span><span>Fall 2026 · team project</span></div>
+            <h3><button type="button" class="open" data-open="d-basketball">Basketball arcade game</button></h3>
+            <p class="desc">A tabletop basketball game run by a microcontroller programmed in assembly. A sensor spots each made basket, a moving defender makes shots harder, and the score lights up in binary.</p>
+            <div class="tags"><span class="chip">Microcontroller</span><span class="chip">ARM assembly</span><span class="chip">Sensors</span></div>
+            <span class="view" aria-hidden="true">View project <b>+</b></span>
+          </div>
+        </article>
+        <article class="card wide">
+          <div class="media">
+            <video src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted loop playsinline preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
           </div>
           <div class="body">
             <div class="meta"><span class="chip done">Complete</span><span>Spring 2026</span></div>
-            <h3>Traffic light controller</h3>
+            <h3><button type="button" class="open" data-open="d-traffic">Traffic light controller</button></h3>
             <p class="desc">Two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.</p>
-            <p class="caption">The video shows the finished build running. No sound.</p>
-            <details>
-              <summary>More detail</summary>
-              <ul>
-                <li>I worked out the logic by hand with Boolean algebra and Karnaugh maps, so it needs only four flip-flops, one XOR gate and seven AND gates.</li>
-                <li>Every light behaved as designed when I tested it.</li>
-                <li>If the circuit powers up in an unused state, it returns to the normal cycle by itself within one clock step.</li>
-              </ul>
-            </details>
             <div class="tags"><span class="chip">Digital logic</span><span class="chip">Breadboard</span><span class="chip">Boolean algebra</span></div>
+            <span class="view" aria-hidden="true">View project <b>+</b></span>
           </div>
         </article>
 
@@ -266,27 +257,198 @@
 
 </main>
 
+<dialog class="proj" id="d-buck" aria-labelledby="d-buck-h">
+  <div class="d-inner">
+    <button type="button" class="d-close" data-close aria-label="Close project">×</button>
+    <div class="d-media"><svg viewBox="0 0 640 360" role="img" aria-label="Diagram: 12 volts in, power chip, 5 volts out">
+              <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="40" y="125" width="150" height="110" rx="14" stroke="var(--rule)" fill="var(--surface)"/>
+                <rect x="250" y="95" width="140" height="170" rx="14" stroke="var(--accent)" fill="var(--surface-2)"/>
+                <rect x="450" y="125" width="150" height="110" rx="14" stroke="var(--amber)" fill="var(--surface)"/>
+                <path d="M190 180H250M390 180H450" stroke="var(--muted)"/>
+                <path d="M205 172l15 8-15 8M405 172l15 8-15 8" stroke="var(--muted)"/>
+                <path d="M278 215v-32h22v32h22v-32h22" stroke="var(--accent)"/>
+              </g>
+              <g text-anchor="middle" fill="var(--ink)">
+                <text x="115" y="188" font-size="38" font-weight="700">12 V</text><text x="115" y="215" font-size="19" fill="var(--muted)">goes in</text>
+                <text x="320" y="132" font-size="19" fill="var(--muted)">Power chip</text>
+                <text x="525" y="188" font-size="38" font-weight="700" fill="var(--amber)">5 V</text><text x="525" y="215" font-size="19" fill="var(--muted)">steady out</text>
+              </g>
+            </svg></div>
+    <div class="d-body">
+      <div class="meta"><span class="chip done">Design complete</span><span>Summer 2026</span></div>
+      <h2 id="d-buck-h">12 V to 5 V power supply board</h2>
+      <h3>About this project</h3>
+      <p>Most electronics need a steady voltage that is different from the supply they are given. This board takes 12 volts in and gives 5 volts out using a switching regulator chip, which wastes much less energy as heat than a simple linear regulator.</p>
+      <h3>What I did</h3>
+      <ul><li>Picked the regulator chip and sized the main parts by hand: the coil, the capacitors and the resistors that set the output voltage.</li><li>Checked the design in a circuit simulator.</li><li>Drew the schematic and the board layout in KiCad.</li></ul>
+      <h3>How it went</h3>
+      <p>My hand estimate of the output ripple landed within about 3% of the simulation.</p>
+      <div class="tags"><span class="chip">Power electronics</span><span class="chip">KiCad</span><span class="chip">LTspice</span></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="proj" id="d-breaker" aria-labelledby="d-breaker-h">
+  <div class="d-inner">
+    <button type="button" class="d-close" data-close aria-label="Close project">×</button>
+    <div class="d-media"><svg viewBox="0 0 640 360" role="img" aria-label="Chart: current rises past a limit, then power is cut off">
+              <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M60 50V300H590" stroke="var(--rule)"/>
+                <path d="M60 140H590" stroke="var(--amber)" stroke-dasharray="8 8"/>
+                <path d="M60 280L120 270L190 255L260 215L330 95L350 95V300H585" stroke="var(--accent)"/>
+              </g>
+              <circle cx="350" cy="95" r="7" fill="var(--bg)" stroke="var(--amber)" stroke-width="3"/>
+              <g fill="var(--muted)" font-size="19"><text x="68" y="132" fill="var(--amber)">Limit</text><text x="368" y="92" fill="var(--ink)">Too much current</text><text x="400" y="288">Power cut off</text></g>
+            </svg></div>
+    <div class="d-body">
+      <div class="meta"><span class="chip done">Complete</span><span>Fall 2026 · group project</span></div>
+      <h2 id="d-breaker-h">Electronic circuit breaker</h2>
+      <h3>About this project</h3>
+      <p>A household breaker cuts power with a spring and a magnet. This one uses a transistor as the switch and a few op-amp chips to decide when to cut power, so nothing moves. A small overload trips it after a delay that gets shorter as the overload gets bigger, and a large surge trips it immediately. It runs from 12 volts, and the trip level can be set anywhere from 50 to 150 milliamps.</p>
+      <h3>What I did</h3>
+      <ul><li>Drew the circuit schematic for the group.</li><li>Collected the test readings, checking the build with a multimeter against our written specifications.</li></ul>
+      <h3>How it went</h3>
+      <p>Our measurements agreed with the calculated and simulated numbers. I did not measure how fast it trips, so I make no claim about trip speed.</p>
+      <div class="tags"><span class="chip">Protection</span><span class="chip">Op-amps</span><span class="chip">Group project</span></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="proj" id="d-relay" aria-labelledby="d-relay-h">
+  <div class="d-inner">
+    <button type="button" class="d-close" data-close aria-label="Close project">×</button>
+    <div class="d-media"><svg viewBox="0 0 640 360" role="img" aria-label="Chart: the bigger the overload, the faster the motor is shut off">
+              <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M60 50V300H590" stroke="var(--rule)"/>
+                <path d="M85 70C120 210 190 262 330 278S520 286 585 288" stroke="var(--accent)"/>
+              </g>
+              <circle cx="120" cy="186" r="7" fill="var(--bg)" stroke="var(--amber)" stroke-width="3"/>
+              <g fill="var(--muted)" font-size="19"><text x="70" y="44">Time before shut-off</text><text x="590" y="326" text-anchor="end">Size of overload</text><text x="140" y="160" fill="var(--ink)">Mild: takes longer</text><text x="380" y="262" fill="var(--ink)">Severe: almost at once</text></g>
+            </svg></div>
+    <div class="d-body">
+      <div class="meta"><span class="chip done">Firmware complete</span><span>Winter 2026</span></div>
+      <h2 id="d-relay-h">Motor protection relay</h2>
+      <h3>About this project</h3>
+      <p>A motor can be damaged if it draws too much current for too long, but it also draws extra current for a moment when it starts. A protection relay has to tell the two apart: it waits longer on a mild overload and acts almost at once on a severe one.</p>
+      <h3>What I did</h3>
+      <ul><li>Wrote the firmware in ARM assembly for a Texas Instruments LaunchPad board.</li><li>The program reads the current, keeps track of how long the overload has lasted, and trips along a standard time-versus-current curve.</li><li>Set it so the relay acts before a 1.6 A fuse would, which leaves the fuse as a backup.</li></ul>
+      <h3>How it went</h3>
+      <p>The firmware passed my bench tests using simulated current signals.</p>
+      <div class="tags"><span class="chip">Protection</span><span class="chip">Embedded</span><span class="chip">Assembly</span></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="proj" id="d-opamp" aria-labelledby="d-opamp-h">
+  <div class="d-inner">
+    <button type="button" class="d-close" data-close aria-label="Close project">×</button>
+    <div class="d-media"><svg viewBox="0 0 640 360" role="img" aria-label="Chart: the filter holds back low frequencies and boosts higher ones, then fades at very high frequencies">
+              <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M60 50V300H590" stroke="var(--rule)"/>
+                <path d="M70 285C150 285 200 125 290 112H380C470 112 530 205 585 262" stroke="var(--accent)"/>
+              </g>
+              <g fill="var(--muted)" font-size="19"><text x="70" y="44">Signal strength</text><text x="590" y="330" text-anchor="end">Frequency</text><text x="72" y="330">Low: held back</text><text x="235" y="92" fill="var(--ink)">Middle: boosted</text><text x="395" y="232">High: fades out</text></g>
+            </svg></div>
+    <div class="d-body">
+      <div class="meta"><span class="chip done">Complete</span><span>Spring 2026</span></div>
+      <h2 id="d-opamp-h">Op-amp filter</h2>
+      <h3>About this project</h3>
+      <p>An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones. I designed this one for a gain of about 6.7 times with a corner near 10.6 kHz, which is the point where it starts letting signals through.</p>
+      <h3>What I did</h3>
+      <ul><li>Built the circuit and measured the output at ten frequencies from 500 Hz to 500 kHz.</li><li>Recorded the strength and the delay of the output at each frequency and compared them with the ideal curve.</li></ul>
+      <h3>How it went</h3>
+      <p>The overall shape matched the theory. Above about 20 kHz the chip itself ran out of speed, so the output fell below the ideal curve. The gain read about twice what I calculated, by the same factor at every frequency up to 20 kHz. That points to how the input signal was set up rather than the circuit.</p>
+      <div class="tags"><span class="chip">Op-amps</span><span class="chip">Lab testing</span><span class="chip">LM741</span></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="proj" id="d-basketball" aria-labelledby="d-basketball-h">
+  <div class="d-inner">
+    <button type="button" class="d-close" data-close aria-label="Close project">×</button>
+    <div class="d-media"><svg viewBox="0 0 400 500" role="img" aria-label="Drawing of a tabletop basketball game with a hoop, a moving defender paddle, a ball and score lights">
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="70" y="50" width="260" height="360" rx="18" stroke="var(--rule)" fill="var(--surface)"/>
+    <rect x="150" y="105" width="100" height="70" rx="5" stroke="var(--ink)"/>
+    <rect x="180" y="135" width="40" height="30" rx="2" stroke="var(--muted)"/>
+    <rect x="135" y="80" width="130" height="12" rx="6" fill="var(--accent)" stroke="var(--accent)"/>
+    <path d="M118 86H100M110 79l-10 7 10 7M282 86H300M290 79l10 7-10 7" stroke="var(--accent)"/>
+    <ellipse cx="200" cy="200" rx="36" ry="9" stroke="var(--amber)"/>
+    <path d="M165 202l12 46M200 209v42M235 202l-12 46" stroke="var(--muted)"/>
+    <path d="M296 345C312 220 262 130 206 190" stroke="var(--muted)" stroke-dasharray="7 9"/>
+    <circle cx="296" cy="345" r="24" fill="var(--amber)" stroke="var(--amber)"/>
+    <path d="M272 345h48M296 321v48" stroke="var(--bg)" stroke-width="2"/>
+  </g>
+  <g stroke-width="2.5"><circle cx="130" cy="436" r="10" fill="var(--accent)" stroke="var(--accent)"/><circle cx="165" cy="436" r="10" fill="none" stroke="var(--rule)"/><circle cx="200" cy="436" r="10" fill="var(--accent)" stroke="var(--accent)"/><circle cx="235" cy="436" r="10" fill="none" stroke="var(--rule)"/><circle cx="270" cy="436" r="10" fill="none" stroke="var(--rule)"/></g>
+  <text x="200" y="478" text-anchor="middle" font-size="17" fill="var(--muted)">Score shown in binary</text>
+</svg></div>
+    <div class="d-body">
+      <div class="meta"><span class="chip done">Complete</span><span>Fall 2026 · team project</span></div>
+      <h2 id="d-basketball-h">Basketball arcade game</h2>
+      <h3>About this project</h3>
+      <p>A team project for our microprocessor systems class. Press a button to start, then score as many baskets as you can before time runs out. An infrared sensor detects each basket, a buzzer sounds on a score and at the end, and a small motor swings a defender paddle above the hoop to make it harder.</p>
+      <h3>What I did</h3>
+      <ul><li>Programmed the game in ARM assembly on a Texas Instruments LaunchPad board.</li><li>Wired the buttons, the score lights, the buzzer, the infrared sensor and the motor.</li><li>Built the hoop as an arcade-style cabinet.</li></ul>
+      <h3>How it went</h3>
+      <p>The finished game works as a playable tabletop arcade game.</p>
+      <div class="tags"><span class="chip">Microcontroller</span><span class="chip">ARM assembly</span><span class="chip">Sensors</span></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="proj" id="d-traffic" aria-labelledby="d-traffic-h">
+  <div class="d-inner">
+    <button type="button" class="d-close" data-close aria-label="Close project">×</button>
+    <div class="d-media"><video data-src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" controls muted loop playsinline preload="none" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video></div>
+    <div class="d-body">
+      <div class="meta"><span class="chip done">Complete</span><span>Spring 2026</span></div>
+      <h2 id="d-traffic-h">Traffic light controller</h2>
+      <h3>About this project</h3>
+      <p>Instead of a microcontroller, this uses basic logic chips. Four flip-flops remember where the lights are in the cycle, and a few gates work out the next step and which lights to turn on. The cycle has ten steps, and if the circuit ever powers up in one of the unused combinations, it returns to the normal cycle by itself within one clock tick.</p>
+      <h3>What I did</h3>
+      <ul><li>Worked out the logic by hand using Boolean algebra and Karnaugh maps, which are a way to simplify logic.</li><li>Reduced it to four flip-flops, one XOR gate and seven AND gates.</li><li>Wired it on a breadboard and ran it at about 1 Hz.</li></ul>
+      <h3>How it went</h3>
+      <p>Every light behaved as designed.</p>
+      <div class="tags"><span class="chip">Digital logic</span><span class="chip">Breadboard</span><span class="chip">Boolean algebra</span></div>
+    </div>
+  </div>
+</dialog>
+
 <footer class="site-footer">
   <div class="wrap"><span>© 2026 Alex Vu</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
 <script>
 (function(){
-  // Video: play only while visible, never when the visitor prefers reduced motion.
-  var v=document.querySelector('video');
-  if(v){
-    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!reduce&&'IntersectionObserver' in window){
-      v.controls=false;
-      v.addEventListener('click',function(){v.paused?v.play():v.pause();});
-      new IntersectionObserver(function(es){
-        es.forEach(function(e){
-          if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}
-          else{v.pause();}
-        });
-      },{threshold:.35}).observe(v);
-    }
+  // Card video: play only while visible, never when the visitor prefers reduced motion.
+  var v=document.querySelector('.card video');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(v&&!reduce&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}
+      });
+    },{threshold:.35}).observe(v);
   }
+
+  // Project pop-ups.
+  function openDlg(d){
+    if(!d||typeof d.showModal!=='function')return;
+    d.showModal();
+    var dv=d.querySelector('video[data-src]');
+    if(dv){if(!dv.getAttribute('src'))dv.src=dv.getAttribute('data-src');var p=dv.play();if(p&&p.catch)p.catch(function(){});}
+    if(v)v.pause();
+  }
+  function closeDlg(d){
+    var dv=d.querySelector('video');if(dv)dv.pause();
+    d.close();
+  }
+  [].forEach.call(document.querySelectorAll('[data-open]'),function(b){
+    b.addEventListener('click',function(){openDlg(document.getElementById(b.getAttribute('data-open')));});
+  });
+  [].forEach.call(document.querySelectorAll('dialog.proj'),function(d){
+    d.addEventListener('click',function(e){
+      if(e.target===d||e.target.hasAttribute('data-close'))closeDlg(d);
+    });
+    d.addEventListener('close',function(){var dv=d.querySelector('video');if(dv)dv.pause();});
+  });
+
   // Menu: highlight the section being read.
   var links=[].slice.call(document.querySelectorAll('.nav a'));
   var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});

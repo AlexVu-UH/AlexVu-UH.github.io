@@ -1,30 +1,32 @@
-# Alex Vu — engineering portfolio
+# Alex Vu — portfolio
 
-Source for a personal portfolio site: electrical engineering projects with the design reasoning, the numbers and what is still unmeasured.
+One-page portfolio site for GitHub Pages. Plain HTML, CSS and a little inline JavaScript. No build step.
 
 ## Structure
 
-- `index.html` — home: selected work, experience, skills, contact
-- `projects/buck-converter/` — TPS54331D 12 V to 5 V buck converter (board in progress)
-- `projects/solid-state-circuit-breaker/` — ECE 3155 group project
-- `projects/motor-protection-relay/` — TM4C123 overcurrent relay firmware
-- `projects/traffic-light-controller/` — ECE 3441 4-bit state machine
-- `assets/` — stylesheet, self-hosted IBM Plex fonts, self-hosted KaTeX
-
-## Conventions
-
-- Plain HTML and CSS, no build step, no tracking, no external requests.
-- Values are labelled by basis: design value, calculated, simulated or measured. Nothing is called measured unless it was.
-- Dark theme only. Accessible landmarks, skip link, reduced-motion support.
-
-## Preview locally
-
 ```
-python3 -m http.server 8000
+index.html            the whole site (hero, About, Projects, Experience, Contact)
+404.html              not-found page
+assets/css/style.css  all styles
+assets/fonts/         self-hosted Space Grotesk and IBM Plex Mono
+assets/media/         project photos and videos
+sitemap.xml, robots.txt, .nojekyll
 ```
 
-Then open http://localhost:8000. Asset paths are root-absolute, so open it through a server, not as a file.
+## How projects work
 
-## Deploying
+Each project is a card in `index.html` (`article.card`) and a pop-up (`<dialog class="proj" id="d-NAME">`) near the end of the file. The card title button has `data-open="d-NAME"`.
 
-GitHub Pages, branch `main`, folder `/ (root)`. `.nojekyll` is present so files are served as written.
+To add photos or video to a project, put the files in `assets/media/` and replace the drawing in the pop-up's `.d-media` with an `<img>` or `<video>`. Do the same in the card's `.media` if it should show on the card.
+
+## Local preview
+
+```
+python3 -m http.server 8765
+```
+
+Then open http://localhost:8765/
+
+## Deploy
+
+GitHub Pages is currently off. To publish: Settings → Pages → Deploy from branch → `main` / root.
