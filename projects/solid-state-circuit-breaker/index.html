@@ -38,13 +38,13 @@
 
   <header class="proj-hero">
     <h1>Solid-state DC circuit breaker</h1>
-    <p class="lede">A 12 V breaker with no mechanical contacts. It senses load current across a shunt, compares it to an adjustable pickup, and trips on either an inverse-time overload or an instantaneous fault. Built for ECE 3155 by a team of five.</p>
+    <p class="lede">A 12 V breaker with no mechanical contacts. It senses load current across a shunt, compares it to an adjustable pickup, and trips on either an inverse-time overload or an instantaneous fault, using an LM324 and an LM339. Built for ECE 3155 by a team of five.</p>
     <div class="meta"><span class="chip done">Complete</span><span>Fall 2026</span><span class="chip">LM324</span><span class="chip">LM339</span><span class="chip">Protection</span><span class="chip">Team of 5</span></div>
     <dl class="spec">
       <div><dt>Supply</dt><dd>12 V DC</dd></div>
       <div><dt>Pickup</dt><dd>50–150 mA</dd></div>
       <div><dt>Shunt</dt><dd>2 Ω</dd></div>
-      <div><dt>Instantaneous</dt><dd>300% of setting</dd></div>
+      <div><dt>Instantaneous</dt><dd>≈ 2.6 × pickup</dd></div>
     </dl>
   </header>
 
@@ -60,47 +60,63 @@
       <h2><span class="idx">02</span>How it works</h2>
       <figure>
         <div class="fig scroll">
-          <svg viewBox="0 0 760 150" role="img" aria-labelledby="cb-t cb-d">
-            <title id="cb-t">Simplified breaker signal chain</title>
-            <desc id="cb-d">A 12 volt source feeds a 2 ohm current shunt. The shunt voltage is amplified by an LM324 stage and compared with a pickup threshold by an LM339 comparator. The comparator output drives a solid-state switch in series with the load.</desc>
+          <svg viewBox="0 0 760 230" role="img" aria-labelledby="cb-t cb-d">
+            <title id="cb-t">Breaker signal chain</title>
+            <desc id="cb-d">Load current flows through a 2 ohm shunt and a low-side transistor switch. A difference amplifier with a gain of 2.14 reads the shunt voltage. A pickup potentiometer and a gain stage of 13 scale it. The scaled signal feeds two paths: an instantaneous comparator against 5.04 volts, and an inverse-time integrator with a comparator against 0.56 volts. Either path trips a latch that turns off the switch.</desc>
             <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
             <g stroke="var(--ink)" stroke-width="1.75" fill="var(--paper)">
-              <rect x="10" y="45" width="110" height="60" rx="3"/>
-              <rect x="160" y="45" width="110" height="60" rx="3"/>
-              <rect x="310" y="45" width="130" height="60" rx="3"/>
-              <rect x="480" y="45" width="130" height="60" rx="3"/>
-              <rect x="650" y="45" width="100" height="60" rx="3"/>
+              <rect x="8" y="85" width="104" height="60" rx="3"/>
+              <rect x="146" y="85" width="104" height="60" rx="3"/>
+              <rect x="284" y="85" width="104" height="60" rx="3"/>
+              <rect x="422" y="85" width="104" height="60" rx="3"/>
+              <rect x="566" y="22" width="112" height="60" rx="3"/>
+              <rect x="566" y="148" width="112" height="60" rx="3"/>
+              <rect x="702" y="85" width="50" height="60" rx="3"/>
             </g>
-            <g fill="var(--ink)" font-size="13" text-anchor="middle">
-              <text x="65" y="72">12 V</text><text x="65" y="90">source</text>
-              <text x="215" y="72">2 Ω</text><text x="215" y="90">shunt</text>
-              <text x="375" y="72">LM324</text><text x="375" y="90">amplify</text>
-              <text x="545" y="72">LM339</text><text x="545" y="90">compare</text>
-              <text x="700" y="72">Switch</text><text x="700" y="90">+ load</text>
+            <g fill="var(--ink)" font-size="12" text-anchor="middle">
+              <text x="60" y="110">Load + 2 Ω</text><text x="60" y="127">shunt</text>
+              <text x="198" y="110">Difference</text><text x="198" y="127">amp ×2.14</text>
+              <text x="336" y="110">Pickup pot</text><text x="336" y="127">+ filter</text>
+              <text x="474" y="110">Gain ×13</text><text x="474" y="127">LM324</text>
+              <text x="622" y="46">Instantaneous</text><text x="622" y="63">vs 5.04 V</text>
+              <text x="622" y="172">Inverse-time</text><text x="622" y="189">integ. + comp.</text>
+              <text x="727" y="110">Latch</text><text x="727" y="127">+ Q1</text>
             </g>
-            <g fill="var(--accent)" font-size="11" text-anchor="middle"><text x="545" y="30">pickup 50–150 mA</text></g>
-            <g stroke="var(--muted)" stroke-width="1.75" marker-end="url(#ah2)">
-              <line x1="120" y1="75" x2="156" y2="75"/><line x1="270" y1="75" x2="306" y2="75"/><line x1="440" y1="75" x2="476" y2="75"/><line x1="610" y1="75" x2="646" y2="75"/>
+            <g stroke="var(--muted)" stroke-width="1.75" marker-end="url(#ah2)" fill="none">
+              <line x1="112" y1="115" x2="142" y2="115"/><line x1="250" y1="115" x2="280" y2="115"/><line x1="388" y1="115" x2="418" y2="115"/>
+              <path d="M526 115 H546 V52 H562"/><path d="M526 115 H546 V178 H562"/>
+              <path d="M678 52 H690 V105 H698"/><path d="M678 178 H690 V125 H698"/>
             </g>
-            <line x1="545" y1="34" x2="545" y2="41" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah2)"/>
           </svg>
         </div>
-        <figcaption>Fig. 1. Simplified signal chain showing the stages in order. The full circuit has more detail than this block diagram.</figcaption>
+        <figcaption>Fig. 1. Signal chain, drawn from the team's iCircuit schematic. The reference voltages come from a 5.6 V zener and a four-resistor ladder.</figcaption>
       </figure>
 
-      <p>Load current develops a small voltage across the shunt, and the comparator trips when that signal crosses the level set by the pickup control. The design arithmetic at the two ends of the pickup range:</p>
+      <p>The load returns through a 2 Ω shunt and an NPN switch to ground. A difference amplifier reads the voltage across the shunt, and its gain comes from the resistor ratio:</p>
       <div class="eq">
-        $$V_{shunt}=I\,R_{shunt}:\quad (50\ \text{mA})(2\ \Omega)=100\ \text{mV}\ \ \text{to}\ \ (150\ \text{mA})(2\ \Omega)=300\ \text{mV}$$
-        $$I_{inst}=3\times I_{pickup}:\quad 150\ \text{mA}\ \ \text{to}\ \ 450\ \text{mA}$$
+        $$G_{diff}=\frac{R_8}{R_6}=\frac{470\ \text{k}\Omega}{220\ \text{k}\Omega}\approx 2.14\quad\Rightarrow\quad 2.14\times 2\ \Omega\approx 4.27\ \text{V/A}$$
       </div>
-      <p>The overload trip follows an IEC-style inverse-time characteristic, so a larger overcurrent opens the breaker sooner. The instantaneous element trips at 300% of the pickup setting.</p>
+      <p>A 10 k&Omega; potentiometer then sets the pickup. After it, a non-inverting stage with $G=1+120\ \text{k}\Omega/10\ \text{k}\Omega=13$ brings the signal to the levels the comparators use. Two paths watch that signal:</p>
+      <ul class="bul">
+        <li><strong>Instantaneous trip.</strong> A comparator opens the breaker as soon as the signal passes 5.04 V.</li>
+        <li><strong>Inverse-time trip.</strong> The signal is above its 1.95 V pickup level only during an overload. An inverting integrator ramps while it is, and a second comparator trips when the ramp reaches 0.56 V. A bigger overload ramps faster, so the breaker opens sooner.</li>
+      </ul>
+      <p>The reference levels come from a 5.6 V zener fed through 470 &Omega;, with a 3.3 k&Omega; / 18.3 k&Omega; / 8.2 k&Omega; / 3.3 k&Omega; ladder below it:</p>
+      <div class="eq">
+        $$\begin{gathered}V_{inst}=5.6\cdot\frac{29.8}{33.1}\approx 5.04\ \text{V}\qquad V_P=5.6\cdot\frac{11.5}{33.1}\approx 1.95\ \text{V}\\[4pt] V_T=5.6\cdot\frac{3.3}{33.1}\approx 0.56\ \text{V}\end{gathered}$$
+      </div>
+      <p>The integrator uses $\tau=(220\ \text{k}\Omega+22\ \text{k}\Omega)(1\ \mu\text{F})=0.242\ \text{s}$, and a 1N4148 across the capacitor holds it at its starting level when there is no overload. With the signal at $M$ times the pickup level, that gives a hyperbolic characteristic:</p>
+      <div class="eq">
+        $$t\approx\frac{(V_P+0.6-V_T)\,\tau}{V_P\,(M-1)}\approx\frac{0.25\ \text{s}}{M-1}$$
+      </div>
+      <p>Because the instantaneous threshold (5.04 V) divided by the pickup level (1.95 V) is 2.59, the instantaneous element acts at about 2.6 times the pickup setting.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Operating point</th><th class="num">Current</th><th class="num">Shunt voltage</th><th class="num">Shunt power</th></tr></thead>
           <tbody>
             <tr><td>Lowest pickup</td><td class="num">50 mA</td><td class="num">100 mV</td><td class="num">5 mW</td></tr>
             <tr><td>Highest pickup</td><td class="num">150 mA</td><td class="num">300 mV</td><td class="num">45 mW</td></tr>
-            <tr><td>Instantaneous, highest setting</td><td class="num">450 mA</td><td class="num">900 mV</td><td class="num">405 mW</td></tr>
+            <tr><td>Instantaneous, highest setting (2.6×)</td><td class="num">390 mA</td><td class="num">780 mV</td><td class="num">300 mW</td></tr>
           </tbody>
         </table>
       </div>
