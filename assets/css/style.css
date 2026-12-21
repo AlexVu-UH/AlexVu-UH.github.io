@@ -61,27 +61,18 @@ ul{padding:0;list-style:none}
 .btn.primary:hover{background:#7DD3FC;border-color:#7DD3FC}
 .chip{display:inline-block;font:500 .68rem var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:.22rem .65rem;line-height:1.4}
 .chip.done{color:var(--ok);border-color:rgba(52,211,153,.4)}
-.chip.building{color:var(--amber);border-color:rgba(245,158,11,.45)}
 .chip.open{color:var(--ok);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.07)}
 
 /* ---- Hero --------------------------------------------------------------- */
-.hero{padding:clamp(3rem,8vw,6rem) 0 clamp(2.5rem,6vw,4.5rem)}
-.hero .wrap{display:grid;gap:2.5rem;align-items:center}
+.hero{padding:clamp(4rem,11vw,8rem) 0 clamp(3rem,7vw,5.5rem)}
+.hero .wrap{display:block}
 .hero h1{font:700 clamp(3.6rem,12vw,7.2rem)/.95 var(--sans);letter-spacing:-.03em}
 .hero .bar{width:5rem;height:5px;background:var(--accent);border-radius:3px;margin:1.6rem 0 1.4rem}
 .hero .role{font:500 clamp(1.15rem,2.6vw,1.5rem)/1.4 var(--sans)}
 .hero .tag{color:var(--muted);margin-top:.7rem;max-width:34rem;font-size:1.1rem}
 .hero .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
 .hero .open-line{margin-top:1.6rem}
-.hero-art{width:100%;max-width:30rem;justify-self:center}
-@media (min-width:880px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
 
-.trace{fill:none;stroke:var(--rule);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.flow{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 18;animation:flow 2.4s linear infinite}
-.flow.amber{stroke:var(--amber);animation-duration:3.2s}
-@keyframes flow{to{stroke-dashoffset:-96}}
-.pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
-@keyframes pulse{50%{opacity:.35}}
 
 /* ---- Facts strip -------------------------------------------------------- */
 .facts-strip{border-block:1px solid var(--rule);background:rgba(19,28,49,.5)}
@@ -162,6 +153,5 @@ details li::before{content:"";position:absolute;left:0;top:.62em;width:.4rem;hei
 /* ---- Motion preferences ------------------------------------------------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .flow,.pulse{animation:none}
   .card,.btn{transition:none}
 }

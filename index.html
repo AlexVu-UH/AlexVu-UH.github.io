@@ -48,24 +48,6 @@
         <p class="open-line"><span class="chip open">Open to internships and co-ops</span></p>
       </div>
 
-      <svg class="hero-art" viewBox="0 0 480 420" role="img" aria-label="Decorative circuit board graphic with glowing traces">
-        <g class="trace">
-          <path d="M180 180H90V90H40"/><path d="M180 215H60V320H30"/><path d="M300 170H380V80H440"/>
-          <path d="M300 215H420V300H450"/><path d="M225 150V60H300V30"/><path d="M255 270V350H340"/>
-        </g>
-        <path class="flow" d="M180 180H90V90H40"/>
-        <path class="flow" d="M300 170H380V80H440"/>
-        <path class="flow amber" d="M300 215H420V300H450"/>
-        <path class="flow" d="M255 270V350H340"/>
-        <rect x="180" y="150" width="120" height="120" rx="14" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2.5"/>
-        <g stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"><path d="M200 150v-12M225 150v-12M250 150v-12M275 150v-12M200 270v12M225 270v12M250 270v12M275 270v12M180 175h-12M180 200h-12M180 225h-12M180 250h-12M300 175h12M300 200h12M300 225h12M300 250h12"/></g>
-        <text x="240" y="224" text-anchor="middle" font-size="40" font-weight="700" fill="var(--ink)">AV</text>
-        <g fill="var(--bg)" stroke-width="3">
-          <circle cx="40" cy="90" r="8" stroke="var(--accent)"/><circle cx="30" cy="320" r="8" stroke="var(--rule)"/>
-          <circle cx="440" cy="80" r="8" stroke="var(--accent)"/><circle class="pulse" cx="450" cy="300" r="8" stroke="var(--amber)"/>
-          <circle cx="300" cy="30" r="8" stroke="var(--rule)"/><circle cx="340" cy="350" r="8" stroke="var(--accent)"/>
-        </g>
-      </svg>
     </div>
   </div>
 
@@ -82,8 +64,8 @@
     <div class="wrap">
       <div class="s-head"><h2 id="about-h">About</h2><div class="bar" aria-hidden="true"></div></div>
       <div class="about">
-        <p>I am a junior studying electrical engineering at the University of Houston, focused on <strong>power systems</strong>. I am most interested in the places where large amounts of electricity meet heavy industry, like oil and gas and LNG plants.</p>
-        <p>I learn best by building. I pick a goal, work out the numbers, test the idea in simulation, then build it and see what the real circuit does. I write down what I learn so the next version is better.</p>
+        <p>I am a junior studying electrical engineering at the University of Houston, focused on <strong>power systems</strong>. I want to work in oil and gas or LNG, helping keep large electrical equipment running safely.</p>
+        <p>I have worked since 2020, first co-founding a small business and now as an optometric technician alongside classes, and I have made the Dean's List every semester since Fall 2024. My projects are about protecting equipment from too much current and building reliable circuits. I am looking for an internship or co-op where I can learn how it is done on real systems.</p>
       </div>
     </div>
   </section>
@@ -92,7 +74,7 @@
     <div class="wrap">
       <div class="s-head">
         <h2 id="projects-h">Projects</h2><div class="bar" aria-hidden="true"></div>
-        <p>Things I have designed, built and tested. Each card says what is finished and what is still in progress.</p>
+        <p>Things I have designed, built and tested.</p>
       </div>
 
       <div class="grid">
@@ -116,14 +98,13 @@
             </svg>
           </div>
           <div class="body">
-            <div class="meta"><span class="chip building">Board in progress</span><span>Summer 2026</span></div>
+            <div class="meta"><span class="chip done">Design complete</span><span>Summer 2026</span></div>
             <h3>12 V to 5 V power supply board</h3>
-            <p class="desc">A small board that turns 12 volts into a steady 5 volts, like the power circuit inside a phone charger. I designed it on paper, checked it in simulation, and am now finishing the circuit board layout.</p>
+            <p class="desc">A small board that turns 12 volts into a steady 5 volts, like the power circuit inside a phone charger. I designed it on paper and checked it in simulation.</p>
             <details>
               <summary>More detail</summary>
               <ul>
                 <li>I chose the parts by hand calculation, then checked the numbers in a circuit simulator. My estimate of the output ripple landed within about 3% of the simulation.</li>
-                <li>Next: finish the layout checks, order the board, build it, and measure how well it really performs.</li>
               </ul>
             </details>
             <div class="tags"><span class="chip">Power electronics</span><span class="chip">KiCad</span><span class="chip">LTspice</span></div>
@@ -170,15 +151,14 @@
             </svg>
           </div>
           <div class="body">
-            <div class="meta"><span class="chip building">Firmware tested · hardware next</span><span>Dec 2026 – Jan 2027</span></div>
+            <div class="meta"><span class="chip done">Firmware complete</span><span>Winter 2026</span></div>
             <h3>Motor protection relay</h3>
-            <p class="desc">A small controller that watches a motor's current and shuts the motor off if it is overloaded. A mild overload takes a second or two to trip, and a severe one trips in a fraction of a second.</p>
+            <p class="desc">Firmware for a small controller that watches a motor's current and shuts the motor off if it is overloaded. A mild overload takes a second or two to trip, and a severe one trips in a fraction of a second.</p>
             <details>
               <summary>More detail</summary>
               <ul>
-                <li>The program is written in assembly for a Texas Instruments LaunchPad board. It passed my bench tests using simulated current signals.</li>
+                <li>The firmware is written in assembly for a Texas Instruments LaunchPad board. It passed my bench tests using simulated current signals.</li>
                 <li>It is set so the relay acts before a 1.6 A fuse would, so the fuse is only a backup.</li>
-                <li>Next: build the current sensor and motor side, then compare the real trip times to the design curve. The parts are on order.</li>
               </ul>
             </details>
             <div class="tags"><span class="chip">Protection</span><span class="chip">Embedded</span><span class="chip">Assembly</span></div>
@@ -203,7 +183,7 @@
               <summary>More detail</summary>
               <ul>
                 <li>The overall shape matched the theory. Above about 20 kHz the chip itself ran out of speed, so the output fell below the ideal curve.</li>
-                <li>The gain read about twice what I calculated, by the same factor at every frequency up to 20 kHz. That points to how the input signal was set up, not the circuit, so I plan to re-measure.</li>
+                <li>The gain read about twice what I calculated, by the same factor at every frequency up to 20 kHz. That points to how the input signal was set up, not the circuit.</li>
               </ul>
             </details>
             <div class="tags"><span class="chip">Op-amps</span><span class="chip">Lab testing</span><span class="chip">LM741</span></div>
