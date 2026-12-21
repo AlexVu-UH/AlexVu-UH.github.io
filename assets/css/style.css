@@ -251,3 +251,6 @@ dialog.proj::backdrop{background:rgba(5,8,16,.8);backdrop-filter:blur(4px);-webk
 .org-card .org{color:var(--muted);margin-bottom:.6rem}
 .org-card p.d{color:#CBD5E1}
 @media (max-width:760px){.orgs{grid-template-columns:1fr}.org-mark{width:4rem;height:4rem}}
+.org-mark{background:#fff;overflow:hidden;padding:0;width:5.5rem;height:5.5rem}
+.org-mark img{width:100%;height:100%;object-fit:contain;display:block}
+@media (max-width:760px){.org-mark{width:4.5rem;height:4.5rem}}
