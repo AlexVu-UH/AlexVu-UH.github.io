@@ -194,3 +194,5 @@ dialog.proj::backdrop{background:rgba(5,8,16,.8);backdrop-filter:blur(4px);-webk
 .gallery img{width:100%;max-height:min(62dvh,34rem);object-fit:contain;display:block}
 .gallery figcaption{width:100%;padding:.7rem 1rem;color:var(--muted);font-size:.9rem;background:var(--surface);border-top:1px solid var(--rule);text-align:center}
 .gallery figure:only-child img{max-height:min(62dvh,34rem)}
+
+.card.wide .media img[src*="basketball-inside"]{object-position:50% 60%}
