@@ -392,3 +392,4 @@ html:has(.box[open]){overflow:hidden}
   .netmap,.demo svg,.fig svg{background:#fff}
 }
 @media (max-width:640px){.skills tbody th{width:40%;font-size:1.05rem}.skills th,.skills td{vertical-align:top}.skills td a{padding:0 0 .35rem;margin-right:.6rem}}
+@media (max-width:389px){.facts{column-gap:1rem}.facts dt{font-size:.8rem}.facts dd{font-size:.86rem}}

@@ -69,16 +69,16 @@ def picker():
 # ---------------------------------------------------------------- overload demo
 def demo(mode):
     br = mode == 'breaker'
-    X0, X1, Y0, Y1, TM = 46, 606, 262, 18, 4.2
+    X0, X1, Y0, Y1, TM = 46, 606, 262, 18, 2.1 if br else 4.2
     mx = 500 if br else 4; s = 100 if br else 1; sx = lambda v: X0 + (X1 - X0) * v / mx
     pts = []; v = s * 1.01
-    while v <= (s * 2.6 if br else mx) + .001:
-        t = .014 / ((v / s) ** .02 - 1)
+    while v <= (s * 2.59 if br else mx) + .001:
+        t = .25 / (v / s - 1) if br else .014 / ((v / s) ** .02 - 1)   # same curves as site.js
         if t < TM * 1.15: pts.append(f'{sx(v):.1f},{Y0 - (Y0 - Y1) * t / TM:.1f}')
         v += mx / 260
     ticks = ([(0, '0'), (100, '100'), (200, '200'), (300, '300'), (400, '400'), (500, '500 mA')] if br else [(1, 'normal limit'), (2, '2 times'), (3, '3 times'), (4, '4 times')])
     tx = ''.join(f'<text x="{sx(a):.0f}" y="284" text-anchor="{"end" if a == mx else "middle"}">{b}</text>' for a, b in ticks)
-    ty = ''.join(f'<line x1="{X0}" x2="{X1}" y1="{Y0 - (Y0 - Y1) * t / TM:.0f}" y2="{Y0 - (Y0 - Y1) * t / TM:.0f}" stroke="#eceff4"/><text x="{X0 - 10}" y="{Y0 - (Y0 - Y1) * t / TM + 4:.0f}" text-anchor="end">{t} s</text>' for t in (1, 2, 3, 4))
+    ty = ''.join(f'<line x1="{X0}" x2="{X1}" y1="{Y0 - (Y0 - Y1) * t / TM:.0f}" y2="{Y0 - (Y0 - Y1) * t / TM:.0f}" stroke="#eceff4"/><text x="{X0 - 10}" y="{Y0 - (Y0 - Y1) * t / TM + 4:.0f}" text-anchor="end">{t} s</text>' for t in ((.5, 1, 1.5, 2) if br else (1, 2, 3, 4)))
     inst = (f'<rect class="instant" x="{sx(260):.0f}" y="{Y1}" width="{X1 - sx(260):.0f}" height="{Y0 - Y1}" fill="#cf2f22" opacity=".08"/><text class="strong instant-t" x="{sx(260) + 12:.0f}" y="42">Shuts off at once</text>' if br else '')
     clip = f'<clipPath id="c-{mode}"><rect x="{X0}" y="{Y1}" width="{X1 - X0}" height="{Y0 - Y1 + 2}"/></clipPath>'
     chart = (f'<svg viewBox="0 0 620 292" role="img" aria-label="Chart: the higher the current, the sooner it shuts off">{clip}{ty}{inst}'
@@ -91,7 +91,7 @@ def demo(mode):
         ctl = ('<label><span>Setting</span><input type="range" name="setting" min="50" max="150" step="5" value="100"><output data-out="setting" aria-live="off">100 mA</output></label>'
                '<label><span>Current</span><input type="range" name="load" min="0" max="500" step="5" value="70"><output data-out="load" aria-live="off">70 mA</output></label>')
         tries = [('ok', 'Normal load'), ('mild', 'Small overload'), ('big', 'Big overload')]
-        fine = 'A model, not measured data. The 50 to 150 mA setting and the instant trip at about 2.6 times the setting come from our circuit design. The shape of the curve and the seconds are only an example.'
+        fine = 'Calculated from our schematic, not measured. The instant trip comes at about 2.6 times the setting.'
     else:
         ctl = '<label><span>Motor current</span><input type="range" name="load" min="0" max="4" step="0.1" value="0.8"><output data-out="load" aria-live="off">0.8 times normal</output></label>'
         tries = [('surge', 'Start the motor'), ('mild', 'Overload it a little'), ('big', 'Jam it')]
@@ -166,7 +166,7 @@ TAGS = [('parts', '28.4,5.8,3', '-29,9.9,0', 'The parts', '20 in all'), ('mask',
 def home():
     tags = ''.join(f'<li data-at="{n},{a}" data-slim="{n},{m}"><b>{t}</b><span>{s}</span></li>' for n, a, m, t, s in TAGS)
     lines = '<line></line>' * len(TAGS)
-    person = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Alex Vu", "url": URL, "email": MAIL, "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Houston"}, "knowsAbout": ["Power systems", "Circuit protection", "Power electronics", "Embedded systems"], "sameAs": [LI, GH]})
+    person = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Alex Vu", "url": URL, "email": MAIL, "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Houston"}, "knowsAbout": ["Power systems", "Circuit protection", "Power electronics", "Digital logic"], "sameAs": [LI, GH]})
     out = head('Alex Vu, electrical engineering student, University of Houston',
                'Electrical engineering student at the University of Houston, open to internships and co-ops. Power systems, circuit design, simulation and bench testing.', '',
                extra=f'<link rel="preload" as="image" href="assets/img/hero-wide.webp" media="(min-aspect-ratio:1/1)">\n<link rel="preload" as="image" href="assets/img/hero-tall.webp" media="(max-aspect-ratio:1/1)">\n<script type="application/ld+json">{person}</script>\n')
@@ -182,7 +182,7 @@ def home():
 <div class="intro wrap">
 <div class="hello"><h1>Alex Vu</h1><div><p>Electrical engineering student at the University of Houston, focused on power systems. I design circuits, simulate them and test them on the bench.</p>
 <div class="acts"><a class="btn" href="#projects">See my work</a><a class="btn line" href="mailto:{MAIL}">Email me</a><a href="{LI}" rel="noopener">LinkedIn</a><a href="{GH}" rel="noopener">GitHub</a></div></div></div>
-<dl class="facts"><div><dt>GPA</dt><dd>3.75</dd></div><div><dt>Dean’s List</dt><dd>Every semester since Fall 2024</dd></div><div><dt>Graduating</dt><dd>May 2028</dd></div><div><dt>Open to</dt><dd>Internships and co-ops</dd></div></dl>
+<dl class="facts"><div><dt>GPA to Spring 2026</dt><dd>3.75</dd></div><div><dt>Dean’s List</dt><dd>Fall 2024–Spring 2026</dd></div><div><dt>Graduating</dt><dd>May 2028</dd></div><div><dt>Open to</dt><dd>Internships and co-ops</dd></div></dl>
 </div>
 <div class="apart wrap"><div><h2>My power board, taken apart</h2><p>A 3D model of my 12 V to 5 V power supply. The copper, holes and labels come from the board’s own manufacturing files. The parts are simplified.</p><a class="go" href="{P["power-supply-board"]}">See the project {ARROW}</a>
 <img class="still" src="assets/img/hero-apart.webp" width="1600" height="1216" alt="The same board separated into layers: parts, solder mask, top copper, fiberglass core, bottom copper and bottom solder mask" loading="lazy" decoding="async"></div></div>
@@ -211,14 +211,14 @@ def home():
 <article class="proj two flip">
 <div class="txt"><h3><a href="{P["motor-protection-relay"]}">Motor protection relay</a></h3>
 <p>A small controller that shuts a motor off when it is overloaded. It has to ignore the surge when a motor starts, but catch a motor that is stuck. Try it.</p>
-{keys([("Runs on", "Texas Instruments LaunchPad"), ("Written in", "ARM assembly"), ("Tested with", "Simulated current signals")])}
+{keys([("My part", "Direction and bench testing"), ("Runs on", "Texas Instruments LaunchPad"), ("Firmware", "ARM assembly, written with AI")])}
 <a class="go" href="{P["motor-protection-relay"]}">Read about the relay {ARROW}</a></div>
 <div>{demo("relay")}</div>
 </article>
 
 <div class="more">
 <article class="item"><div class="pic">{img("opamp-card", "The op-amp filter on a breadboard, wired to a bench power supply", "(min-width:760px) 29vw, calc(100vw - 2.5rem)")}</div><h3><a href="{P["op-amp-filter"]}">Op-amp filter</a></h3><p>A high-pass filter: it boosts high frequencies and holds back low ones. Tested from 500 Hz to 500 kHz.</p></article>
-<article class="item"><div class="pic">{img("game-card", "The basketball game: a snack box with a small hoop and backboard inside", "(min-width:760px) 29vw, calc(100vw - 2.5rem)")}</div><h3><a href="{P["basketball-game"]}">Basketball arcade game</a></h3><p>A tabletop game we programmed in assembly. A sensor counts baskets while a moving defender gets in the way.</p></article>
+<article class="item"><div class="pic">{img("game-card", "The basketball game: a snack box with a small hoop and backboard inside", "(min-width:760px) 29vw, calc(100vw - 2.5rem)")}</div><h3><a href="{P["basketball-game"]}">Basketball arcade game</a></h3><p>A tabletop game my team built. A sensor counts baskets while a moving defender gets in the way.</p></article>
 <article class="item"><div class="pic"><video data-clip src="assets/video/traffic-light.mp4" data-poster="assets/img/lights-poster.webp" width="720" height="1014" muted loop playsinline preload="none" aria-label="The traffic light breadboard stepping through its cycle"></video><noscript><img src="assets/img/lights-poster.webp" alt="" style="position:absolute;inset:0"></noscript>{PLAY}</div><h3><a href="{P["traffic-light-controller"]}">Traffic light controller</a></h3><p>Runs two sets of lights with basic logic chips and no microcontroller.</p></article>
 </div>
 </section>
@@ -242,12 +242,12 @@ def home():
 <table class="skills"><thead><tr><th scope="col">Skill</th><th scope="col">Project</th></tr></thead><tbody>
 <tr><th scope="row">Board design in KiCad, simulation in LTspice</th><td><a href="{P["power-supply-board"]}">Power supply board</a></td></tr>
 <tr><th scope="row">Overcurrent protection</th><td><a href="{P["circuit-breaker"]}">Circuit breaker</a> <a href="{P["motor-protection-relay"]}">Motor relay</a></td></tr>
-<tr><th scope="row">ARM assembly</th><td><a href="{P["motor-protection-relay"]}">Motor relay</a> <a href="{P["basketball-game"]}">Basketball game</a></td></tr>
+<tr><th scope="row">Microcontroller wiring and testing</th><td><a href="{P["motor-protection-relay"]}">Motor relay</a> <a href="{P["basketball-game"]}">Basketball game</a></td></tr>
 <tr><th scope="row">Op-amp circuits</th><td><a href="{P["circuit-breaker"]}">Circuit breaker</a> <a href="{P["op-amp-filter"]}">Op-amp filter</a></td></tr>
 <tr><th scope="row">Bench testing with an oscilloscope and multimeter</th><td><a href="{P["op-amp-filter"]}">Op-amp filter</a> <a href="{P["circuit-breaker"]}">Circuit breaker</a></td></tr>
 <tr><th scope="row">Digital logic</th><td><a href="{P["traffic-light-controller"]}">Traffic light controller</a></td></tr>
 </tbody></table>
-<p class="also">I also work with C, MATLAB and Excel, and I solder.</p>
+<p class="also">I also use C, MATLAB, Excel and a little Python, and I solder.</p>
 </section>
 </main>
 '''
@@ -299,12 +299,12 @@ def opamp_chart():
             f'<line x1="{X0}" x2="{X1}" y1="{Y0}" y2="{Y0}" stroke="#0b1526" stroke-width="1.5"/>{fx}</svg></div>')
 
 
-CHAIN = keys([('2 Ω resistor', 'Turns the load current into a small voltage'), ('Sensing', 'Compares it with the setting and times the overload'), ('Transistor', 'Opens to cut the power')])
+CHAIN = keys([('2 Ω resistor', 'Turns the load current into a small voltage'), ('LM324', 'Op-amps that amplify that voltage and time the overload'), ('LM339', 'Comparators that decide when to trip'), ('Transistor', 'Opens to cut the power')])
 
 PAGES = [
  dict(slug='circuit-breaker', title='Electronic circuit breaker', desc='A 12 volt circuit breaker with no moving parts, built by a team of five. Alex Vu drew the schematic and took the test readings.',
   lead='A breaker with no moving parts. It watches the current going to a load and switches it off when the current gets too high: slowly for a small overload, right away for a big one.',
-  keys=[('My part', 'Circuit schematic and test readings'), ('Team', '5 people, Fall 2026'), ('Supply', '12 V DC'), ('Trips at', '50 to 150 mA, adjustable')],
+  keys=[('My part', 'Circuit schematic and test readings'), ('Team', '5 people, Fall 2026'), ('Supply', '12 V DC'), ('Chips', 'LM324 and LM339'), ('Trips at', '50 to 150 mA, adjustable')],
   top=lambda: pics([('breaker-main', 'The main breadboard, with chips, resistors and many colored jumper wires', 'The main circuit.', 0),
                     ('breaker-lights', 'The indicator breadboard with one green LED and one red LED', 'The indicator board. Its green and red LEDs show whether the breaker has tripped.', 0)]),
   body=lambda: sec('How it decides', 'A household breaker uses a strip that bends as it heats for small overloads, and a magnet for big ones. This one does both jobs with electronics, so nothing moves.', raw=CHAIN) + f'<section class="full"><h2>Try it</h2><div>{demo("breaker")}</div></section>'
@@ -318,16 +318,17 @@ PAGES = [
                '<figcaption><span class="how">Drag to turn it. </span>Copper, holes and labels come from the revision 6.1 manufacturing files. The part bodies are simplified models.</figcaption></figure>'),
   body=lambda: f'<section class="full"><h2>Follow the power</h2><div>{netmap()}{picker()}</div></section>'
    + sec('Why it matters', 'Most electronics need a steady voltage that is different from the supply they are given. A simple linear regulator doing this job would turn 14 watts into heat at 2 A. A switching regulator, such as the TPS54331D on this board, wastes far less.')
-   + sec('What I did', items=['Worked out a first version by hand at 400 kHz and simulated it in LTspice.', 'Drew the schematic in KiCad, then did the first part placement and routed the power traces.', 'Changed the part values to suit the real chip, which runs at a fixed 570 kHz.'])
-   + sec('How it went', 'For the first version I estimated 50 mV of output ripple by hand. The simulation gave 48.3 mV.', 'The board has not been built yet, so there are no bench measurements.')
+   + sec('What I did', items=['Worked out a first version by hand at 400 kHz and simulated it in LTspice.', 'Drew the schematic in KiCad, then did the first part placement and routed the power traces.', 'Changed the part values to suit the real chip, which runs at a fixed 570 kHz.', 'Finished the board files and ordered the boards and parts.'])
+   + sec('How it went', 'For the first version I estimated 50 mV of output ripple by hand. The simulation gave 48.3 mV.', 'The boards and parts are ordered. These numbers come from calculation and simulation, not bench measurements.')
    + pics([('board-kicad', 'Render of the board from KiCad: green board, green screw terminals, large black coil', 'The 3D view from KiCad, the software I drew the board in.', 0)])),
  dict(slug='motor-protection-relay', title='Motor protection relay', desc='Overload protection for a small motor, in ARM assembly on a Texas Instruments LaunchPad. Designed to ignore a normal start and catch a stuck motor. A project by Alex Vu.',
   lead='A small controller that watches a motor’s current and shuts the motor off when it is overloaded. By design, a small overload trips in a second or two, and a jam in about half a second.',
-  keys=[('When', 'December 2026'), ('Runs on', 'Texas Instruments LaunchPad'), ('Written in', 'ARM assembly'), ('Tested with', 'Simulated current signals')],
+  keys=[('When', 'December 2026'), ('My part', 'Direction and bench testing'), ('Runs on', 'Texas Instruments LaunchPad'), ('Firmware', 'ARM assembly, written with AI')],
   top=lambda: f'<div class="big wide-demo">{demo("relay")}</div>',
   body=lambda: sec('The problem', 'A motor draws a high current for a moment every time it starts, and that is normal. The same current for longer means the motor is stuck. So the relay times the overload: a short surge passes, and a lasting one trips it. The higher the current, the sooner it trips.')
    + sec('How it works', items=['The program reads the current over and over and keeps track of how long an overload has lasted.', 'It trips along the IEC standard inverse curve, a time-versus-current rule used in real protection relays.', 'On paper, its settings trip before a 1.6 A fuse would, so the fuse is only the backup.'])
-   + sec('How I tested it', 'I ran the bench tests with simulated current signals, and it passed. It has not run on a real motor yet.')),
+   + sec('What I did', items=['Directed an AI assistant that wrote the firmware.', 'Ran it on the board with simulated current signals and checked the results. It passed my bench tests.'])
+   + sec('Limits', 'It has not run on a real motor yet.')),
  dict(slug='op-amp-filter', title='Op-amp filter', desc='A high-pass filter built around an LM741 chip and tested from 500 Hz to 500 kHz by Alex Vu.',
   lead='A circuit built around an LM741 chip that boosts high frequencies and holds back low ones. I tested it at ten frequencies and recorded how strong and how delayed the output was.',
   keys=[('When', 'Spring 2026'), ('Gain', 'About 6.7 times, calculated'), ('Corner', 'About 10.6 kHz'), ('Tested', '500 Hz to 500 kHz')],
@@ -337,24 +338,24 @@ PAGES = [
    + sec('How it went', 'Up to 20 kHz my readings follow the shape of the calculated curve, but about twice as high every time. A constant factor like that points to the input level, not the filter. I have not confirmed it.', 'Above 20 kHz the readings fall away, most likely because the LM741 is a slow chip.')
    + sec('Related lab work', 'In a separate filter lab I built a low-pass, a high-pass and a notch filter on the bench and compared how each responds to different frequencies.')
    + '<div class="solo">' + pics([('opamp-bench', 'The LM741 circuit on a breadboard, wired to a bench power supply. A second instrument beside it shows a sine wave.', 'The circuit on the bench.', 0)]) + '</div>'),
- dict(slug='basketball-game', title='Basketball arcade game', desc='A tabletop basketball game programmed in ARM assembly by a student team, with a sensor that counts baskets and a moving defender.',
-  lead='A tabletop basketball game run by a microcontroller programmed in assembly. A sensor spots each made basket, a moving defender makes shots harder, and the score lights up in binary.',
-  keys=[('When', 'Fall 2026, team project'), ('Runs on', 'Texas Instruments LaunchPad'), ('Written in', 'ARM assembly'), ('Sensor', 'Infrared')],
+ dict(slug='basketball-game', title='Basketball arcade game', desc='A tabletop basketball game built by a student team, with a sensor that counts baskets and a moving defender.',
+  lead='A tabletop basketball game run by a small controller board. A sensor spots each made basket, a moving defender makes shots harder, and the score lights up in binary.',
+  keys=[('When', 'Fall 2026, team project'), ('My part', 'Ideas, materials, wiring guide and building'), ('Runs on', 'Texas Instruments LaunchPad'), ('Sensor', 'Infrared')],
   top=lambda: pics([('game-finished', 'The finished game: a cabinet covered in printed photos, with the score LEDs on a breadboard at the side', 'The finished game, with the score LEDs at the side.', 0),
                     ('video', 'game-test.mp4', 'game-test-poster.webp', 480, 854, 'A groupmate tests the finished game on a table', 'Testing right after we got everything working. Has sound.', 1),
                     ('game-inside', 'Inside the game: a LaunchPad board, a breadboard with LEDs, buttons and a buzzer, and the hoop above', 'Inside: the LaunchPad, score LEDs, buttons and buzzer, with the servo above the hoop.', 0),
                     ('game-cabinet', 'The cabinet: a snack box with a small hoop and backboard inside', 'The cabinet, built from a snack box.', 0)]),
   body=lambda: sec('How it plays', 'Press a button to start, then score as many baskets as you can before time runs out. An infrared sensor detects each basket, a buzzer sounds on a score and at the end, and a small motor swings a defender paddle above the hoop to make it harder.')
-   + sec('What we built', items=['Programmed the game in ARM assembly on a Texas Instruments LaunchPad board.', 'Wired the buttons, the score lights, the buzzer, the infrared sensor and the motor.', 'Built the hoop as an arcade-style cabinet.'])
+   + sec('What I did', items=['Brainstormed the game idea and gathered the materials.', 'Made the wiring guide for the breadboard.', 'Helped build it with my team.'])
    + sec('How it went', 'The finished game works: it counts baskets, keeps time and moves the defender. Our teaching assistant had a turn too.')
    + pics([('video', 'game-ta.mp4', 'game-ta-poster.webp', 960, 540, 'A teaching assistant plays the game at a classroom bench', 'Our TA playing the game. No sound.', 0)])),
  dict(slug='traffic-light-controller', title='Traffic light controller', desc='Two sets of traffic lights run by basic logic chips on a breadboard, with no microcontroller. A project by Alex Vu.',
   lead='Two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.',
-  keys=[('When', 'Spring 2026'), ('Memory', '4 flip-flops'), ('Logic', '1 XOR gate and 7 AND gates'), ('Speed', 'About 1 step per second')],
+  keys=[('When', 'Spring 2026, solo project'), ('Memory', '4 flip-flops'), ('Logic', '1 XOR gate and 7 AND gates'), ('Speed', 'About 1 step per second')],
   top=lambda: pics([('video', 'traffic-light.mp4', 'lights-poster.webp', 720, 1014, 'The breadboard stepping through its light cycle', 'The finished build running at about one step a second. No sound.', 0),
                     ('lights-photo', 'The breadboard with its jumper wires and a column of green, yellow and red LEDs', 'The breadboard, with the lights on the right.', 0)]),
   body=lambda: sec('How it works', 'Four flip-flops remember where the lights are in the cycle, and a few gates work out the next step and which lights to turn on.', 'If the circuit ever powers up in one of the unused combinations, it returns to the normal cycle by itself within one clock tick.')
-   + sec('How it was designed', items=['The logic was worked out by hand with Boolean algebra and Karnaugh maps.', 'It came down to four flip-flops, one XOR gate and seven AND gates.', 'It was wired on a breadboard and runs at about 1 Hz.'])
+   + sec('What I did', items=['Worked out the logic by hand with Boolean algebra and Karnaugh maps.', 'Reduced it to four flip-flops, one XOR gate and seven AND gates.', 'Wired it on a breadboard and ran it at about 1 Hz.'])
    + sec('How it went', 'Every light behaved as designed.')),
 ]
 

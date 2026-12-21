@@ -39,12 +39,14 @@
     $$('.n', m).forEach(n => { const k = ['vin', 'sw', 'vout', 'gnd'].find(c => n.classList.contains(c)); if (!k) return; n.addEventListener('click', () => { held = held === k ? null : k; set(held); }); });
   }
 
-  /* overload demo: IEC standard inverse curve, t = 0.14 x TMS / (M^0.02 - 1), counted up the way the firmware does */
-  const TMS = 0.1, tripTime = m => m > 1.0001 ? TMS * 0.14 / (Math.pow(m, 0.02) - 1) : Infinity;
+  /* overload demo. Relay: IEC standard inverse curve, t = 0.14 x TMS / (M^0.02 - 1), counted up the way the firmware does.
+     Breaker: t = 0.25 / (M - 1), from the schematic: a 0.242 s integrator that starts one diode drop above the 1.95 V setting and trips at 0.56 V. */
+  const TMS = 0.1;
   for (const d of $$('.demo')) {
     const breaker = d.dataset.mode === 'breaker', load = $('[name=load]', d), setting = $('[name=setting]', d), say = $('.say span', d), live = $('.sr', d);
     const curve = $('.curve', d), over = $('.over-zone', d), rise = $('.rise', d), dot = $('.dot', d), limit = $('.limit', d), instant = $('.instant', d), limT = $('.limit-t', d), insT = $('.instant-t', d);
-    const X0 = 46, X1 = 606, Y0 = 262, Y1 = 18, TM = 4.2, max = breaker ? 500 : 4, INST = 2.6;
+    const X0 = 46, X1 = 606, Y0 = 262, Y1 = 18, TM = breaker ? 2.1 : 4.2, max = breaker ? 500 : 4, INST = 2.59;   // 5.04 V / 1.95 V
+    const tripTime = m => m <= 1.0001 ? Infinity : breaker ? 0.25 / (m - 1) : TMS * 0.14 / (Math.pow(m, 0.02) - 1);
     const sx = v => X0 + (X1 - X0) * v / max, sy = t => Y0 - (Y0 - Y1) * Math.min(t, TM) / TM, base = () => breaker ? +setting.value : 1;
     let f = 0, el = 0, state = '', cur = 0, last = 0, raf = 0, script = null, clock = 0;
     const words = (s, t, loud) => { d.dataset.s = s; if (say.textContent !== t) say.textContent = t; live.textContent = loud ? t : ''; };
@@ -75,7 +77,7 @@
     load.addEventListener('input', () => { if (state === 'trip') fresh(); script = null; if (!(state === 'count')) state = ''; cur = +load.value; draw(); go(); });
     if (setting) setting.addEventListener('input', () => { fresh(); script = null; axes(); draw(); go(); });
     const plans = breaker
-      ? { ok: () => () => base() * 0.7, mild: () => () => base() * 1.5, big: () => () => base() * 3 }
+      ? { ok: () => () => base() * 0.7, mild: () => () => base() * 1.2, big: () => () => base() * 3 }
       : { surge: () => Object.assign(t => t < 0.36 ? 3 : t < 0.69 ? 3 - (t - 0.36) / 0.33 * 2.2 : 0.8, { surge: true }), mild: () => () => 1.5, big: () => () => 3.6 };
     $$('.tries button', d).forEach(b => b.addEventListener('click', () => start(plans[b.dataset.try]())));
     cur = breaker ? 70 : 0.8; axes(); draw(); words('ok', 'Running normally', false); state = 'ok';
