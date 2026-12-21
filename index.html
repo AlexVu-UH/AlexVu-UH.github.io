@@ -156,9 +156,10 @@
         </article>
         <article class="card wide">
           <div class="media slides" data-slides>
+            <button type="button" class="snd" aria-pressed="false" aria-label="Turn sound on" hidden>🔈 Sound on</button>
             <span class="cap" aria-hidden="true"></span>
             <img data-cap="Inside: LaunchPad, score LEDs, buttons, buzzer and servo" src="/assets/media/basketball-inside.jpg" alt="Inside the basketball game: a LaunchPad board and a breadboard with score LEDs, buttons and a buzzer, with the hoop and servo above" class="on" decoding="async">
-            <video data-cap="Testing right after we got everything working" src="/assets/media/basketball-test.mp4" poster="/assets/media/basketball-test-poster.jpg" muted playsinline preload="none" aria-label="A groupmate tests the finished basketball game on the table, with a laptop beside it" aria-hidden="true"></video>
+            <video data-audio data-cap="Testing right after we got everything working" src="/assets/media/basketball-test.mp4" poster="/assets/media/basketball-test-poster.jpg" muted playsinline preload="none" aria-label="A groupmate tests the finished basketball game on the table, with a laptop beside it" aria-hidden="true"></video>
             <img data-cap="The finished game" src="/assets/media/basketball-finished.jpg" alt="The finished basketball game cabinet covered in printed photos, with the score LEDs on a breadboard at the side" aria-hidden="true" decoding="async">
             <video data-cap="Our TA playing the game" src="/assets/media/basketball-ta-plays.mp4" poster="/assets/media/basketball-ta-plays-poster.jpg" muted playsinline preload="none" aria-label="A teaching assistant plays the basketball game at the end of a classroom bench while classmates look on" aria-hidden="true"></video>
             <img data-cap="The cabinet and hoop" src="/assets/media/basketball-cabinet.jpg" alt="The basketball game cabinet: a snack box with a small hoop and backboard at the back" aria-hidden="true" decoding="async">
@@ -388,7 +389,8 @@
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Card slideshows: photos stay a few seconds, videos play to the end, then the next one shows.
   [].forEach.call(document.querySelectorAll('[data-slides]'),function(box){
-    var items=[].slice.call(box.querySelectorAll('img,video,.sl')),k=0,t=null,live=false,hold=false,cap=box.querySelector('.cap');
+    var items=[].slice.call(box.querySelectorAll('img,video,.sl')),k=0,t=null,live=false,hold=false,cap=box.querySelector('.cap'),snd=box.querySelector('.snd');
+    if(snd){snd.addEventListener('click',function(e){e.stopPropagation();var on=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',on);snd.textContent=on?'🔊 Sound off':'🔈 Sound on';snd.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');items.forEach(function(el){if(isVid(el)&&el.hasAttribute('data-audio'))el.muted=!on;});});}
     if(items.length<2)return;
     function isVid(el){return el.tagName==='VIDEO';}
     function play(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){advance();});}
@@ -398,6 +400,7 @@
       k=n%items.length;var el=items[k];
       el.classList.add('on');el.removeAttribute('aria-hidden');
       if(cap)cap.textContent=el.getAttribute('data-cap')||'';
+      if(snd)snd.hidden=!el.hasAttribute('data-audio');
       if(!live)return;
       if(isVid(el)){play(el);t=setTimeout(function(){advance();},20000);}
       else{t=setTimeout(advance,3500);}
