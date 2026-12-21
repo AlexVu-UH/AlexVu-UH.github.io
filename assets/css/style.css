@@ -232,3 +232,7 @@ dialog.proj::backdrop{background:rgba(5,8,16,.8);backdrop-filter:blur(4px);-webk
 .card .media.slides img[src*="opamp-bench"]{object-position:50% 62%}
 .gallery svg{width:100%;height:auto;max-height:min(55dvh,26rem);background:linear-gradient(160deg,#0F1830,#16264A)}
 @media (prefers-reduced-motion:reduce){.card .media.slides .sl{transition:none}}
+
+.card .media.slides video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;background:#000}
+.card .media.slides video.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.card .media.slides video{transition:none}}

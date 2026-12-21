@@ -79,8 +79,9 @@
       <div class="grid">
 
         <article class="card">
-          <div class="media">
-            <svg viewBox="0 0 640 360" role="img" aria-label="Diagram: 12 volts in, power chip, 5 volts out">
+          <div class="media slides" data-slides>
+            <span class="cap" aria-hidden="true"></span>
+            <div class="sl on" data-cap="The idea: 12 volts in, a steady 5 volts out"><svg viewBox="0 0 640 360" role="img" aria-label="Diagram: 12 volts in, power chip, 5 volts out">
               <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="40" y="125" width="150" height="110" rx="14" stroke="var(--rule)" fill="var(--surface)"/>
                 <rect x="250" y="95" width="140" height="170" rx="14" stroke="var(--accent)" fill="var(--surface-2)"/>
@@ -94,7 +95,9 @@
                 <text x="320" y="132" font-size="19" fill="var(--muted)">Power chip</text>
                 <text x="525" y="188" font-size="38" font-weight="700" fill="var(--amber)">5 V</text><text x="525" y="215" font-size="19" fill="var(--muted)">steady out</text>
               </g>
-            </svg>
+            </svg></div>
+            <img data-cap="3D render of the board" src="/assets/media/buck-3d.jpg" alt="3D render of the 12 volt to 5 volt power supply board: two green screw terminals, a large round inductor, a small chip and a few small surface-mount parts on a dark green board" aria-hidden="true" decoding="async">
+            <img data-cap="The board layout in KiCad" src="/assets/media/buck-layout.jpg" alt="Layout view of the power supply board in KiCad: red copper traces and pads, a screw terminal at each end and the large inductor in the middle" aria-hidden="true" decoding="async">
           </div>
           <div class="body">
             <div class="meta"><span>Summer 2026</span></div>
@@ -162,8 +165,10 @@
           <div class="media slides" data-slides>
             <span class="cap" aria-hidden="true"></span>
             <img data-cap="Inside: LaunchPad, score LEDs, buttons, buzzer and servo" src="/assets/media/basketball-inside.jpg" alt="Inside the basketball game: a LaunchPad board and a breadboard with score LEDs, buttons and a buzzer, with the hoop and servo above" class="on" decoding="async">
-            <img data-cap="The finished game" src="/assets/media/basketball-finished.jpg" alt="The finished basketball game cabinet covered in printed photos, with the score LEDs on a breadboard at the side" aria-hidden="true" class="" decoding="async">
-            <img data-cap="The cabinet and hoop" src="/assets/media/basketball-cabinet.jpg" alt="The basketball game cabinet: a snack box with a small hoop and backboard at the back" aria-hidden="true" class="" decoding="async">
+            <video data-cap="A working test right after we finished building it" src="/assets/media/basketball-test.mp4" poster="/assets/media/basketball-test-poster.jpg" muted playsinline preload="none" aria-label="A groupmate tests the finished basketball game on the table, with a laptop beside it" aria-hidden="true"></video>
+            <img data-cap="The finished game" src="/assets/media/basketball-finished.jpg" alt="The finished basketball game cabinet covered in printed photos, with the score LEDs on a breadboard at the side" aria-hidden="true" decoding="async">
+            <video data-cap="Our TA playing the game" src="/assets/media/basketball-ta-plays.mp4" poster="/assets/media/basketball-ta-plays-poster.jpg" muted playsinline preload="none" aria-label="A teaching assistant plays the basketball game at the end of a classroom bench while classmates look on" aria-hidden="true"></video>
+            <img data-cap="The cabinet and hoop" src="/assets/media/basketball-cabinet.jpg" alt="The basketball game cabinet: a snack box with a small hoop and backboard at the back" aria-hidden="true" decoding="async">
           </div>
           <div class="body">
             <div class="meta"><span>Fall 2026 · team project</span></div>
@@ -174,7 +179,7 @@
           </div>
         </article>
         <article class="card wide">
-          <div class="media mixed" data-mixed>
+          <div class="media slides" data-slides>
             <span class="cap" aria-hidden="true"></span>
             <video data-cap="The build running, about once a second" class="on" src="/assets/media/traffic-light.mp4" poster="/assets/media/traffic-light-poster.jpg" muted playsinline preload="metadata" aria-label="The traffic light controller breadboard, with two sets of lights stepping through the cycle"></video>
             <img data-cap="The breadboard and its lights" src="/assets/media/traffic-light-photo.jpg" alt="The traffic light controller breadboard with its tangle of jumper wires and a column of green, yellow and red LEDs" aria-hidden="true" decoding="async">
@@ -247,7 +252,7 @@
 <dialog class="proj" id="d-buck" aria-labelledby="d-buck-h">
   <div class="d-inner">
     <button type="button" class="d-close" data-close aria-label="Close project">×</button>
-    <div class="d-media"><svg viewBox="0 0 640 360" role="img" aria-label="Diagram: 12 volts in, power chip, 5 volts out">
+    <div class="d-media"><div class="gallery" tabindex="0" aria-label="Drawing and board pictures, click to switch"><figure><svg viewBox="0 0 640 360" role="img" aria-label="Diagram: 12 volts in, power chip, 5 volts out">
               <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="40" y="125" width="150" height="110" rx="14" stroke="var(--rule)" fill="var(--surface)"/>
                 <rect x="250" y="95" width="140" height="170" rx="14" stroke="var(--accent)" fill="var(--surface-2)"/>
@@ -261,7 +266,8 @@
                 <text x="320" y="132" font-size="19" fill="var(--muted)">Power chip</text>
                 <text x="525" y="188" font-size="38" font-weight="700" fill="var(--amber)">5 V</text><text x="525" y="215" font-size="19" fill="var(--muted)">steady out</text>
               </g>
-            </svg></div>
+            </svg><figcaption>The idea: 12 volts in, a steady 5 volts out.</figcaption></figure><figure><img src="/assets/media/buck-3d.jpg" alt="3D render of the 12 volt to 5 volt power supply board: two green screw terminals, a large round inductor, a small chip and a few small surface-mount parts on a dark green board" loading="lazy" decoding="async"><figcaption>3D render of the board, made in KiCad.</figcaption></figure><figure><img src="/assets/media/buck-layout.jpg" alt="Layout view of the power supply board in KiCad: red copper traces and pads, a screw terminal at each end and the large inductor in the middle" loading="lazy" decoding="async"><figcaption>The board layout in KiCad: copper traces and pads.</figcaption></figure></div>
+    </div>
     <div class="d-body">
       <div class="meta"><span>Summer 2026</span></div>
       <h2 id="d-buck-h">12 V to 5 V power supply board</h2>
@@ -344,8 +350,7 @@
 <dialog class="proj" id="d-basketball" aria-labelledby="d-basketball-h">
   <div class="d-inner">
     <button type="button" class="d-close" data-close aria-label="Close project">×</button>
-    <div class="d-media"><div class="gallery" tabindex="0" aria-label="Photos of the game, scroll sideways"><figure><img src="/assets/media/basketball-inside.jpg" alt="Inside the basketball game: a red LaunchPad board and a breadboard with a row of score LEDs, two push buttons and a buzzer, with the hoop and servo above and wooden skewers across the box" loading="lazy" decoding="async"><figcaption>Inside the game: the LaunchPad board, the breadboard with the score LEDs, buttons and buzzer, and the servo above the hoop.</figcaption></figure><figure><img src="/assets/media/basketball-cabinet.jpg" alt="The basketball game cabinet: a cardboard snack box angled toward the player, with a small hoop and backboard at the back" loading="lazy" decoding="async"><figcaption>The game cabinet, built from a snack box with the hoop at the back.</figcaption></figure><figure><img src="/assets/media/basketball-finished.jpg" alt="The finished basketball game from the side: the cabinet covered in printed photos, with the hoop, a wooden skewer, the buzzer and a row of score LEDs on a breadboard at the left" loading="lazy" decoding="async"><figcaption>The finished game, with the score LEDs on a breadboard at the left.</figcaption></figure></div>
-    </div>
+    <div class="d-media"><div class="gallery" tabindex="0" aria-label="Photos and videos of the game, click to switch"><figure><img src="/assets/media/basketball-inside.jpg" alt="Inside the basketball game: a LaunchPad board and a breadboard with score LEDs, buttons and a buzzer, with the hoop and servo above" loading="lazy" decoding="async"><figcaption>Inside the game: the LaunchPad board, the breadboard with the score LEDs, buttons and buzzer, and the servo above the hoop.</figcaption></figure><figure><video data-src="/assets/media/basketball-test.mp4" poster="/assets/media/basketball-test-poster.jpg" controls muted loop playsinline preload="none" aria-label="A groupmate tests the finished basketball game on the table, with a laptop beside it"></video><figcaption>A working test right after we finished building it. No sound.</figcaption></figure><figure><img src="/assets/media/basketball-finished.jpg" alt="The finished basketball game cabinet covered in printed photos, with the score LEDs on a breadboard at the side" loading="lazy" decoding="async"><figcaption>The finished game, with the score LEDs on a breadboard at the side.</figcaption></figure><figure><video data-src="/assets/media/basketball-ta-plays.mp4" poster="/assets/media/basketball-ta-plays-poster.jpg" controls muted loop playsinline preload="none" aria-label="A teaching assistant plays the basketball game at the end of a classroom bench while classmates look on"></video><figcaption>Our TA playing the game. No sound.</figcaption></figure><figure><img src="/assets/media/basketball-cabinet.jpg" alt="The basketball game cabinet: a snack box with a small hoop and backboard at the back" loading="lazy" decoding="async"><figcaption>The cabinet, built from a snack box with the hoop at the back.</figcaption></figure></div></div>
     <div class="d-body">
       <div class="meta"><span>Fall 2026 · team project</span></div>
       <h2 id="d-basketball-h">Basketball arcade game</h2>
@@ -384,39 +389,33 @@
 <script>
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Video card: play the video once, show the photo for a few seconds, then play the video again.
-  [].forEach.call(document.querySelectorAll('[data-mixed]'),function(box){
-    var v=box.querySelector('video'),im=box.querySelector('img'),t=null,live=false,cap=box.querySelector('.cap');
-    function say(el){if(cap)cap.textContent=el.getAttribute('data-cap')||'';}say(v);
-    if(!('IntersectionObserver' in window)){v.setAttribute('controls','');return;}
-    function showVideo(){say(v);im.classList.remove('on');im.setAttribute('aria-hidden','true');v.classList.add('on');v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}
-    function showPhoto(){say(im);v.classList.remove('on');im.classList.add('on');im.removeAttribute('aria-hidden');t=setTimeout(function(){if(live)showVideo();},4000);}
-    v.addEventListener('ended',function(){if(live)showPhoto();});
-    box.addEventListener('click',function(){if(!v.classList.contains('on')){clearTimeout(t);showVideo();}else if(v.paused){v.play();}else{v.pause();}});
-    new IntersectionObserver(function(es){es.forEach(function(e){
-      live=e.isIntersecting;
-      if(live){v.classList.contains('on')?(v.play()&&0):0;if(v.classList.contains('on')){var p=v.play();if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}else{t=setTimeout(function(){if(live)showVideo();},4000);}}
-      else{v.pause();clearTimeout(t);}
-    });},{threshold:.35}).observe(box);
-  });
-
-  // Photo slideshows on cards: change every few seconds while the card is on screen.
+  // Card slideshows: photos stay a few seconds, videos play to the end, then the next one shows.
   [].forEach.call(document.querySelectorAll('[data-slides]'),function(box){
-    var imgs=[].slice.call(box.querySelectorAll('img,.sl')),k=0,t=null,cap=box.querySelector('.cap');
-    function setCap(){if(cap)cap.textContent=imgs[k].getAttribute('data-cap')||'';}setCap();
-    if(imgs.length<2)return;
+    var items=[].slice.call(box.querySelectorAll('img,video,.sl')),k=0,t=null,live=false,hold=false,cap=box.querySelector('.cap');
+    if(items.length<2)return;
+    function isVid(el){return el.tagName==='VIDEO';}
+    function play(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){advance();});}
     function show(n){
-      imgs[k].classList.remove('on');imgs[k].setAttribute('aria-hidden','true');
-      k=n%imgs.length;imgs[k].classList.add('on');imgs[k].removeAttribute('aria-hidden');setCap();
+      clearTimeout(t);
+      items[k].classList.remove('on');items[k].setAttribute('aria-hidden','true');if(isVid(items[k]))items[k].pause();
+      k=n%items.length;var el=items[k];
+      el.classList.add('on');el.removeAttribute('aria-hidden');
+      if(cap)cap.textContent=el.getAttribute('data-cap')||'';
+      if(!live)return;
+      if(isVid(el)){play(el);t=setTimeout(function(){advance();},20000);}
+      else{t=setTimeout(advance,3500);}
     }
-    var hold=false;box.addEventListener('mouseenter',function(){hold=true;});box.addEventListener('mouseleave',function(){hold=false;});
-    function start(){if(!t)t=setInterval(function(){if(!hold)show(k+1);},3500);}
-    function stop(){clearInterval(t);t=null;}
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop();});},{threshold:.4}).observe(box);
-    }
+    function advance(){if(hold){t=setTimeout(advance,800);return;}show(k+1);}
+    items.forEach(function(el){if(isVid(el))el.addEventListener('ended',function(){if(live&&items[k]===el)advance();});});
+    box.addEventListener('mouseenter',function(){hold=true;});
+    box.addEventListener('mouseleave',function(){hold=false;});
+    if(cap)cap.textContent=items[0].getAttribute('data-cap')||'';
+    if(!('IntersectionObserver' in window))return;
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){live=true;show(k);}
+      else{live=false;clearTimeout(t);if(isVid(items[k]))items[k].pause();}
+    });},{threshold:.4}).observe(box);
   });
-
 
   // Pop-up galleries: show one photo at a time; click the photo or the arrows to go on.
   [].forEach.call(document.querySelectorAll('.gallery'),function(g){
