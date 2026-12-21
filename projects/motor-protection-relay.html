@@ -1,50 +1,47 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-bg="glow" data-fx="spot">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{var t=localStorage.getItem("av-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
-<title>Motor protection relay · Alex Vu</title>
-<meta name="claude:search" content="Personal engineering portfolio of Alex Vu, an electrical engineering student, with project pages, experience, involvement and skills. Light or dark theme. Preview of a redesign.">
-<meta name="description" content="Motor protection relay: a project by Alex Vu, electrical engineering student at the University of Houston.">
-<meta name="theme-color" content="#F6F7F9">
-<meta name="color-scheme" content="dark light">
+<title>Motor protection relay, Alex Vu</title>
+<meta name="description" content="Overload protection for a small motor, in ARM assembly on a Texas Instruments LaunchPad. Designed to ignore a normal start and catch a stuck motor. A project by Alex Vu.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://alexvu-uh.github.io/projects/motor-protection-relay.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Motor protection relay · Alex Vu">
-<meta property="og:description" content="Motor protection relay: a project by Alex Vu, electrical engineering student at the University of Houston.">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Motor protection relay, Alex Vu">
+<meta property="og:description" content="Overload protection for a small motor, in ARM assembly on a Texas Instruments LaunchPad. Designed to ignore a normal start and catch a stuck motor. A project by Alex Vu.">
 <meta property="og:url" content="https://alexvu-uh.github.io/projects/motor-protection-relay.html">
-<meta property="og:image" content="https://alexvu-uh.github.io/assets/media/buck-3d.jpg">
-<link rel="stylesheet" href="../assets/css/v2.css">
+<meta property="og:site_name" content="Alex Vu">
+<meta property="og:image" content="https://alexvu-uh.github.io/assets/img/share-motor-protection-relay.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Motor protection relay, Alex Vu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="pill">
-<a class="mark" href="../index.html#top" aria-label="Alex Vu, home"><i aria-hidden="true">AV</i><span>Alex Vu</span></a>
-<nav class="nav" aria-label="Primary"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a></nav>
-<button type="button" class="tbtn" aria-label="Switch between dark and light theme"><svg class="t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="t-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
-<a class="btn primary sm" href="../index.html#contact">Contact</a>
-</div></header>
-<main id="main">
-<div class="proj-head"><div class="wrap">
-<a class="back" href="../index.html#projects">← All projects</a>
-<div style="margin-top:1.2rem"><span class="label">Winter 2026</span></div>
+<header class="top"><div class="wrap"><a class="me" href="../index.html">Alex Vu</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main id="main" class="page wrap"><span id="top"></span>
+<a class="back" href="../index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg> All projects</a>
 <h1>Motor protection relay</h1>
-<div class="tags"><span class="chip">Protection</span><span class="chip">Embedded</span><span class="chip">Assembly</span></div>
-</div></div>
-<div class="wrap"><div class="d-media"><svg viewBox="0 0 640 360" role="img" aria-label="Chart: the bigger the overload, the faster the motor is shut off">
-              <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M60 50V300H590" stroke="var(--rule)"/>
-                <path d="M85 70C120 210 190 262 330 278S520 286 585 288" stroke="var(--accent)"/>
-              </g>
-              <circle cx="120" cy="186" r="7" fill="var(--bg)" stroke="var(--amber)" stroke-width="3"/>
-              <g fill="var(--muted)" font-size="19"><text x="70" y="44">Time before shut-off</text><text x="590" y="326" text-anchor="end">Size of overload</text><text x="140" y="160" fill="var(--ink)">Mild: takes longer</text><text x="380" y="262" fill="var(--ink)">Severe: almost at once</text></g>
-            </svg></div>
-<div class="proj-body"><div><h2>About this project</h2><p>A motor can be damaged if it draws too much current for too long, but it also draws extra current for a moment when it starts. A protection relay has to tell the two apart: it waits longer on a mild overload and acts almost at once on a severe one.</p></div><div><h2>What I did</h2><ul><li>Wrote the firmware in ARM assembly for a Texas Instruments LaunchPad board.</li><li>The program reads the current, keeps track of how long the overload has lasted, and trips along a standard time-versus-current curve.</li><li>Set it so the relay acts before a 1.6 A fuse would, which leaves the fuse as a backup.</li></ul></div><div><h2>How it went</h2><p>The firmware passed my bench tests using simulated current signals.</p></div><div><h2>Limits</h2><p>The results so far come from simulated current signals, not a real motor. Testing with real motor current is still ahead.</p></div></div>
-<nav class="pn" aria-label="More projects"><a href="power-supply-board.html"><small>← Previous</small><b>12 V to 5 V power supply board</b></a><a href="op-amp-filter.html"><small>Next →</small><b>Op-amp filter</b></a></nav>
-</div></main>
-<footer class="site-footer"><div class="wrap"><span>© 2026 Alex Vu</span><nav aria-label="Footer"><a href="mailto:avu77329@gmail.com">Email</a><a href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a><a href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a></nav></div></footer>
-
-<script src="../assets/js/v2.js"></script>
-</body></html>
+<div class="lead"><p>A small controller that watches a motor’s current and shuts the motor off when it is overloaded. By design, a small overload trips in a second or two, and a jam in about half a second.</p><dl class="keys"><div><dt>When</dt><dd>December 2026</dd></div><div><dt>Runs on</dt><dd>Texas Instruments LaunchPad</dd></div><div><dt>Written in</dt><dd>ARM assembly</dd></div><div><dt>Tested with</dt><dd>Simulated current signals</dd></div></dl></div>
+<div class="big wide-demo"><div class="demo" data-mode="relay" data-s="ok"><p class="say"><i class="led" aria-hidden="true"></i><span>Running normally</span></p><p class="sr" role="status"></p><svg viewBox="0 0 620 292" role="img" aria-label="Chart: the higher the current, the sooner it shuts off"><clipPath id="c-relay"><rect x="46" y="18" width="560" height="246"/></clipPath><line x1="46" x2="606" y1="204" y2="204" stroke="#eceff4"/><text x="36" y="208" text-anchor="end">1 s</text><line x1="46" x2="606" y1="146" y2="146" stroke="#eceff4"/><text x="36" y="150" text-anchor="end">2 s</text><line x1="46" x2="606" y1="88" y2="88" stroke="#eceff4"/><text x="36" y="92" text-anchor="end">3 s</text><line x1="46" x2="606" y1="30" y2="30" stroke="#eceff4"/><text x="36" y="34" text-anchor="end">4 s</text><line class="limit" x1="186" x2="186" y1="18" y2="262" stroke="#94a0b4" stroke-dasharray="4 5"/><text class="limit-t" x="0" y="-40"></text><path class="curve" clip-path="url(#c-relay)" d="M208.9,-5.6L211.1,15.7L213.2,33.7L215.4,49.1L217.6,62.3L219.7,73.9L221.9,84.1L224.0,93.1L226.2,101.2L228.3,108.4L230.5,115.0L232.6,121.0L234.8,126.4L236.9,131.4L239.1,135.9L241.2,140.1L243.4,144.0L245.6,147.7L247.7,151.0L249.9,154.2L252.0,157.1L254.2,159.9L256.3,162.5L258.5,164.9L260.6,167.2L262.8,169.4L264.9,171.5L267.1,173.4L269.2,175.3L271.4,177.0L273.6,178.7L275.7,180.3L277.9,181.8L280.0,183.2L282.2,184.6L284.3,186.0L286.5,187.2L288.6,188.5L290.8,189.6L292.9,190.7L295.1,191.8L297.2,192.9L299.4,193.9L301.6,194.8L303.7,195.8L305.9,196.7L308.0,197.5L310.2,198.4L312.3,199.2L314.5,199.9L316.6,200.7L318.8,201.4L320.9,202.2L323.1,202.8L325.2,203.5L327.4,204.2L329.6,204.8L331.7,205.4L333.9,206.0L336.0,206.6L338.2,207.1L340.3,207.7L342.5,208.2L344.6,208.7L346.8,209.2L348.9,209.7L351.1,210.2L353.2,210.7L355.4,211.1L357.6,211.6L359.7,212.0L361.9,212.4L364.0,212.8L366.2,213.2L368.3,213.6L370.5,214.0L372.6,214.4L374.8,214.8L376.9,215.1L379.1,215.5L381.2,215.8L383.4,216.2L385.6,216.5L387.7,216.8L389.9,217.1L392.0,217.5L394.2,217.8L396.3,218.1L398.5,218.4L400.6,218.7L402.8,218.9L404.9,219.2L407.1,219.5L409.2,219.8L411.4,220.0L413.6,220.3L415.7,220.5L417.9,220.8L420.0,221.0L422.2,221.3L424.3,221.5L426.5,221.7L428.6,222.0L430.8,222.2L432.9,222.4L435.1,222.6L437.2,222.8L439.4,223.0L441.6,223.3L443.7,223.5L445.9,223.7L448.0,223.9L450.2,224.0L452.3,224.2L454.5,224.4L456.6,224.6L458.8,224.8L460.9,225.0L463.1,225.2L465.2,225.3L467.4,225.5L469.6,225.7L471.7,225.8L473.9,226.0L476.0,226.2L478.2,226.3L480.3,226.5L482.5,226.6L484.6,226.8L486.8,226.9L488.9,227.1L491.1,227.2L493.2,227.4L495.4,227.5L497.6,227.7L499.7,227.8L501.9,228.0L504.0,228.1L506.2,228.2L508.3,228.4L510.5,228.5L512.6,228.6L514.8,228.8L516.9,228.9L519.1,229.0L521.2,229.1L523.4,229.3L525.6,229.4L527.7,229.5L529.9,229.6L532.0,229.7L534.2,229.8L536.3,230.0L538.5,230.1L540.6,230.2L542.8,230.3L544.9,230.4L547.1,230.5L549.2,230.6L551.4,230.7L553.6,230.8L555.7,230.9L557.9,231.0L560.0,231.1L562.2,231.2L564.3,231.3L566.5,231.4L568.6,231.5L570.8,231.6L572.9,231.7L575.1,231.8L577.2,231.9L579.4,232.0L581.6,232.1L583.7,232.2L585.9,232.3L588.0,232.4L590.2,232.5L592.3,232.5L594.5,232.6L596.6,232.7L598.8,232.8L600.9,232.9L603.1,233.0L605.2,233.0" fill="none" stroke="#1747d1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text class="strong halo" y="122"><tspan x="273">Shuts off when the</tspan><tspan x="273" dy="1.35em">line reaches the curve</tspan></text><line x1="46" x2="606" y1="262" y2="262" stroke="#0b1526" stroke-width="1.5"/><line class="rise" x1="144" x2="144" y1="262" y2="262" stroke-width="4" stroke-linecap="round"/><circle class="dot" cx="144" cy="262" r="8" fill="#189a52"/><text x="186" y="284" text-anchor="middle">normal limit</text><text x="326" y="284" text-anchor="middle">2 times</text><text x="466" y="284" text-anchor="middle">3 times</text><text x="606" y="284" text-anchor="end">4 times</text></svg><label><span>Motor current</span><input type="range" name="load" min="0" max="4" step="0.1" value="0.8"><output data-out="load" aria-live="off">0.8 times normal</output></label><div class="tries"><button type="button" data-try="surge">Start the motor</button><button type="button" data-try="mild">Overload it a little</button><button type="button" data-try="big">Jam it</button></div></div><p class="fine">A calculation from the IEC standard inverse curve, not measured data. The start surge is an example.</p></div>
+<div class="body"><section><h2>The problem</h2><div><p>A motor draws a high current for a moment every time it starts, and that is normal. The same current for longer means the motor is stuck. So the relay times the overload: a short surge passes, and a lasting one trips it. The higher the current, the sooner it trips.</p></div></section><section><h2>How it works</h2><div><ul class="did"><li>The program reads the current over and over and keeps track of how long an overload has lasted.</li><li>It trips along the IEC standard inverse curve, a time-versus-current rule used in real protection relays.</li><li>On paper, its settings trip before a 1.6 A fuse would, so the fuse is only the backup.</li></ul></div></section><section><h2>How I tested it</h2><div><p>I ran the bench tests with simulated current signals, and it passed. It has not run on a real motor yet.</p></div></section></div>
+<a class="next" href="op-amp-filter.html">Next project<b>Op-amp filter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></b></a>
+</main>
+<section class="contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
+<h2 id="contact-h">Hiring interns or co-ops?</h2>
+<p>I would like to hear from you. Email is the fastest way to reach me.</p>
+<a class="mail" href="mailto:avu77329@gmail.com">avu77329@gmail.com</a>
+<div class="acts"><button type="button" class="btn" data-copy="avu77329@gmail.com">Copy address</button><a href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a><a href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a></div>
+<div class="foot"><span>© 2026 Alex Vu</span><a href="#top">Back to top</a></div>
+</div></section>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

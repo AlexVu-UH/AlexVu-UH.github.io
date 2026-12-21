@@ -1,50 +1,47 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-bg="glow" data-fx="spot">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{var t=localStorage.getItem("av-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
-<title>Op-amp filter · Alex Vu</title>
-<meta name="claude:search" content="Personal engineering portfolio of Alex Vu, an electrical engineering student, with project pages, experience, involvement and skills. Light or dark theme. Preview of a redesign.">
-<meta name="description" content="Op-amp filter: a project by Alex Vu, electrical engineering student at the University of Houston.">
-<meta name="theme-color" content="#F6F7F9">
-<meta name="color-scheme" content="dark light">
+<title>Op-amp filter, Alex Vu</title>
+<meta name="description" content="A high-pass filter built around an LM741 chip and tested from 500 Hz to 500 kHz by Alex Vu.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://alexvu-uh.github.io/projects/op-amp-filter.html">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Op-amp filter · Alex Vu">
-<meta property="og:description" content="Op-amp filter: a project by Alex Vu, electrical engineering student at the University of Houston.">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Op-amp filter, Alex Vu">
+<meta property="og:description" content="A high-pass filter built around an LM741 chip and tested from 500 Hz to 500 kHz by Alex Vu.">
 <meta property="og:url" content="https://alexvu-uh.github.io/projects/op-amp-filter.html">
-<meta property="og:image" content="https://alexvu-uh.github.io/assets/media/buck-3d.jpg">
-<link rel="stylesheet" href="../assets/css/v2.css">
+<meta property="og:site_name" content="Alex Vu">
+<meta property="og:image" content="https://alexvu-uh.github.io/assets/img/share-op-amp-filter.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Op-amp filter, Alex Vu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="pill">
-<a class="mark" href="../index.html#top" aria-label="Alex Vu, home"><i aria-hidden="true">AV</i><span>Alex Vu</span></a>
-<nav class="nav" aria-label="Primary"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a></nav>
-<button type="button" class="tbtn" aria-label="Switch between dark and light theme"><svg class="t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="t-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
-<a class="btn primary sm" href="../index.html#contact">Contact</a>
-</div></header>
-<main id="main">
-<div class="proj-head"><div class="wrap">
-<a class="back" href="../index.html#projects">← All projects</a>
-<div style="margin-top:1.2rem"><span class="label">Spring 2026</span></div>
+<header class="top"><div class="wrap"><a class="me" href="../index.html">Alex Vu</a><nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<main id="main" class="page wrap"><span id="top"></span>
+<a class="back" href="../index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg> All projects</a>
 <h1>Op-amp filter</h1>
-<div class="tags"><span class="chip">Op-amps</span><span class="chip">Lab testing</span><span class="chip">LM741</span></div>
-</div></div>
-<div class="wrap"><div class="d-media"><div class="gallery" tabindex="0" aria-label="Drawing and photo, click to switch"><figure><svg viewBox="0 0 640 360" role="img" aria-label="Chart: the filter holds back low frequencies and boosts higher ones, then fades at very high frequencies">
-              <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M60 50V300H590" stroke="var(--rule)"/>
-                <path d="M70 285C150 285 200 125 290 112H380C470 112 530 205 585 262" stroke="var(--accent)"/>
-              </g>
-              <g fill="var(--muted)" font-size="19"><text x="70" y="44">Signal strength</text><text x="590" y="330" text-anchor="end">Frequency</text><text x="72" y="330">Low: held back</text><text x="235" y="92" fill="var(--ink)">Middle: boosted</text><text x="395" y="232">High: fades out</text></g>
-            </svg><figcaption>The idea: weak at low pitch, boosted in the middle, fading at high.</figcaption></figure><figure><img src="../assets/media/opamp-bench.jpg" alt="The LM741 op-amp filter circuit on a breadboard, with one eight-pin chip and a few resistors, wired to a bench power supply and an oscilloscope showing a sine wave" loading="lazy" decoding="async"><figcaption>The LM741 circuit on the bench, with the power supply and oscilloscope.</figcaption></figure></div>
-    </div>
-<div class="proj-body"><div><h2>About this project</h2><p>An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones. I designed this one for a gain of about 6.7 times with a corner near 10.6 kHz, which is the point where it starts letting signals through.</p></div><div><h2>What I did</h2><ul><li>Built the circuit and measured the output at ten frequencies from 500 Hz to 500 kHz.</li><li>Recorded the strength and the delay of the output at each frequency and compared them with the ideal curve.</li></ul></div><div><h2>How it went</h2><p>The overall shape matched the theory. Above about 20 kHz the chip itself ran out of speed, so the output fell below the ideal curve. The gain read about twice what I calculated, by the same factor at every frequency up to 20 kHz. That points to how the input signal was set up rather than the circuit.</p></div><div><h2>Related lab work</h2><p>In a separate filter lab I built a low-pass, a high-pass and a notch filter on the bench and compared how each responds to different frequencies.</p></div></div>
-<nav class="pn" aria-label="More projects"><a href="motor-protection-relay.html"><small>← Previous</small><b>Motor protection relay</b></a><a href="basketball-game.html"><small>Next →</small><b>Basketball arcade game</b></a></nav>
-</div></main>
-<footer class="site-footer"><div class="wrap"><span>© 2026 Alex Vu</span><nav aria-label="Footer"><a href="mailto:avu77329@gmail.com">Email</a><a href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a><a href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a></nav></div></footer>
-
-<script src="../assets/js/v2.js"></script>
-</body></html>
+<div class="lead"><p>A circuit built around an LM741 chip that boosts high frequencies and holds back low ones. I tested it at ten frequencies and recorded how strong and how delayed the output was.</p><dl class="keys"><div><dt>When</dt><dd>Spring 2026</dd></div><div><dt>Gain</dt><dd>About 6.7 times, calculated</dd></div><div><dt>Corner</dt><dd>About 10.6 kHz</dd></div><div><dt>Tested</dt><dd>500 Hz to 500 kHz</dd></div></dl></div>
+<figure class="big"><div class="fig"><svg viewBox="0 0 1000 470" role="img" aria-label="Chart of output strength against frequency. The calculated line rises until the 10.6 kilohertz corner, then levels off at about 6.7 times. The ten readings follow the same shape about twice as high up to 20 kilohertz, then fall, and end below the line at 200 and 500 kilohertz."><line x1="70" x2="985" y1="406" y2="406" stroke="#eceff4"/><text x="58" y="412" fill="#5d6980" font-weight="400" text-anchor="end">0.2×</text><line x1="70" x2="985" y1="330" y2="330" stroke="#eceff4"/><text x="58" y="336" fill="#5d6980" font-weight="400" text-anchor="end">0.5×</text><line x1="70" x2="985" y1="273" y2="273" stroke="#eceff4"/><text x="58" y="279" fill="#5d6980" font-weight="400" text-anchor="end">1×</text><line x1="70" x2="985" y1="215" y2="215" stroke="#eceff4"/><text x="58" y="221" fill="#5d6980" font-weight="400" text-anchor="end">2×</text><line x1="70" x2="985" y1="139" y2="139" stroke="#eceff4"/><text x="58" y="145" fill="#5d6980" font-weight="400" text-anchor="end">5×</text><line x1="70" x2="985" y1="82" y2="82" stroke="#eceff4"/><text x="58" y="88" fill="#5d6980" font-weight="400" text-anchor="end">10×</text><path d="M70.0,411.1L77.6,405.5L85.2,399.9L92.9,394.3L100.5,388.7L108.1,383.1L115.8,377.5L123.4,371.9L131.0,366.3L138.6,360.7L146.2,355.1L153.9,349.5L161.5,343.9L169.1,338.3L176.8,332.7L184.4,327.2L192.0,321.6L199.6,316.0L207.2,310.5L214.9,304.9L222.5,299.4L230.1,293.8L237.8,288.3L245.4,282.8L253.0,277.3L260.6,271.8L268.2,266.3L275.9,260.9L283.5,255.4L291.1,250.0L298.8,244.6L306.4,239.3L314.0,234.0L321.6,228.7L329.3,223.5L336.9,218.3L344.5,213.2L352.1,208.2L359.7,203.2L367.4,198.3L375.0,193.5L382.6,188.8L390.2,184.2L397.9,179.7L405.5,175.3L413.1,171.1L420.8,167.0L428.4,163.1L436.0,159.3L443.6,155.8L451.2,152.3L458.9,149.1L466.5,146.1L474.1,143.2L481.8,140.6L489.4,138.1L497.0,135.8L504.6,133.7L512.2,131.8L519.9,130.0L527.5,128.4L535.1,126.9L542.8,125.6L550.4,124.4L558.0,123.4L565.6,122.4L573.3,121.6L580.9,120.8L588.5,120.1L596.1,119.5L603.8,119.0L611.4,118.5L619.0,118.1L626.6,117.8L634.2,117.4L641.9,117.2L649.5,116.9L657.1,116.7L664.8,116.5L672.4,116.3L680.0,116.2L687.6,116.1L695.3,115.9L702.9,115.8L710.5,115.8L718.1,115.7L725.8,115.6L733.4,115.6L741.0,115.5L748.6,115.5L756.2,115.4L763.9,115.4L771.5,115.4L779.1,115.3L786.8,115.3L794.4,115.3L802.0,115.3L809.6,115.3L817.2,115.3L824.9,115.2L832.5,115.2L840.1,115.2L847.8,115.2L855.4,115.2L863.0,115.2L870.6,115.2L878.2,115.2L885.9,115.2L893.5,115.2L901.1,115.2L908.8,115.2L916.4,115.2L924.0,115.2L931.6,115.2L939.2,115.2L946.9,115.2L954.5,115.2L962.1,115.2L969.8,115.2L977.4,115.2L985.0,115.2" fill="none" stroke="#1747d1" stroke-width="4" stroke-linejoin="round"/><circle cx="127.6" cy="309.5" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><circle cx="205.8" cy="252.0" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><circle cx="284.0" cy="195.7" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><circle cx="387.4" cy="126.2" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><circle cx="472.2" cy="83.5" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><circle cx="543.7" cy="64.8" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><circle cx="647.1" cy="68.0" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><circle cx="725.3" cy="114.2" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><circle cx="803.5" cy="172.8" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><circle cx="906.8" cy="271.9" r="7.5" fill="#b0501e" stroke="#fff" stroke-width="2"/><text x="340" y="271" fill="#1747d1" font-weight="600" text-anchor="start">Calculated</text><text x="252" y="146" fill="#a0481a" font-weight="600" text-anchor="end">My readings</text><line x1="472" x2="472" y1="144" y2="430" stroke="#94a0b4" stroke-dasharray="3 5"/><text x="484" y="414" fill="#5d6980" font-weight="400" text-anchor="start">10.6 kHz corner</text><line x1="70" x2="985" y1="430" y2="430" stroke="#0b1526" stroke-width="1.5"/><text x="206" y="460" fill="#5d6980" font-weight="400" text-anchor="middle">1 kHz</text><text x="466" y="460" fill="#5d6980" font-weight="400" text-anchor="middle">10 kHz</text><text x="725" y="460" fill="#5d6980" font-weight="400" text-anchor="middle">100 kHz</text><text x="985" y="460" fill="#5d6980" font-weight="400" text-anchor="end">1 MHz</text></svg></div><figcaption>Line: the calculated response. Dots: my ten readings. The scale shows how strong the output is compared with the input.</figcaption></figure>
+<div class="body"><section><h2>How it works</h2><div><p>An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones. The corner is where the output reaches about 70% of its full strength.</p></div></section><section><h2>What I did</h2><div><ul class="did"><li>Built the circuit and measured the output at ten frequencies from 500 Hz to 500 kHz.</li><li>Recorded the strength and the delay of the output at each frequency and compared them with the calculated curve.</li></ul></div></section><section><h2>How it went</h2><div><p>Up to 20 kHz my readings follow the shape of the calculated curve, but about twice as high every time. A constant factor like that points to the input level, not the filter. I have not confirmed it.</p><p>Above 20 kHz the readings fall away, most likely because the LM741 is a slow chip.</p></div></section><section><h2>Related lab work</h2><div><p>In a separate filter lab I built a low-pass, a high-pass and a notch filter on the bench and compared how each responds to different frequencies.</p></div></section><div class="solo"><div class="gal" style="--w:32.2rem"><figure style="--f:0.750"><a href="../assets/img/opamp-bench-1000.webp" data-zoom="The circuit on the bench."><img src="../assets/img/opamp-bench-1000.webp" srcset="../assets/img/opamp-bench-500.webp 500w, ../assets/img/opamp-bench-1000.webp 1000w" sizes="(min-width:760px) 30rem, calc(100vw - 2.5rem)" width="1000" height="1334" alt="The LM741 circuit on a breadboard, wired to a bench power supply. A second instrument beside it shows a sine wave." loading="lazy" decoding="async"></a><figcaption>The circuit on the bench.</figcaption></figure></div></div></div>
+<a class="next" href="basketball-game.html">Next project<b>Basketball arcade game <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></b></a>
+</main>
+<section class="contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
+<h2 id="contact-h">Hiring interns or co-ops?</h2>
+<p>I would like to hear from you. Email is the fastest way to reach me.</p>
+<a class="mail" href="mailto:avu77329@gmail.com">avu77329@gmail.com</a>
+<div class="acts"><button type="button" class="btn" data-copy="avu77329@gmail.com">Copy address</button><a href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a><a href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a></div>
+<div class="foot"><span>© 2026 Alex Vu</span><a href="#top">Back to top</a></div>
+</div></section>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
