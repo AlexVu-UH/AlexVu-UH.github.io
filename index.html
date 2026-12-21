@@ -277,6 +277,8 @@
       <ul><li>Picked the regulator chip and sized the main parts by hand: the coil, the capacitors and the resistors that set the output voltage.</li><li>Checked the design in a circuit simulator.</li><li>Drew the schematic and the board layout in KiCad.</li></ul>
       <h3>How it went</h3>
       <p>My hand estimate of the output ripple landed within about 3% of the simulation.</p>
+      <h3>Limits</h3>
+      <p>Every number comes from hand calculation and simulation. I have not measured this board on the bench.</p>
       <div class="tags"><span class="chip">Power electronics</span><span class="chip">KiCad</span><span class="chip">LTspice</span></div>
     </div>
   </div>
@@ -319,6 +321,8 @@
       <ul><li>Wrote the firmware in ARM assembly for a Texas Instruments LaunchPad board.</li><li>The program reads the current, keeps track of how long the overload has lasted, and trips along a standard time-versus-current curve.</li><li>Set it so the relay acts before a 1.6 A fuse would, which leaves the fuse as a backup.</li></ul>
       <h3>How it went</h3>
       <p>The firmware passed my bench tests using simulated current signals.</p>
+      <h3>Limits</h3>
+      <p>The results so far come from simulated current signals, not a real motor. Testing with real motor current is still ahead.</p>
       <div class="tags"><span class="chip">Protection</span><span class="chip">Embedded</span><span class="chip">Assembly</span></div>
     </div>
   </div>
