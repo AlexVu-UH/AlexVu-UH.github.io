@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 V → 5 V Buck Converter · John</title>
+<meta name="description" content="Case study: designing a TPS54331D 12 V to 5 V, 2 A buck converter from hand calculations through LTspice validation to a KiCad PCB ready for fabrication.">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://alexvu-uh.github.io/projects/buck-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="12 V → 5 V Buck Converter">
+<meta property="og:description" content="Hand design, LTspice validation and PCB layout of a TPS54331D buck converter.">
+<meta property="og:url" content="https://alexvu-uh.github.io/projects/buck-converter/">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Home"><span class="brand-mark" aria-hidden="true">JW</span><span>John</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <p class="crumbs"><a href="/#work">Work</a> / Buck converter</p>
+
+  <header class="proj-hero">
+    <h1>12 V → 5 V buck converter</h1>
+    <p class="lede">A complete design cycle on a TI TPS54331D regulator: choose the specification, size the parts by hand, check the math in simulation, then lay out a board that respects the switching loop.</p>
+    <div class="meta"><span class="chip state">Rev 4 · pre-fabrication</span><span class="chip">KiCad</span><span class="chip">LTspice</span><span class="chip">TPS54331D</span><span class="chip">JLCPCB</span></div>
+    <dl class="spec">
+      <div><dt>Input</dt><dd>12 V</dd></div>
+      <div><dt>Output</dt><dd>5 V / 2 A</dd></div>
+      <div><dt>Switching</dt><dd>570 kHz</dd></div>
+      <div><dt>Topology</dt><dd>Non-synchronous</dd></div>
+    </dl>
+  </header>
+
+  <div class="article">
+  <div class="prose">
+
+    <section id="goal">
+      <h2><span class="idx">01</span>Goal</h2>
+      <p>I wanted one project where every number on the board traces back to a calculation I can defend in an interview. The constraint was a hand-solderable 12 V to 5 V, 2 A supply. The deliverable is a board I can measure and a written record of why each part was chosen.</p>
+      <p>The work ran in two stages. A <strong>study stage</strong> used an ideal switch at 400 kHz so I could learn the converter's behavior without datasheet constraints. A <strong>build stage</strong> then moved to the real TPS54331D at its fixed 570 kHz, using the values from TI's reference design.</p>
+    </section>
+
+    <section id="design">
+      <h2><span class="idx">02</span>Hand design</h2>
+      <p>I treated the ripple targets as design decisions rather than given values: 30% inductor current ripple balances inductor size against efficiency, and 1% output ripple gives clean regulation without oversizing the capacitor.</p>
+
+      <h3>Duty cycle and inductor</h3>
+      <div class="eq">
+        $$D=\frac{V_{OUT}}{V_{IN}}=\frac{5}{12}\approx 0.42$$
+        $$L=\frac{(V_{IN}-V_{OUT})\,D}{\Delta I_L\, f_{SW}}=\frac{(12-5)(0.42)}{(0.6\ \text{A})(400\ \text{kHz})}\approx 12.2\ \mu\text{H}$$
+      </div>
+      <h3>Output capacitor and CCM check</h3>
+      <div class="eq">
+        $$C_{OUT}=\frac{\Delta I_L}{8\, f_{SW}\,\Delta V_{OUT}}=\frac{0.6}{8(400\ \text{kHz})(50\ \text{mV})}=3.75\ \mu\text{F}$$
+        $$L_{min}=\frac{(V_{IN}-V_{OUT})\,D}{2\, I_{OUT}\, f_{SW}}\approx 1.82\ \mu\text{H}\ \ll\ 12.2\ \mu\text{H}$$
+      </div>
+      <p>The CCM boundary check confirms continuous conduction at full load with a 6.7× margin on inductance.</p>
+    </section>
+
+    <section id="validation">
+      <h2><span class="idx">03</span>Simulation vs. hand calculation</h2>
+      <p>I built an open-loop LTspice model (ideal switch with $R_{on}=70\ \text{m}\Omega$, a 1N5819 diode, the LC filter and a $2.5\ \Omega$ load) and compared it to the calculations.</p>
+
+      <figure>
+        <div class="fig">
+          <svg viewBox="0 0 660 275" role="img" aria-labelledby="wf-t wf-d">
+            <title id="wf-t">Switch-node voltage and inductor current at design values</title>
+            <desc id="wf-d">A 0 to 12 volt rectangular switch-node waveform with a 2.5 microsecond period and 42 percent duty cycle, above a triangular inductor current between 1.6 and 2.2 amps.</desc>
+            <g stroke="var(--rule)" stroke-width="1"><line x1="70" y1="50" x2="550" y2="50"/><line x1="70" y1="110" x2="550" y2="110"/><line x1="70" y1="165" x2="550" y2="165"/><line x1="70" y1="225" x2="550" y2="225"/></g>
+            <path d="M70,110 L70,50 L137,50 L137,110 L230,110 L230,50 L297,50 L297,110 L390,110 L390,50 L457,50 L457,110 L550,110" fill="none" stroke="var(--ink)" stroke-width="2.25" stroke-linejoin="round"/>
+            <path d="M70,225 L137,165 L230,225 L297,165 L390,225 L457,165 L550,225" fill="none" stroke="var(--accent)" stroke-width="2.25" stroke-linejoin="round"/>
+            <g fill="var(--muted)" font-size="12" text-anchor="end"><text x="60" y="54">12 V</text><text x="60" y="114">0 V</text><text x="60" y="169">2.2 A</text><text x="60" y="229">1.6 A</text></g>
+            <g font-size="12"><text x="76" y="132" fill="var(--ink)">V(SW)</text><text x="76" y="187" fill="var(--accent)">I(L)</text></g>
+            <g fill="var(--muted)" font-size="12" text-anchor="middle"><text x="103" y="38">t_on = 1.05 µs</text><text x="150" y="262">T = 2.5 µs (400 kHz) · D = 0.42</text></g>
+            <g stroke="var(--muted)" stroke-width="1"><line x1="70" y1="246" x2="230" y2="246"/><line x1="70" y1="241" x2="70" y2="251"/><line x1="230" y1="241" x2="230" y2="251"/></g>
+            <g stroke="var(--muted)" stroke-width="1" fill="none"><path d="M562,165 h6 v60 h-6"/></g>
+            <text x="574" y="199" fill="var(--muted)" font-size="12">ΔI = 0.6 A</text>
+          </svg>
+        </div>
+        <figcaption>Fig. 1. Switch-node voltage and inductor current drawn from the design values, not a scope capture. The simulated inductor current swings between about 1.6 A and 2.2 A.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Quantity</th><th class="num">Calculated</th><th class="num">Simulated</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Inductor ripple ΔI<sub>L</sub></td><td class="num">0.6 A</td><td class="num">≈ 0.6 A</td><td class="ok">Confirmed</td></tr>
+            <tr><td>Output ripple ΔV<sub>OUT</sub></td><td class="num">50 mV</td><td class="num">48.3 mV</td><td class="ok">3.4% error</td></tr>
+            <tr><td>Switching frequency</td><td class="num">400 kHz</td><td class="num">400 kHz</td><td class="ok">Exact</td></tr>
+            <tr><td>Conduction mode</td><td class="num">CCM</td><td class="num">CCM</td><td class="ok">Confirmed</td></tr>
+            <tr><td>Output voltage</td><td class="num">5.0 V</td><td class="num">4.8 V</td><td>Open-loop drop</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 0.2 V shortfall is expected: an open-loop model has no feedback to correct for the diode drop and switch resistance, and a regulated design closes that gap by adjusting duty cycle. The startup transient also overshoots to about 6 V for the same reason, because nothing limits it.</p>
+    </section>
+
+    <section id="losses">
+      <h2><span class="idx">04</span>Loss budget</h2>
+      <p>A first-pass analytical model at the full 2 A load puts total loss near 0.67 W. The largest single term is the inductor's winding resistance, which changes what to optimize first.</p>
+      <ul class="bars" aria-label="Estimated loss by source">
+        <li><span>Inductor DCR</span><span class="track"><span class="fill" style="--v:100%"></span></span><span class="val">0.380 W · 56.7%</span></li>
+        <li><span>High-side FET</span><span class="track"><span class="fill" style="--v:31%"></span></span><span class="val">0.118 W · 17.6%</span></li>
+        <li><span>Low-side FET</span><span class="track"><span class="fill" style="--v:27.5%"></span></span><span class="val">0.104 W · 15.6%</span></li>
+        <li><span>Switching</span><span class="track"><span class="fill" style="--v:12.6%"></span></span><span class="val">0.048 W · 7.2%</span></li>
+        <li><span>Gate drive</span><span class="track"><span class="fill" style="--v:5.3%"></span></span><span class="val">0.020 W · 3.0%</span></li>
+      </ul>
+      <p>Lowering inductor DCR does more for efficiency than choosing a lower-resistance FET.</p>
+      <div class="callout">
+        <strong>Limits of this model</strong>
+        <p>This estimate assumes a synchronous converter with a low-side FET. The TPS54331D is non-synchronous and uses an external catch diode, so the real board's loss budget will shift toward diode conduction. I will measure efficiency on the finished board rather than quote the model's figure.</p>
+      </div>
+    </section>
+
+    <section id="control">
+      <h2><span class="idx">05</span>Control-loop analysis</h2>
+      <p>The LC output filter forms a double pole, and the ceramic capacitor's ESR zero sits far above any useful bandwidth:</p>
+      <div class="eq">
+        $$f_p=\frac{1}{2\pi\sqrt{L\,C_{OUT}}}\approx 23.5\ \text{kHz}\qquad f_{z,ESR}=\frac{1}{2\pi\,R_{ESR}\,C_{OUT}}\approx 8.5\ \text{MHz}$$
+      </div>
+      <p>With the double pole at 23.5 kHz and no usable ESR zero, the compensator has to supply all of the phase boost near a 40 kHz target crossover ($f_{SW}/10$). I placed the study's compensator zeros at $f_p/2$ and its high-frequency poles at $f_{SW}/2$.</p>
+      <p>The physical TPS54331D uses current-mode control with an on-chip error amplifier, so the board uses a Type II network ($R_3$, $C_6$, $C_7$) with TI's reference values. The study's value is that I now understand why that network is needed.</p>
+    </section>
+
+    <section id="layout">
+      <h2><span class="idx">06</span>From study to hardware</h2>
+      <p>Moving to the real part changed the design. I kept the 400 kHz hand calculations as reference material and built the board from TI's datasheet reference design.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Study</th><th>Physical build</th></tr></thead>
+          <tbody>
+            <tr><td>Switching frequency</td><td>400 kHz</td><td>570 kHz (fixed)</td></tr>
+            <tr><td>Inductor</td><td>12.2 µH</td><td>6.8 µH (Bourns SRR1260)</td></tr>
+            <tr><td>Output capacitance</td><td>3.75 µF</td><td>2 × 33 µF</td></tr>
+            <tr><td>Rectifier</td><td>1N5819 / ideal</td><td>B340A Schottky</td></tr>
+            <tr><td>Compensation</td><td>Type III (analysis)</td><td>Type II: R3 = 49.9 kΩ, C6 = 4700 pF, C7 = 39 pF</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Layout decisions</h3>
+      <ul class="bul">
+        <li><strong>Hot loop first.</strong> The input capacitor, IC and catch diode carry the fast-switching current, so I placed those first, then the inductor, and kept that loop small. Diode placement follows TI's layout reference (Figure 8-16).</li>
+        <li><strong>A known tradeoff, documented.</strong> The bootstrap capacitor could not sit at its ideal spot because of the diode package. I accepted a switch-node stub of about 9 mm and recorded it as an EMI risk to check on the bench.</li>
+        <li><strong>Capacitor derating.</strong> A nominal 4.7 µF X5R capacitor delivers much less at 12 V bias, so I raised the input capacitors to 10 µF to keep effective capacitance up.</li>
+        <li><strong>Assembly in mind.</strong> A 39 pF capacitor in 0402 is hard to hand-solder, so I moved C7 to 0805.</li>
+        <li><strong>Schematic integrity.</strong> I kept R4 as a populated 0 Ω jumper instead of deleting it, so the schematic and PCB stay in sync.</li>
+        <li><strong>Routing.</strong> All 11 nets are routed with 1 mm power traces and seven ground stitching vias. A script checked pad, trace and via clearances at 0.2 mm, net connectivity and courtyard overlaps, and found no violations.</li>
+      </ul>
+    </section>
+
+    <section id="status">
+      <h2><span class="idx">07</span>Status and next steps</h2>
+      <ol class="timeline">
+        <li class="done"><b>Hand design and LTspice validation</b><small>Complete</small></li>
+        <li class="done"><b>KiCad rev 4 layout</b><small>Fully routed, scripted clearance checks passed</small></li>
+        <li class="now"><b>Fill copper pours, run KiCad DRC, sync schematic values, export gerbers</b><small>In progress</small></li>
+        <li><b>Order boards from JLCPCB and assemble by hand</b><small>Next</small></li>
+        <li><b>Measure: output ripple, efficiency, switch-node ringing, load step</b><small>Then compare against this page's predictions</small></li>
+      </ol>
+      <div class="callout">
+        <strong>What I will add</strong>
+        <p>Photos of the assembled board, scope captures of the switch node and output ripple, and an efficiency curve, each next to the prediction it tests.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#goal">Goal</a></li>
+      <li><a href="#design">Hand design</a></li>
+      <li><a href="#validation">Simulation</a></li>
+      <li><a href="#losses">Loss budget</a></li>
+      <li><a href="#control">Control loop</a></li>
+      <li><a href="#layout">Study to hardware</a></li>
+      <li><a href="#status">Status</a></li>
+    </ol>
+  </aside>
+  </div>
+
+  <nav class="next-prev" aria-label="Projects">
+    <a href="/#work">← All projects</a>
+    <a href="/projects/motor-protection-relay/">Motor-protection relay →</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 John</span>
+    <span>Static site, no trackers. Built by hand.</span>
+  </div>
+</footer>
+
+<script src="/assets/vendor/katex/katex.min.js"></script>
+<script src="/assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+</script>
+</body>
+</html>

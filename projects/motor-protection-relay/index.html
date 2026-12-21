@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor-Protection Relay · John</title>
+<meta name="description" content="In-progress project: an overcurrent trip relay for a motor load, built on a TM4C123 LaunchPad in ARM assembly, starting from a time-current coordination study.">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://alexvu-uh.github.io/projects/motor-protection-relay/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Motor-Protection Relay (in progress)">
+<meta property="og:description" content="An overcurrent trip relay on a TM4C123 LaunchPad, written in ARM assembly.">
+<meta property="og:url" content="https://alexvu-uh.github.io/projects/motor-protection-relay/">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Home"><span class="brand-mark" aria-hidden="true">JW</span><span>John</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <p class="crumbs"><a href="/#work">Work</a> / Motor-protection relay</p>
+
+  <header class="proj-hero">
+    <h1>Motor-protection relay</h1>
+    <p class="lede">An overcurrent trip relay for a motor load, built on a TM4C123 LaunchPad in ARM assembly. The aim is to learn protection by building it: study the time-current coordination first, then make the firmware match.</p>
+    <div class="meta"><span class="chip state">In progress</span><span>Dec 2026 – Jan 2027</span><span class="chip">ARM assembly</span><span class="chip">TM4C123</span><span class="chip">Protection</span></div>
+  </header>
+
+  <div class="article">
+  <div class="prose">
+
+    <section id="why">
+      <h2><span class="idx">01</span>Why this project</h2>
+      <p>Industrial motors draw several times their rated current while starting, so a protection relay has to tolerate that brief surge and still trip on a sustained overload. A fixed current threshold cannot do both. Protection engineers solve it with a time-current characteristic, where larger overcurrents trip faster, and by coordinating devices so the one closest to the fault operates first.</p>
+      <p>I am building a small version to understand those tradeoffs in code and in a spreadsheet, not only in a textbook.</p>
+    </section>
+
+    <section id="plan">
+      <h2><span class="idx">02</span>Planned architecture</h2>
+      <figure>
+        <div class="fig scroll">
+          <svg viewBox="0 0 720 190" role="img" aria-labelledby="arch-t arch-d">
+            <title id="arch-t">Planned relay architecture</title>
+            <desc id="arch-d">Current sensing feeds an ADC on the TM4C123, which feeds trip logic written in ARM assembly, which drives a trip output that disconnects the load.</desc>
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+            <rect x="196" y="22" width="368" height="146" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 5"/>
+            <text x="208" y="42" font-size="12" fill="var(--accent)">TM4C123 LaunchPad · ARM assembly</text>
+            <g stroke="var(--ink)" stroke-width="1.75" fill="var(--paper)">
+              <rect x="16" y="70" width="150" height="64" rx="3"/>
+              <rect x="212" y="70" width="150" height="64" rx="3"/>
+              <rect x="398" y="70" width="150" height="64" rx="3"/>
+              <rect x="574" y="70" width="130" height="64" rx="3"/>
+            </g>
+            <g fill="var(--ink)" font-size="14" text-anchor="middle">
+              <text x="91" y="98">Current</text><text x="91" y="117">sensing</text>
+              <text x="287" y="98">ADC</text><text x="287" y="117">sampling</text>
+              <text x="473" y="98">Trip</text><text x="473" y="117">logic</text>
+              <text x="639" y="98">Trip output</text><text x="639" y="117">→ load</text>
+            </g>
+            <g stroke="var(--muted)" stroke-width="1.75" marker-end="url(#ah)">
+              <line x1="166" y1="102" x2="208" y2="102"/>
+              <line x1="362" y1="102" x2="394" y2="102"/>
+              <line x1="548" y1="102" x2="570" y2="102"/>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Fig. 1. Planned signal chain. This is the design intent, not a finished build.</figcaption>
+      </figure>
+    </section>
+
+    <section id="scope">
+      <h2><span class="idx">03</span>Scope and constraints</h2>
+      <ul class="bul">
+        <li><strong>Simulate, then build.</strong> An Excel coordination study comes first, so the firmware implements a characteristic I have already analyzed.</li>
+        <li><strong>Bench scale.</strong> The demo uses a low-voltage battery-powered load and a multimeter for verification. It demonstrates the logic. It is not a certified protection device and does not switch mains power.</li>
+        <li><strong>Firmware in assembly.</strong> Writing the sampling and trip logic in ARM assembly keeps the timing and arithmetic explicit.</li>
+      </ul>
+    </section>
+
+    <section id="status">
+      <h2><span class="idx">04</span>Status</h2>
+      <ol class="timeline">
+        <li class="now"><b>Excel coordination study</b><small>Time-current characteristic and trip settings</small></li>
+        <li><b>Current-sense front end and ADC sampling</b><small>Next</small></li>
+        <li><b>Trip logic in ARM assembly</b><small>Next</small></li>
+        <li><b>Bench demonstration</b><small>Trip times compared against the study</small></li>
+        <li><b>Repository and write-up</b><small>Target: late January 2027</small></li>
+      </ol>
+      <div class="callout">
+        <strong>What I will add</strong>
+        <p>The coordination spreadsheet, the firmware repository, a short video of the relay tripping on the bench, and a table of measured against predicted trip times.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#why">Why</a></li>
+      <li><a href="#plan">Architecture</a></li>
+      <li><a href="#scope">Scope</a></li>
+      <li><a href="#status">Status</a></li>
+    </ol>
+  </aside>
+  </div>
+
+  <nav class="next-prev" aria-label="Projects">
+    <a href="/projects/buck-converter/">← Buck converter</a>
+    <a href="/#work">All projects →</a>
+  </nav>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 John</span>
+    <span>Static site, no trackers. Built by hand.</span>
+  </div>
+</footer>
+</body>
+</html>
