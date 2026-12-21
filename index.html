@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alex Vu · Electrical Engineering Student · University of Houston</title>
 <meta name="description" content="Alex Vu is an electrical engineering student at the University of Houston focused on power systems. Projects in protection, power electronics and embedded systems. Open to internships and co-ops.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F6F7F9">
 <link rel="canonical" href="https://alexvu-uh.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -21,14 +21,14 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap">
+  <div class="nav-pill">
     <a class="mark" href="#top" aria-label="Alex Vu, back to top"><i aria-hidden="true">AV</i><span>Alex Vu</span></a>
     <nav class="nav" aria-label="Primary">
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
     </nav>
+    <a class="btn dark sm" href="#contact">Contact</a>
   </div>
 </header>
 
@@ -36,77 +36,70 @@
 
   <div class="hero" id="top">
     <div class="wrap">
-      <div>
-        <p class="label copper">Electrical Engineering · University of Houston</p>
-        <h1>Alex Vu</h1>
-        <p class="role">Electrical engineering student focused on power systems.</p>
-        <p class="tag">I design circuits, then build and test them to see how they behave in real life.</p>
-        <div class="actions">
-          <a class="btn primary" href="#projects">See my work</a>
-          <a class="btn" href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a>
-        </div>
-        <p class="open-to">Open to internships and co-ops</p>
+      <span class="badge open"><span>Open to internships and <span class="nw">co-ops</span></span></span>
+      <h1>Alex Vu</h1>
+      <p class="role">Electrical engineering student at the University of Houston, focused on power systems.</p>
+      <p class="tag">I design circuits, then build and test them to see how they behave in real life.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See my work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn" href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a>
       </div>
 
-      <aside class="spec" aria-label="Quick facts">
-        <div class="spec-head"><span class="label">Quick facts</span><span class="label">B.S. EE</span></div>
-        <dl>
-          <div class="row"><dt>GPA</dt><dd>3.75</dd></div>
-          <div class="row"><dt>Honors</dt><dd>Dean's List<small>Every semester since Fall 2024</small></dd></div>
-          <div class="row"><dt>Graduation</dt><dd>May 2028</dd></div>
-          <div class="row"><dt>Focus</dt><dd>Power systems</dd></div>
-          <div class="row"><dt>Looking for</dt><dd>Internships and co-ops</dd></div>
-        </dl>
-      </aside>
+      <ul class="stats" aria-label="Quick facts">
+        <li class="stat"><b>3.75</b><span>GPA</span></li>
+        <li class="stat"><b>Dean's List</b><span>Every semester since Fall 2024</span></li>
+        <li class="stat"><b>May 2028</b><span>Expected graduation</span></li>
+        <li class="stat"><b>Power systems</b><span>Area of focus</span></li>
+      </ul>
     </div>
   </div>
 
   <section id="projects" aria-labelledby="projects-h">
     <div class="wrap">
       <div class="s-head">
-        <p class="label copper">Projects</p>
+        <span class="badge">Projects</span>
         <h2 id="projects-h">Featured work</h2>
         <p>Things I have designed, built and tested. Each one opens a short page with the details.</p>
       </div>
 
-      <div class="featured">
+      <div class="bento">
 
-        <article class="card">
+        <article class="card big">
           <div class="thumb"><img src="assets/media/covers/breaker.jpg" alt="The main breadboard of the electronic circuit breaker, with op-amp chips, resistors and many jumper wires" width="1080" height="810" loading="lazy" decoding="async"></div>
           <div class="body">
             <div class="meta-line"><span class="status">Built and tested</span><span class="label">Fall 2026 · Group</span></div>
             <h3><a href="projects/circuit-breaker.html">Electronic circuit breaker</a></h3>
-            <p class="sum">A breaker with no moving parts that switches off a load when its current gets too high.</p>
-            <div class="foot"><span class="tools">Protection · Op-amps</span><span class="go" aria-hidden="true">View project →</span></div>
+            <p class="sum">A breaker with no moving parts that switches off a load when its current gets too high: slowly for a small overload, right away for a big one.</p>
+            <div class="foot"><span class="tools">Protection · Op-amps</span><span class="go" aria-hidden="true">View project<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card side">
           <div class="thumb"><img src="assets/media/covers/buck.jpg" alt="3D render of the 12 volt to 5 volt power supply board, with two green screw terminals, a large inductor and a small regulator chip" width="1080" height="810" loading="lazy" decoding="async"></div>
           <div class="body">
             <div class="meta-line"><span class="status">Designed and simulated</span><span class="label">Summer 2026</span></div>
             <h3><a href="projects/power-supply-board.html">12 V to 5 V power supply board</a></h3>
             <p class="sum">A small board that turns 12 volts into a steady 5 volts, like the power circuit inside a phone charger.</p>
-            <div class="foot"><span class="tools">KiCad · LTspice</span><span class="go" aria-hidden="true">View project →</span></div>
+            <div class="foot"><span class="tools">KiCad · LTspice</span><span class="go" aria-hidden="true">View project<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card side">
           <div class="thumb">
-            <svg viewBox="0 0 400 300" role="img" aria-label="Chart: the bigger the overload, the faster the relay shuts the motor off, and it acts before the backup fuse">
-              <rect width="400" height="300" fill="#EEF1F5"/>
-              <g stroke="#DDE3EA" stroke-width="1"><path d="M70 70H370M70 120H370M70 170H370M70 220H370M130 40V250M190 40V250M250 40V250M310 40V250"/></g>
-              <path d="M70 36V250H372" fill="none" stroke="#5B6577" stroke-width="2"/>
-              <path d="M118 44C140 148 184 202 262 222S344 234 370 236" fill="none" stroke="#A4501A" stroke-width="2.5" stroke-dasharray="7 6"/>
-              <path d="M86 52C104 150 146 200 226 220S330 232 370 234" fill="none" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+            <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Chart: the bigger the overload, the faster the relay shuts the motor off, and it acts before the backup fuse">
+              <rect width="480" height="270" fill="#EEF1F5"/>
+              <g stroke="#DDE3EA" stroke-width="1"><path d="M70 60H450M70 105H450M70 150H450M70 195H450M145 30V215M220 30V215M295 30V215M370 30V215"/></g>
+              <path d="M70 26V215H452" fill="none" stroke="#5B6577" stroke-width="2"/>
+              <path d="M118 34C140 120 190 168 280 186S410 196 450 198" fill="none" stroke="#A4501A" stroke-width="2.5" stroke-dasharray="7 6"/>
+              <path d="M86 40C104 122 150 166 240 182S400 194 450 196" fill="none" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
               <g font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">
-                <text x="76" y="28">Time to trip</text>
-                <text x="370" y="276" text-anchor="end">Overload current</text>
+                <text x="78" y="20">Time to trip</text>
+                <text x="450" y="242" text-anchor="end">Overload current</text>
               </g>
               <g font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#0F1B2D">
-                <path d="M236 72H260" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/><text x="268" y="77">Relay</text>
-                <path d="M236 100H260" stroke="#A4501A" stroke-width="2.5" stroke-dasharray="7 6"/><text x="268" y="105">Fuse, backup</text>
+                <path d="M296 56H320" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/><text x="328" y="61">Relay</text>
+                <path d="M296 82H320" stroke="#A4501A" stroke-width="2.5" stroke-dasharray="7 6"/><text x="328" y="87">Fuse, backup</text>
               </g>
             </svg>
           </div>
@@ -114,7 +107,7 @@
             <div class="meta-line"><span class="status">In progress</span><span class="label">Winter 2026</span></div>
             <h3><a href="projects/motor-protection-relay.html">Motor protection relay</a></h3>
             <p class="sum">Firmware for a small controller that shuts a motor off if it is overloaded, before the backup fuse has to.</p>
-            <div class="foot"><span class="tools">Embedded · ARM assembly</span><span class="go" aria-hidden="true">View project →</span></div>
+            <div class="foot"><span class="tools">Embedded · ARM assembly</span><span class="go" aria-hidden="true">View project<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </article>
 
@@ -122,28 +115,28 @@
 
       <div class="sub-head"><h3>More projects</h3></div>
       <div class="more">
-        <article class="row-card">
-          <div class="thumb"><img src="assets/media/covers/opamp.jpg" alt="" width="1080" height="810" loading="lazy" decoding="async"></div>
-          <div>
+        <article class="card">
+          <div class="thumb"><img src="assets/media/covers/opamp.jpg" alt="The op-amp filter on a breadboard beside a bench power supply and oscilloscope" width="1080" height="810" loading="lazy" decoding="async"></div>
+          <div class="body">
             <span class="label">Spring 2026</span>
-            <h4><a href="projects/op-amp-filter.html">Op-amp filter</a></h4>
-            <p>An LM741 circuit that boosts higher-pitched signals and holds back low ones, tested from 500 Hz to 500 kHz.</p>
+            <h3><a href="projects/op-amp-filter.html">Op-amp filter</a></h3>
+            <p class="sum">An LM741 circuit that boosts higher-pitched signals and holds back low ones, tested from 500 Hz to 500 kHz.</p>
           </div>
         </article>
-        <article class="row-card">
-          <div class="thumb"><img src="assets/media/covers/basketball.jpg" alt="" width="1080" height="810" loading="lazy" decoding="async"></div>
-          <div>
+        <article class="card">
+          <div class="thumb"><img src="assets/media/covers/basketball.jpg" alt="The basketball arcade game cabinet with its hoop" width="1080" height="810" loading="lazy" decoding="async"></div>
+          <div class="body">
             <span class="label">Fall 2026 · Team</span>
-            <h4><a href="projects/basketball-game.html">Basketball arcade game</a></h4>
-            <p>A tabletop game run by a microcontroller programmed in assembly, with a sensor that counts each basket.</p>
+            <h3><a href="projects/basketball-game.html">Basketball arcade game</a></h3>
+            <p class="sum">A tabletop game run by a microcontroller programmed in assembly, with a sensor that counts each basket.</p>
           </div>
         </article>
-        <article class="row-card">
-          <div class="thumb"><img src="assets/media/covers/traffic.jpg" alt="" width="1080" height="810" loading="lazy" decoding="async"></div>
-          <div>
+        <article class="card">
+          <div class="thumb"><img src="assets/media/covers/traffic.jpg" alt="The traffic light controller breadboard with jumper wires and LEDs" width="1080" height="810" loading="lazy" decoding="async"></div>
+          <div class="body">
             <span class="label">Spring 2026</span>
-            <h4><a href="projects/traffic-light-controller.html">Traffic light controller</a></h4>
-            <p>Two sets of intersection lights run by basic logic chips, with no microcontroller.</p>
+            <h3><a href="projects/traffic-light-controller.html">Traffic light controller</a></h3>
+            <p class="sum">Two sets of intersection lights run by basic logic chips, with no microcontroller.</p>
           </div>
         </article>
       </div>
@@ -159,38 +152,32 @@
   <section id="experience" aria-labelledby="exp-h">
     <div class="wrap">
       <div class="s-head">
-        <p class="label copper">Experience</p>
+        <span class="badge">Experience</span>
         <h2 id="exp-h">Work and tutoring</h2>
       </div>
       <div class="timeline">
         <article class="entry">
-          <div class="when">Dec 2024 – present</div>
-          <div>
-            <h3>Optometric Technician</h3>
-            <p class="org">Refined Sight · Missouri City, TX</p>
-            <p class="d">I run pre-exam eye tests for 8 or more patients a day, use and calibrate the diagnostic equipment, and flag anything unusual in the patient's record before the doctor sees it.</p>
-          </div>
+          <p class="when">Dec 2024 – present</p>
+          <h3>Optometric Technician</h3>
+          <p class="org">Refined Sight · Missouri City, TX</p>
+          <p>I run pre-exam eye tests for 8 or more patients a day, use and calibrate the diagnostic equipment, and flag anything unusual in the patient's record before the doctor sees it.</p>
         </article>
         <article class="entry">
-          <div class="when">Since freshman year</div>
-          <div>
-            <h3>Peer Tutor</h3>
-            <p class="org">University of Houston</p>
-            <p class="d">I tutor 3 to 5 students every year and help them pass their classes. For the digital logic labs I wrote a wiring guide that, by my estimate, let students finish about 30 to 50% faster than classmates without it.</p>
-            <div class="chips"><span class="chip">Calculus 1 to 3</span><span class="chip">Physics 1 and 2</span><span class="chip">Differential equations</span><span class="chip">Circuits 1 and 2</span><span class="chip">Digital logic labs</span><span class="chip">EM waves</span><span class="chip">Signals and systems</span></div>
-          </div>
+          <p class="when">Since freshman year</p>
+          <h3>Peer Tutor</h3>
+          <p class="org">University of Houston</p>
+          <p>I tutor 3 to 5 students every year and help them pass their classes. For the digital logic labs I wrote a wiring guide that, by my estimate, let students finish about 30 to 50% faster than classmates without it.</p>
+          <div class="chips"><span class="chip">Calculus 1 to 3</span><span class="chip">Physics 1 and 2</span><span class="chip">Differential equations</span><span class="chip">Circuits 1 and 2</span><span class="chip">Digital logic labs</span><span class="chip">EM waves</span><span class="chip">Signals and systems</span></div>
         </article>
         <article class="entry">
-          <div class="when">Sep 2020 – Mar 2022</div>
-          <div>
-            <h3>Co-Founder and Technician</h3>
-            <p class="org">Sienna Pro Detail · Houston, TX</p>
-            <p class="d">I co-founded and ran a small business, with scheduling and inventory systems that supported 3 or more vehicles a week, and handled customers and operations on my own.</p>
-          </div>
+          <p class="when">Sep 2020 – Mar 2022</p>
+          <h3>Co-Founder and Technician</h3>
+          <p class="org">Sienna Pro Detail · Houston, TX</p>
+          <p>I co-founded and ran a small business, with scheduling and inventory systems that supported 3 or more vehicles a week, and handled customers and operations on my own.</p>
         </article>
       </div>
 
-      <div class="sub-head"><h3>Involvement</h3></div>
+      <div class="inv-head"><h3>Involvement</h3></div>
       <div class="orgs">
         <article class="org-card">
           <img src="assets/media/logo-shpe-uh.png?v=4" alt="SHPE at the University of Houston logo" width="150" height="150" loading="lazy" decoding="async">
@@ -217,28 +204,46 @@
   <section id="skills" aria-labelledby="skills-h">
     <div class="wrap">
       <div class="s-head">
-        <p class="label copper">Skills</p>
+        <span class="badge">Skills</span>
         <h2 id="skills-h">What I work with</h2>
       </div>
       <div class="skills">
-        <div><h3>Design and simulation</h3><p>LTspice, KiCad, MATLAB, ETAP <small>learning</small></p></div>
-        <div><h3>Programming</h3><p>Python, C, ARM assembly</p></div>
-        <div><h3>Bench and build</h3><p>Oscilloscope and multimeter, soldering, breadboarding</p></div>
-        <div><h3>Circuits and protection</h3><p>Digital logic, op-amps, overcurrent protection</p></div>
+        <div class="skill">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+          <h3>Design and simulation</h3>
+          <p>LTspice, KiCad, MATLAB, ETAP <small>learning</small></p>
+        </div>
+        <div class="skill">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span>
+          <h3>Programming</h3>
+          <p>Python, C, ARM assembly</p>
+        </div>
+        <div class="skill">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M6 11c1.5-4 3-4 4.5 0s3 4 4.5 0 2-3 3-2M8 21h8M12 17v4"/></svg></span>
+          <h3>Bench and build</h3>
+          <p>Oscilloscope and multimeter, soldering, breadboarding</p>
+        </div>
+        <div class="skill">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M13 7l-3 5h4l-3 5"/></svg></span>
+          <h3>Circuits and protection</h3>
+          <p>Digital logic, op-amps, overcurrent protection</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="contact" aria-labelledby="contact-h">
+  <section id="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <div>
-        <h2 id="contact-h">Looking for an internship or co-op? I would like to hear from you.</h2>
+      <div class="cta">
+        <span class="badge">Contact</span>
+        <h2 id="contact-h">Looking for an internship or <span class="nw">co-op</span>? I would like to hear from you.</h2>
         <p>The fastest way to reach me is email.</p>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="mailto:avu77329@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a>
+        <div class="actions">
+          <a class="btn primary" href="mailto:avu77329@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a>
+        </div>
+        <span class="mail">avu77329@gmail.com</span>
       </div>
     </div>
   </section>
@@ -246,7 +251,10 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap"><span>© 2026 Alex Vu</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap">
+    <span>© 2026 Alex Vu</span>
+    <nav aria-label="Footer"><a href="mailto:avu77329@gmail.com">Email</a><a href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a><a href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a><a href="#top">Back to top ↑</a></nav>
+  </div>
 </footer>
 </body>
 </html>

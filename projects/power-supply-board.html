@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>12 V to 5 V power supply board · Alex Vu</title>
 <meta name="description" content="A small board that turns 12 volts into a steady 5 volts, like the power circuit inside a phone charger. I designed it on paper and checked it in simulation.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F6F7F9">
 <link rel="canonical" href="https://alexvu-uh.github.io/projects/power-supply-board.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
@@ -21,14 +21,14 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap">
+  <div class="nav-pill">
     <a class="mark" href="../index.html" aria-label="Alex Vu, home"><i aria-hidden="true">AV</i><span>Alex Vu</span></a>
     <nav class="nav" aria-label="Primary">
       <a href="../index.html#projects">Projects</a>
       <a href="../index.html#experience">Experience</a>
       <a href="../index.html#skills">Skills</a>
-      <a href="../index.html#contact">Contact</a>
     </nav>
+    <a class="btn dark sm" href="../index.html#contact">Contact</a>
   </div>
 </header>
 
@@ -45,7 +45,7 @@
 
     <div class="gallery">
       <figure><img src="../assets/media/web/buck-3d.jpg" alt="3D render of the 12 volt to 5 volt power supply board: two green screw terminals, a large round inductor, a small chip and a few small surface-mount parts on a dark green board" decoding="async"><figcaption>3D render of the board, made in KiCad.</figcaption></figure>
-      <figure><img src="../assets/media/web/buck-layout.jpg" alt="Layout view of the power supply board in KiCad: red copper traces and pads, a screw terminal at each end and the large inductor in the middle" loading="lazy" decoding="async"><figcaption>The board layout in KiCad: copper traces and pads.</figcaption></figure>
+      <figure class="board"><img src="../assets/media/web/buck-rev6-1-top.png" alt="Top side of the power supply board, revision 6.1, rendered from its Gerber manufacturing files: green solder mask, gold pads, the regulator chip U1, the large inductor L1, capacitors and a screw terminal at each end" width="1800" height="746" loading="lazy" decoding="async"><figcaption>Top of the board, revision 6.1, rendered from the manufacturing (Gerber) files.</figcaption></figure>
       <figure class="drawing"><svg viewBox="0 0 640 220" role="img" aria-label="Diagram: 12 volts goes into the regulator chip and coil, and a steady 5 volts comes out">
 <g fill="none" stroke-width="2" stroke-linejoin="round">
 <rect x="20" y="50" width="150" height="120" rx="12" fill="#F6F7F9" stroke="#CBD2DC"/>
@@ -80,7 +80,10 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap"><span>© 2026 Alex Vu · <a href="mailto:avu77329@gmail.com">avu77329@gmail.com</a></span><a href="../index.html">Back to home</a></div>
+  <div class="wrap">
+    <span>© 2026 Alex Vu</span>
+    <nav aria-label="Footer"><a href="mailto:avu77329@gmail.com">Email</a><a href="https://www.linkedin.com/in/alex-vu-ab5340327/" rel="noopener">LinkedIn</a><a href="https://github.com/AlexVu-UH" rel="noopener">GitHub</a><a href="../index.html">Home</a></nav>
+  </div>
 </footer>
 </body>
 </html>

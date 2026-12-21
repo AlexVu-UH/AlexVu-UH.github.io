@@ -40,18 +40,32 @@ Order, top to bottom. One idea per section.
 
 | Section | What it holds | Word budget |
 |---|---|---|
-| Header | `AV` mark, 4 links: Projects, Experience, Skills, Contact | — |
-| Hero (left) | School line, name, one-line role, one-line tagline, 3 buttons, "Open to" line | role ≤ 10 words, tagline ≤ 20 |
-| Hero (right) | Quick facts table: GPA, Dean's List, graduation, focus, looking for | 1 to 4 words per value |
-| Featured work | 3 large cards: breaker, power board, relay | title ≤ 6 words, summary 1 sentence ≤ 22 words, 2 tool tags |
-| More projects | 3 compact rows: op-amp filter, basketball game, traffic light | 1 sentence ≤ 20 words |
-| Also built | Name + 1 line each | ≤ 25 words each |
-| Experience | Date column + role, org, 1 to 2 sentences | ≤ 45 words each |
+| Header | Floating pill: `AV` mark, 3 links (Projects, Experience, Skills), dark "Contact" button | — |
+| Hero | Centered: green "Open to" badge, name, one-line role, one-line tagline, 3 buttons, faint grid background | role ≤ 15 words, tagline ≤ 20 |
+| Stat tiles | 4 tiles: GPA, Dean's List, graduation, focus | value 1 to 2 words, caption ≤ 6 words |
+| Featured work | Bento: breaker large on the left, power board and relay stacked on the right | title ≤ 6 words, summary 1 sentence ≤ 28 words, 2 tool tags |
+| More projects | 3 smaller image cards: op-amp filter, basketball game, traffic light | 1 sentence ≤ 20 words |
+| Also built | 2 small cards | ≤ 25 words each |
+| Experience | Vertical rail timeline, one card per role | ≤ 45 words each |
 | Involvement | Logo + org + 1 to 2 sentences | ≤ 35 words each |
-| Skills | 4 groups, comma lists | ≤ 8 items per group |
-| Contact | Dark band, 1 heading, 3 buttons | heading ≤ 15 words |
+| Skills | 4 icon tiles | ≤ 6 items per tile |
+| Contact | Dark rounded card with the same grid motif, 3 buttons, email shown as text | heading ≤ 15 words |
 
-Card rules: one visual per card, 4:3, no slideshows, no autoplay video. A status label on every featured card says honestly where the project stands ("Built and tested", "Designed and simulated", "In progress").
+Card rules: one visual per card, no slideshows, no autoplay video. A status label on every featured card says honestly where the project stands ("Built and tested", "Designed and simulated", "In progress").
+
+### Patterns taken from 21st.dev
+
+21st.dev components are React + Tailwind. This site is plain HTML and CSS, so the patterns were rebuilt by hand rather than installed:
+
+- Floating pill navigation (blurred white bar with rounded ends)
+- Grid background with a radial vignette behind the hero ("Vignette Grid Background")
+- Pill badges above section titles ("announcement" style)
+- Stat tiles under the hero ("Stats Grid")
+- Bento grid for the top 3 projects ("Bento Grid", "Features 8")
+- Vertical rail timeline for experience ("Experience Timeline")
+- Dark call-to-action card with the grid motif
+
+Left out on purpose: shaders, aurora and gradient backgrounds, liquid-glass buttons, scroll animations, cursor effects. They add motion without helping anyone judge the engineering.
 
 ## 3. Project page template (`projects/*.html`)
 
@@ -85,6 +99,6 @@ Blue is the only accent color for actions. Copper never goes on buttons or links
 
 **Type**: IBM Plex Sans (400, 500, 600) for everything; IBM Plex Mono 500, uppercase, letter-spaced, for small labels. Self-hosted in `assets/fonts/`.
 
-**Spacing**: sections 56 to 88 px top and bottom; cards 12 px corner radius, 1 px hairline, soft shadow; content width 1120 px (home), 760 px (project pages).
+**Spacing**: sections 44 to 68 px top and bottom; cards 14 px corner radius, 1 px hairline, soft shadow; buttons and badges fully rounded; content width 1120 px (home), 760 px (project pages).
 
-**Images**: card covers are 4:3 crops in `assets/media/covers/` (1080 × 810). Project-page photos are resized copies in `assets/media/web/` (1400 px long edge). Originals stay in `assets/media/`.
+**Images**: card covers are 4:3 crops in `assets/media/covers/` (1080 × 810). Project-page photos are resized copies in `assets/media/web/` (1400 px long edge). The power board's top view (`web/buck-rev6-1-top.png`) is rendered from the revision 6.1 Gerber files with tracespace. Originals stay in `assets/media/`.
