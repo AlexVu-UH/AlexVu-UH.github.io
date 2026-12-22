@@ -92,6 +92,10 @@ async def main():
             n = 0; await p.click('.trip summary'); await p.wait_for_timeout(700)
             for a in await p.locator('.trip a').all(): await a.click(); await p.wait_for_timeout(350); n += await p.evaluate("(i=>!!i&&i.complete&&i.naturalWidth>400&&!!i.alt)(document.querySelector('.zoom[open] img'))"); await p.keyboard.press('Escape'); await p.wait_for_timeout(80)
             ok('every convention photo opens larger, with a description for screen readers', n == await p.locator('.trip a').count() > 0, n)
+        async with page() as p:
+            out = []
+            for i in (0, 1): await p.locator('[data-mail]').nth(i).click(); await p.wait_for_timeout(300); out.append(await p.evaluate("i=>{const m=document.querySelectorAll('.mail')[i];return m?[m.innerText.includes('avu77329@gmail.com'),m.querySelectorAll('a').length,m.getBoundingClientRect().height>10]:null}", i))
+            ok('both email buttons show the address and three ways to write', out == [[True, 3, True]] * 2, out)
         async with page(path='projects/circuit-breaker.html') as p: await p.click('.fr.on .shot'); await p.wait_for_timeout(300); ok('a picture opens full screen', await p.evaluate("document.querySelector('.zoom[open] img').naturalWidth>1000")); await p.keyboard.press('Escape'); await p.wait_for_timeout(200); ok('and closes', not await p.query_selector('.zoom[open]'))
 
         # ---- the board
@@ -102,6 +106,26 @@ async def main():
             await p.click('[data-t="1"]'); await p.wait_for_timeout(900); d = await p.evaluate(sig); ok('the turn buttons work', c != d); await p.focus('.turn'); await p.keyboard.press('ArrowRight'); await p.wait_for_timeout(800); g = await p.evaluate(sig); ok('the arrow keys work', g != d)
             await p.fill('.slide input', '100'); await p.wait_for_timeout(2200); ok('the slider takes it apart and names the layers', await p.evaluate("getComputedStyle(document.querySelector('.names')).opacity==='1'") and g != await p.evaluate(sig))
             await p.fill('.slide input', '0'); await p.wait_for_timeout(2200); ok('and puts it back together', a == await p.evaluate(sig))
+        async with page() as p:
+            await p.wait_for_timeout(1500); st = "(()=>{const t=document.querySelector('.board .turn'),c=t.querySelector('canvas'),b=[...document.querySelectorAll('.board .zoomer button')];return {near:t.classList.contains('near'),w:c.width,out:b[0].disabled,inn:b[1].disabled,hint:document.querySelector('.drag').textContent.trim()}})()"; pic = "document.querySelector('.board canvas').toDataURL('image/webp',.4)"
+            y0 = await p.evaluate(st); await p.click('.board .zoomer button:nth-child(2)'); await p.wait_for_function("performance.getEntriesByType('resource').some(e=>/spin\\/z\\d/.test(e.name)&&e.responseStatus===200)", timeout=8000); await p.wait_for_timeout(900); y1 = await p.evaluate(st)
+            ok('zooming in fetches the sharp picture and offers to move', y1['near'] and not y1['out'] and y1['hint'] == 'Drag to move, or tap a part.' and y0['out'] and not y0['near'], (y0, y1))
+            bx = await p.locator('.board .turn').bounding_box(); x, y = bx['x'] + bx['width'] * .45, bx['y'] + bx['height'] * .5; a = await p.evaluate(pic); f0 = await p.evaluate("performance.getEntriesByType('resource').filter(e=>/spin\\/z/.test(e.name)).length")
+            await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + 90, y + 10, steps=6); await p.mouse.up(); await p.wait_for_timeout(500); moved = await p.evaluate(pic); f1 = await p.evaluate("performance.getEntriesByType('resource').filter(e=>/spin\\/z/.test(e.name)).length"); ok('dragging while zoomed moves the picture instead of turning it', a != moved and f0 == f1, (a != moved, f0, f1))
+            await p.focus('.board .turn'); await p.keyboard.press('Escape'); await p.wait_for_timeout(900); y2 = await p.evaluate(st); ok('Escape zooms back out', not y2['near'] and y2['out'] and y2['hint'] == 'Drag to turn it, or tap a part.' and y2['w'] == 1040, y2)
+            await p.mouse.dblclick(x, y); await p.wait_for_timeout(900); y3 = await p.evaluate(st); await p.mouse.dblclick(x, y); await p.wait_for_timeout(900); y4 = await p.evaluate(st); ok('double-click zooms in and out', y3['near'] and not y4['near'], (y3, y4))
+        async with page() as p:
+            await p.wait_for_timeout(1500); await p.focus('.board .turn'); names = set()
+            for _ in range(20): await p.keyboard.press('ArrowDown'); await p.wait_for_timeout(60); names.add(await p.evaluate("[...document.querySelectorAll('.board .sr')].at(-1).textContent"))
+            ok('all 20 parts can be reached and read out', len(names) == 20 and all(len(n) > 30 for n in names), len(names)); await p.keyboard.press('Escape')
+            bx = await p.locator('.board .turn').bounding_box(); await p.mouse.click(bx['x'] + bx['width'] * .5, bx['y'] + bx['height'] * .45); await p.wait_for_timeout(500); t = await p.evaluate("(()=>{const r=document.querySelector('.tag i').getBoundingClientRect();return [document.querySelector('.tag b').textContent,Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]})()")
+            ok('tapping the coil names the coil, with the box around it', t[0].startswith('Coil') and abs(t[1] - bx['x'] - bx['width'] * .5) < 60 and abs(t[2] - bx['y'] - bx['height'] * .45) < 60, t)
+        async with page(path='projects/power-supply-board.html', **phone) as p:
+            await p.wait_for_timeout(1500); await p.locator('.turn').scroll_into_view_if_needed(); bx = await p.locator('.turn').bounding_box(); x, y = bx['x'] + bx['width'] / 2, bx['y'] + bx['height'] / 2; cdp = await p.context.new_cdp_session(p)
+            send = lambda t, d: cdp.send('Input.dispatchTouchEvent', dict(type=t, touchPoints=[dict(x=x - d, y=y, id=1), dict(x=x + d, y=y, id=2)] if d else []))
+            await send('touchStart', 30)
+            for d in (40, 55, 70, 90): await send('touchMove', d); await p.wait_for_timeout(40)
+            await send('touchEnd', 0); await p.wait_for_timeout(700); near = await p.evaluate("[document.querySelector('.turn').classList.contains('near'),visualViewport.scale]"); ok('pinching zooms the board, not the whole page', near == [True, 1], near)
         async with page() as p:
             await p.wait_for_timeout(3000); n = await p.evaluate("performance.getEntriesByType('resource').filter(e=>/spin\\//.test(e.name)).length"); ok('the home page fetches only every fourth view of the board until it is touched', 1 <= n <= 10, n)
 

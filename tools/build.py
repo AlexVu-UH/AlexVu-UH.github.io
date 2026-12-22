@@ -95,7 +95,7 @@ MARKS = [((61, 88), (74.5, 82), 'The LaunchPad reads the signal, times it and de
 PROJECTS = [
  dict(slug='circuit-breaker', title='Electronic circuit breaker', when='Fall 2026, team of 5',
   desc='A 12 volt circuit breaker with no moving parts, built by a team of five. Alex Vu drew the schematic and took the test readings.',
-  card='Cuts the power when the current gets too high: slowly for a small overload, right away for a big one. No moving parts.', tag='Team of 5, my part', mine='Schematic and test readings',
+  card='Cuts the power when the current gets too high: slowly for a small overload, right away for a big one. No moving parts.', tag='Team of 5, my part', mine='Schematic and test readings', result='Readings agreed with our calculations',
   lead='A breaker with no moving parts. It watches the current going to a load and switches it off when the current gets too high: slowly for a small overload, right away for a big one.',
   keys=[('My part', 'Circuit schematic and test readings'), ('Team', '5 people, Fall 2026'), ('Supply', '12 V DC'), ('Chips', 'LM324 and LM339'), ('Trips at', '50 to 150 mA, adjustable')],
   cards=[ph('c-breaker-main', 'The main breadboard, with chips, resistors and many colored jumper wires', ''), ph('c-breaker-lights', '', ''), ph('c-breaker-both', '', '')],
@@ -113,27 +113,27 @@ PROJECTS = [
 
  dict(slug='power-supply-board', title='12 V to 5 V power supply board', when='May to December 2026',
   desc='A switching power supply board designed to turn 12 volts into 5 volts. Turn it around and take it apart. A KiCad and LTspice project by Alex Vu.',
-  card='Designed to turn 12 volts into a steady 5 volts, like the charger you plug into a car. Turn it and take it apart.', tag='Personal project', mine='First design, schematic, simulation',
+  card='Designed to turn 12 volts into a steady 5 volts, like the charger you plug into a car. Turn it and take it apart.', tag='Personal project', mine='First design, schematic, simulation', result='4.95 V at full load, simulated',
   lead='A small board designed to turn 12 volts into a steady 5 volts, like the charger you plug into a car. I worked out a first version by hand, checked it in simulation and drew the schematic in KiCad.',
   keys=[('When', 'May to December 2026'), ('Designed for', '12 V in, 5 V out at 2 A'), ('Main chip', 'TPS54331D, a switching regulator'), ('Board', '59.2 by 24.5 mm, two layers, 20 parts'), ('Tools', 'KiCad and LTspice')],
   cards=[ph('c-board', 'The power supply board: green circuit board, two green screw terminals, a large black coil and rows of tiny parts', '', clean=True), ph('c-board-chip', '', ''), ph('c-board-open', '', '', clean=True), ph('c-board-out', '', ''), ph('c-board-top', '', '', clean=True)],
-  stage=[spin('Drag to turn it. Slide to take it apart. A render made from the board’s own manufacturing files.'),
+  stage=[spin('Drag to turn it, slide to take it apart, zoom in, or tap any part to see what it does. A render made from the board’s own manufacturing files.'),
          fg('buck_waves', 'How it works. Chopping wastes far less power than burning off the extra voltage as heat.'),
          ph('c-board-chip', 'Close render of the small black regulator chip and the parts around it', 'The regulator chip and the small parts that set how it behaves. Render.'),
          ph('c-board-schematic', 'KiCad schematic of the power supply, from the regulator chip to the output', 'The schematic in KiCad. Open it to see all of it.', 'board-schematic'),
          ph('c-board-layout', 'KiCad layout view with red copper, two terminals and the coil in the middle', 'The board layout in KiCad.', 'board-layout'),
-         fg('load_step', 'Simulated with worst-case part values: the output stays between 4.7 and 5.2 V when the load jumps.'),
+         fg('load_step', 'Simulated with a worst-case coil and output capacitors: the output stays between 4.7 and 5.2 V when the load jumps.'),
          ph('c-board-out', 'Close render of the output end: two capacitors, the coil and a green screw terminal', 'The output end: the coil, two capacitors and the 5 V terminal. Render.'),
          ph('c-board-top', 'The board seen straight from above', 'The board from above. Render.', '', True)],
   how=['Most electronics need a steady voltage that is different from their supply. A simple linear regulator doing this job would turn 14 watts into heat at 2 A.', 'This one switches instead. The chip turns the 12 V on and off about 570,000 times a second, and a coil and capacitors smooth the pulses into 5 V.'],
   did=['Worked out a first version by hand at 400 kHz and simulated it in LTspice.', 'Drew the schematic in KiCad, then did the first part placement and routed the power traces.', 'Changed the part values to suit the real chip, which runs at a fixed 570 kHz.', 'Finished the board files and ordered the boards and parts.'],
-  went=['For the first version I estimated 50 mV of output ripple by hand. The simulation gave 48.3 mV.', 'The numbers here come from calculation and simulation, not bench measurements.'],
-  nums=[('Coil', '12 µH'), ('Output capacitors', 'Two of 22 µF'), ('Output voltage', '4.95 V at 2 A, simulated'), ('Output ripple', '2.7 mV, simulated with the final parts'), ('Load jump, 0.5 to 2 A', 'Dips 0.19 V and is back within 1% in about 0.3 ms, simulated'), ('Start-up', 'About 4 ms, simulated'), ('Efficiency', 'About 92% at full load, calculated'), ('Board', 'Two copper layers, 1.6 mm thick, 46 ground vias')],
-  note='Values for the final version of the board.'),
+  went=['For the first version I estimated 50 mV of output ripple by hand. The simulation gave 48.3 mV.', 'The boards and parts are ordered, so it is not built yet. The numbers here come from calculation and simulation, not bench measurements.'],
+  nums=[('Coil', '12 µH'), ('Output capacitors', 'Two of 22 µF'), ('Output voltage', '4.95 V at 2 A, simulated'), ('Output ripple', '2.7 mV, simulated with the final parts'), ('Load jump, 0.5 to 2 A', 'Dips 0.19 V with typical parts and is back within 1% in about 0.3 ms, simulated'), ('Start-up', 'About 4 ms, simulated'), ('Efficiency', 'About 92% at full load, calculated'), ('Board', 'Two copper layers, 1.6 mm thick, 46 ground vias')],
+  note='Values for the final version of the board. Its simulations ran in ngspice; LTspice was for the first version.'),
 
  dict(slug='motor-protection-relay', title='Motor protection relay', when='December 2026',
   desc='Overload protection for a small motor on a Texas Instruments LaunchPad. Designed to ignore a normal start and catch a stuck motor. A project by Alex Vu.',
-  card='My next step after the team breaker. It shuts off an overloaded or stuck motor, but ignores the surge of a normal start.', tag='Solo project', mine='Direction and bench testing',
+  card='My next step after the team breaker. Designed to shut off an overloaded or stuck motor, but ignore the surge of a normal start.', tag='Solo project', mine='Direction and bench testing', result='Tripped within milliseconds of the math, on simulated current',
   lead='My own next step after the team circuit breaker. It watches a motor’s current and shuts the motor off when it is overloaded. The rules live in software, so settings change without rewiring, and it follows the kind of trip curve that real protection relays use.',
   keys=[('Project', 'Solo, December 2026'), ('My part', 'Direction and bench testing'), ('Runs on', 'Texas Instruments LaunchPad'), ('Firmware', 'ARM assembly, written with AI')],
   cards=[ph('c-relay-bench', 'A red Texas Instruments LaunchPad wired to a breadboard with resistors, a capacitor and an LED', ''), ph('c-relay-launchpad', '', ''), ph('c-relay-parts', '', '')],
@@ -151,7 +151,7 @@ PROJECTS = [
 
  dict(slug='op-amp-filter', title='Op-amp filter', when='Spring 2026',
   desc='A high-pass filter built around an LM741 chip, measured from 500 Hz to 500 kHz and compared with the math by Alex Vu.',
-  card='A bench study of how a real chip behaves compared with the math. I measured it at ten frequencies and found where it stops keeping up.', tag='Lab project', mine='Built it and measured it',
+  card='A bench study of how a real chip behaves compared with the math. I measured it at ten frequencies and found where it stops keeping up.', tag='Lab project', mine='Built it and measured it', result='Followed the math’s shape up to 20 kHz',
   lead='A filter built around an LM741 chip. It boosts fast signals and holds back slow ones. I measured it at ten frequencies to see how closely a real chip follows the math, and where it stops keeping up.',
   keys=[('When', 'Spring 2026'), ('Gain', 'About 6.7 times, calculated'), ('Corner', 'About 10.6 kHz'), ('Tested', '500 Hz to 500 kHz')],
   cards=[ph('c-opamp-bench', 'The op-amp filter on a breadboard, wired to a bench power supply', ''), ph('c-opamp-chip', '', ''), ph('c-opamp-supply', '', '')],
@@ -166,7 +166,7 @@ PROJECTS = [
 
  dict(slug='basketball-game', title='Basketball arcade game', when='Fall 2026, team project',
   desc='A tabletop basketball game built by a team of students on a Texas Instruments LaunchPad, with a sensor, a buzzer and a moving defender.',
-  card='A tabletop game my team built. A sensor counts baskets while a moving defender gets in the way.', tag='Team, my part', mine='Ideas, materials, wiring guide',
+  card='A tabletop game my team built. A sensor counts baskets while a moving defender gets in the way.', tag='Team, my part', mine='Ideas, materials, wiring guide', result='It works: counts baskets and keeps time',
   lead='A tabletop arcade game for our microprocessor systems class. A sensor counts your baskets while a motorized defender swings in front of the hoop.',
   keys=[('My part', 'Ideas, materials, wiring guide and building'), ('When', 'Fall 2026, team project'), ('Runs on', 'Texas Instruments LaunchPad'), ('Sensor', 'Infrared')],
   cards=[vi('card-game.mp4', 'c-v-game-640.webp', 640, 400, '', ''), ph('c-game-cabinet', '', ''), ph('c-game-inside', '', ''), ph('c-game-finished', '', '')],
@@ -181,7 +181,7 @@ PROJECTS = [
 
  dict(slug='traffic-light-controller', title='Traffic light controller', when='Spring 2026, solo',
   desc='Two sets of traffic lights run by basic logic chips on a breadboard, with no microcontroller. A project by Alex Vu.',
-  card='Runs two sets of traffic lights with basic logic chips and no microcontroller.', tag='Solo project', mine='Logic, wiring and testing',
+  card='Runs two sets of traffic lights with basic logic chips and no microcontroller.', tag='Solo project', mine='Logic, wiring and testing', result='All ten steps worked as designed',
   lead='Two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.',
   keys=[('When', 'Spring 2026, solo project'), ('Memory', '4 flip-flops'), ('Logic', '1 XOR gate and 7 AND gates'), ('Speed', 'About 1 step per second')],
   cards=[vi('card-lights.mp4', 'c-v-lights-640.webp', 640, 400, '', ''), ph('c-lights-close', '', ''), ph('c-lights-photo', '', '')],
@@ -238,8 +238,8 @@ def header(up, home):
 
 def contact(up=''):
     return f'''<section class="contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
-<div><h2 id="contact-h">Get in touch</h2><p>Email is the fastest way to reach me.</p></div>
-<div class="acts"><a class="btn" href="mailto:{MAIL}">{MAIL}</a><button type="button" class="btn line" data-copy="{MAIL}">Copy</button><a class="btn line" href="{up}{CV}">Resume</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div>
+<div><h2 id="contact-h">Get in touch</h2></div>
+<div class="acts"><a class="btn" href="mailto:{MAIL}" data-mail>{MAIL}</a><a class="btn line" href="{up}{CV}">Resume</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div>
 </div></section>
 <footer class="wrap foot"><span>© 2026 Alex Vu</span><a href="#top">Back to top</a></footer>
 </body>
@@ -275,7 +275,7 @@ def project(i):
 # ---------------------------------------------------------------- home
 def card(p):
     return f'''<li class="card"><div class="pic" data-cycle>{"".join(slide(s, i) for i, s in enumerate(p["cards"]))}</div>
-<div class="txt"><h3>{link(p["slug"], e(p["title"]))}</h3><p>{e(p["card"])}</p><p class="mine"><span>{e(p.get("tag", "My part"))}</span> {e(p["mine"])}</p></div></li>
+<div class="txt"><h3>{link(p["slug"], e(p["title"]))}</h3><p>{e(p["card"])}</p><div class="mine"><p><span>{e(p.get("tag", "My part"))}</span> {e(p["mine"])}</p><p><span>Result</span> {e(p["result"])}</p></div></div></li>
 '''
 
 
@@ -302,16 +302,16 @@ def home():
     out += header('', True)
     sk = [('Board design in KiCad, simulation in LTspice', [('power-supply-board', 'Power supply board')]), ('Overcurrent protection', [('circuit-breaker', 'Circuit breaker'), ('motor-protection-relay', 'Motor relay')]),
           ('Microcontroller wiring and testing', [('motor-protection-relay', 'Motor relay'), ('basketball-game', 'Basketball game')]), ('Op-amp circuits', [('circuit-breaker', 'Circuit breaker'), ('op-amp-filter', 'Op-amp filter')]),
-          ('Bench testing with an oscilloscope and multimeter', [('op-amp-filter', 'Op-amp filter'), ('circuit-breaker', 'Circuit breaker')]), ('Digital logic', [('traffic-light-controller', 'Traffic light controller')]),
+          ('Bench testing with a multimeter or oscilloscope', [('op-amp-filter', 'Op-amp filter'), ('circuit-breaker', 'Circuit breaker')]), ('Digital logic', [('traffic-light-controller', 'Traffic light controller')]),
           ('CAD', 'Fusion 360, Inventor, AutoCAD'), ('Programming', 'C, MATLAB, a little Python'), ('Also', 'Soldering, Excel')]
     skills = ''.join(f'<li><h3>{e(a)}</h3><p>{e(b) if isinstance(b, str) else " ".join(link(k, e(t)) for k, t in b)}</p></li>' for a, b in sk)
     out += f'''<main id="main">
 <section class="hero" id="top" aria-label="Introduction"><div class="wrap">
 <div class="hello"><h1>Alex Vu</h1>
 <p>I’m an electrical engineering student at the University of Houston, and power systems are what I’m into. I like building circuits that control and protect power, then testing them to see if the math holds up.</p>
-<div class="acts"><a class="btn" href="{CV}">Resume</a><a class="btn line" href="mailto:{MAIL}">Email</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div></div>
+<div class="acts"><a class="btn" href="{CV}">Resume</a><a class="btn line" href="mailto:{MAIL}" data-mail>Email</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div></div>
 <figure class="board"><div class="spin" data-spin="assets/spin/" data-n="{SPIN["spin"]}" data-m="0"><div class="turn">{img("board", "The power supply board Alex designed: a green circuit board with two green screw terminals, a large black coil and rows of tiny parts", "(min-width:900px) 680px, 100vw", "", "eager")}</div></div>
-<figcaption><span class="drag">Drag to turn it. </span>{link("power-supply-board", "My 12 V to 5 V power board")}</figcaption></figure>
+<figcaption><span class="drag">Drag to turn it, or tap a part. </span>{link("power-supply-board", "My 12 V to 5 V power board")}</figcaption></figure>
 <dl class="facts"><div><dt>GPA to Fall 2026</dt><dd>3.65</dd></div><div><dt>Dean’s List</dt><dd>Fall 2024–Spring 2026</dd></div><div><dt>Graduating</dt><dd>May 2028</dd></div></dl>
 </div></section>
 
@@ -325,7 +325,7 @@ def home():
 <h2 id="exp-h">Experience</h2>
 <ul class="rows">
 <li><img src="assets/img/logo-refined-sight.webp" width="150" height="150" alt="" loading="lazy"><div><h3>Optometric Technician</h3><p class="at">Refined Sight, Missouri City, TX<br>Dec 2024 to present</p></div><p>I run pre-exam eye tests for 8 or more patients a day, use and calibrate the diagnostic equipment, and flag anything unusual in the patient’s record before the doctor sees it.</p></li>
-<li><i aria-hidden="true">UH</i><div><h3>Peer Tutor</h3><p class="at">University of Houston classmates<br>Since freshman year</p></div><p>I tutor 3 to 5 students every year in calculus, physics, differential equations, circuits, digital logic, EM waves, and signals and systems. For the digital logic labs I gave students a wiring guide that, by my estimate, let them finish about 30 to 50% faster, and built instructional sites on logic gates and chip pin diagrams.</p></li>
+<li><i aria-hidden="true">UH</i><div><h3>Peer Tutor</h3><p class="at">University of Houston classmates<br>Since freshman year</p></div><p>I tutor 3 to 5 students every year in math, physics and circuits. For the digital logic labs I gave students a wiring guide that, by my estimate, let them finish about 30 to 50% faster, and built small sites that teach logic gates and chip pins.</p></li>
 <li><i aria-hidden="true">SPD</i><div><h3>Co-Founder and Technician</h3><p class="at">Sienna Pro Detail, Houston, TX<br>Sep 2020 to Mar 2022</p></div><p>I co-founded and ran a small car detailing business, with scheduling and inventory systems that supported 3 or more vehicles a week, and handled customers and daily operations.</p></li>
 </ul>
 <ul class="orgs">
@@ -342,7 +342,7 @@ def home():
 <section class="sec wrap about" id="about" aria-labelledby="about-h">
 {img("headshot", "Alex Vu in a black suit and tie", "13rem")}
 <div><h2 id="about-h">About me</h2>
-<p>Outside of engineering, I like the gym and rock climbing.</p>
+<p>Outside of engineering, I like the gym and bouldering.</p>
 <h3>My classes in Spring 2027</h3>
 <ul><li>Automatic Control Systems, with the lab</li><li>Circuits and Systems</li><li>Applied Electricity and Magnetism</li><li>Numerical Methods</li></ul></div>
 </section>
