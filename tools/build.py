@@ -279,6 +279,20 @@ def card(p):
 '''
 
 
+TRIP = [('fair', 'The career fair entrance', 'The entrance to the convention’s STEM and career fair, under a wide welcome banner', 1),
+        ('suits', 'Suited up and ready to go', 'Two students in dark suits and ties at a hotel breakfast counter', 0),
+        ('circle', 'Monument Circle at night', 'A tall white stone monument lit up at night, with city buildings around it', 0),
+        ('ti', 'My Texas Instruments invite', 'A printed card that says You’re invited to the Texas Instruments Hospitality Suite, Thursday, October 29', 0),
+        ('rockets', 'Rocket models on the show floor', 'A silver model rocket on a table beside a sign that says Starship', 0),
+        ('bold', 'The theme: STEM for the bold', 'A long convention hall with a dark blue wall that says STEM for the Bold', 0),
+        ('unicorn', 'The Halloween unicorn', 'A person in an inflatable white and pink unicorn costume, standing above the crowd', 0)]
+
+
+def trip():
+    li = ''.join(f'<li{" class=wide" if wide else ""}><a href="assets/img/shpe-{n}-full.webp" data-zoom="{e(cap)}">{img("shpe-" + n, alt, "(min-width:900px) 580px, 100vw" if wide else "(min-width:900px) 290px, 50vw")}</a><p>{e(cap)}</p></li>' for n, cap, alt, wide in TRIP)
+    return f'<details class="trip"><summary>Photos from the convention</summary><p>Indianapolis, October 28 to 31, 2026. I met a lot of people and had a lot of fun, with plenty of professional development in between. It ran through Halloween, which explains the unicorn.</p><ul>{li}</ul></details>'
+
+
 def home():
     person = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Alex Vu", "url": URL, "email": MAIL, "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Houston"}, "knowsAbout": ["Power systems", "Circuit protection", "Power electronics", "Digital logic"], "sameAs": [LI, GH]})
     ws = widths('board')
@@ -293,12 +307,12 @@ def home():
     skills = ''.join(f'<li><h3>{e(a)}</h3><p>{e(b) if isinstance(b, str) else " ".join(link(k, e(t)) for k, t in b)}</p></li>' for a, b in sk)
     out += f'''<main id="main">
 <section class="hero" id="top" aria-label="Introduction"><div class="wrap">
-<div class="hello"><h1>Alex Vu</h1>
-<p>I’m an electrical engineering student at the University of Houston, and power systems are what I’m into. I like building circuits that control and protect power, then testing them to see if the math holds up.</p>
+<div class="hello"><div class="who">{img("headshot", "Alex Vu in a black suit and tie", "6rem", "", "eager")}<h1>Alex Vu</h1></div>
+<p>I’m an electrical engineering student at the University of Houston, and power systems are what I’m into. I like building circuits that control and protect power, then testing them to see if the math holds up. Outside of engineering, I like the gym and rock climbing.</p>
 <div class="acts"><a class="btn" href="{CV}">Resume</a><a class="btn line" href="mailto:{MAIL}">Email</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div></div>
 <figure class="board"><div class="spin" data-spin="assets/spin/" data-n="{SPIN["spin"]}" data-m="0"><div class="turn">{img("board", "The power supply board Alex designed: a green circuit board with two green screw terminals, a large black coil and rows of tiny parts", "(min-width:900px) 680px, 100vw", "", "eager")}</div></div>
 <figcaption><span class="drag">Drag to turn it. </span>{link("power-supply-board", "My 12 V to 5 V power board")}</figcaption></figure>
-<dl class="facts"><div><dt>GPA to Spring 2026</dt><dd>3.75</dd></div><div><dt>Dean’s List</dt><dd>Fall 2024–Spring 2026</dd></div><div><dt>Graduating</dt><dd>May 2028</dd></div></dl>
+<dl class="facts"><div><dt>GPA to Fall 2026</dt><dd>3.65</dd></div><div><dt>Dean’s List</dt><dd>Fall 2024–Spring 2026</dd></div><div><dt>Graduating</dt><dd>May 2028</dd></div></dl>
 </div></section>
 
 <section class="sec wrap" id="projects" aria-labelledby="projects-h">
@@ -315,8 +329,8 @@ def home():
 <li><i aria-hidden="true">SPD</i><div><h3>Co-Founder and Technician</h3><p class="at">Sienna Pro Detail, Houston, TX<br>Sep 2020 to Mar 2022</p></div><p>I co-founded and ran a small business, with scheduling and inventory systems that supported 3 or more vehicles a week, and handled customers and daily operations.</p></li>
 </ul>
 <ul class="orgs">
-<li><img src="assets/img/logo-shpe-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>SHPE at the University of Houston</h3><p>Member of the Society of Hispanic Professional Engineers. I attended the 2026 SHPE National Convention in Indianapolis, and I help set up chapter events.</p></div></li>
-<li><img src="assets/img/logo-aiche-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>AIChE at the University of Houston</h3><p>Member of the American Institute of Chemical Engineers student chapter.</p></div></li>
+<li><img src="assets/img/logo-shpe-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>SHPE at the University of Houston</h3><p>Member of the Society of Hispanic Professional Engineers. I help set up chapter events, and I went to the 2026 SHPE National Convention in Indianapolis.</p></div>{trip()}</li>
+<li><img src="assets/img/logo-aiche-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>AIChE at the University of Houston</h3><p>Member of the American Institute of Chemical Engineers student chapter, and a regular at its events.</p></div></li>
 </ul>
 </section>
 

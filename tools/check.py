@@ -88,6 +88,10 @@ async def main():
                     r = await p.evaluate("""()=>{const f=document.querySelectorAll('.fr.on');if(f.length!==1)return 'frames '+f.length;const im=f[0].querySelector('.shot img');if(im&&!(im.complete&&im.naturalWidth))return 'picture';const v=f[0].querySelector('video');if(v&&v.error)return 'video';const r=f[0].querySelector('.box').getBoundingClientRect();return r.width>500&&r.height>300?'':'size '+r.width+' '+r.height}""")
                     if r: bad.append((i, r))
                 ok(f'{s}: all {n} pictures show', n >= 3 and not bad and not p.errs, bad + p.errs)
+        async with page() as p:
+            n = 0; await p.click('.trip summary'); await p.wait_for_timeout(700)
+            for a in await p.locator('.trip a').all(): await a.click(); await p.wait_for_timeout(350); n += await p.evaluate("(i=>!!i&&i.complete&&i.naturalWidth>400&&!!document.querySelector('.zoom p').textContent)(document.querySelector('.zoom[open] img'))"); await p.keyboard.press('Escape'); await p.wait_for_timeout(80)
+            ok('every convention photo opens larger with a caption', n == await p.locator('.trip a').count() > 0, n)
         async with page(path='projects/circuit-breaker.html') as p: await p.click('.fr.on .shot'); await p.wait_for_timeout(300); ok('a picture opens full screen', await p.evaluate("document.querySelector('.zoom[open] img').naturalWidth>1000")); await p.keyboard.press('Escape'); await p.wait_for_timeout(200); ok('and closes', not await p.query_selector('.zoom[open]'))
 
         # ---- the board

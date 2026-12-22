@@ -16,6 +16,7 @@ assets/spin/             the board, 40 frames turning (s00 to s39) and 18 coming
 tools/build.py           all the wording, and the script that writes the pages
 tools/figs.py            the drawings and charts
 tools/photo.py           gets a new photo ready
+tools/trip.py            crops the SHPE convention photos
 tools/check.py           tests
 tools/render/            how the board pictures were made
 ```

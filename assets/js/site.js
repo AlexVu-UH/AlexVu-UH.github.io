@@ -52,6 +52,7 @@
     setTimeout(() => { load(items[i]); show(i); on = !still && !paused; hold(); }, 250 + n * 750);
     return { set(v) { on = v; hold(); } };
   });
+  for (const a of $$('.trip a')) a.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); enlarge(a); } });
   const pause = $('[data-pause]');
   if (pause && cycles.length && !still) {
     pause.hidden = false;
