@@ -175,3 +175,8 @@ html.js[data-fx~="reveal"] .rv.in{opacity:1;transform:none}
 .pv select{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.3rem;margin-top:.2rem;width:100%}.pv label:has(select){display:grid}
 html[data-bg="glow"] .hero::before{top:-6rem;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
 .hero{margin-top:-4.2rem;padding-top:9rem}html[data-bg="glow"] .hero::before{top:0}
+.job.has-logo{display:grid;grid-template-columns:minmax(0,1fr) 11rem;column-gap:1.4rem;align-content:start}
+.job.has-logo>:not(.job-mark){grid-column:1}
+.job-mark{grid-column:2;grid-row:1/span 4;align-self:center;background:#060606;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.job-mark img{display:block;width:100%;height:auto}
+@media (max-width:640px){.job.has-logo{grid-template-columns:1fr}.job-mark{grid-column:1;grid-row:auto;width:11rem;margin-bottom:.9rem}}
