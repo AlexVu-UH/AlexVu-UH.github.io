@@ -99,7 +99,7 @@ async def main():
             await p.fill('.slide input', '100'); await p.wait_for_timeout(2200); ok('the slider takes it apart and names the layers', await p.evaluate("getComputedStyle(document.querySelector('.names')).opacity==='1'") and g != await p.evaluate(sig))
             await p.fill('.slide input', '0'); await p.wait_for_timeout(2200); ok('and puts it back together', a == await p.evaluate(sig))
         async with page() as p:
-            await p.wait_for_timeout(600); n = await p.evaluate("performance.getEntriesByType('resource').filter(e=>/spin\\//.test(e.name)).length"); ok('the home page waits to load the turning frames', n == 0, n)
+            await p.wait_for_timeout(3000); n = await p.evaluate("performance.getEntriesByType('resource').filter(e=>/spin\\//.test(e.name)).length"); ok('the home page fetches only every fourth view of the board until it is touched', 1 <= n <= 10, n)
 
         # ---- motor relay
         async with page(path='projects/motor-protection-relay.html') as p:

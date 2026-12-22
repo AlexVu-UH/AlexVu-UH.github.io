@@ -74,15 +74,19 @@
     const S = Array(N), O = Array(M + 1); let begun = false, a = 0, k = 0, ga = 0, gk = 0, v = 0, raf = 0, names;
     const get = (set, i, f) => set[i] ||= new Promise(r => { const p = new Image(); p.decoding = 'async'; p.onload = () => { (p.decode ? p.decode().catch(() => {}) : Promise.resolve()).then(() => { set[i] = p; r(p); if (!raf) draw(); }); }; p.onerror = () => { set[i] = null; r(null); }; p.src = `${dir}${f}${String(i).padStart(2, '0')}.webp`; });
     const begin = () => { if (begun) return; begun = true; (async () => { const seq = []; for (const st of [8, 4, 2, 1]) for (let i = 0; i < N; i += st) if (!seq.includes(i)) seq.push(i); for (let j = 0; j < seq.length; j += 6) { if (sig?.aborted) return; await Promise.all(seq.slice(j, j + 6).map(i => get(S, i, 's'))); } })(); if (M) (async () => { for (const st of [6, 3, 1]) for (let i = st; i <= M; i += st) { if (sig?.aborted) return; if (!O[i]) await get(O, i, 'o'); } })(); };
+    /* once the page is quiet, fetch every fourth view, so the very first drag already turns the board */
+    const early = () => { if (navigator.connection?.saveData || begun) return; (async () => { for (let i = 0; i < N; i += 4) { if (sig?.aborted || begun) return; await get(S, i, 's'); } })(); };
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(early, { timeout: 4000 }) : setTimeout(early, 1200)); if (document.readyState === 'complete') idle(); else addEventListener('load', () => setTimeout(idle, 600), { once: true });
     const ready = x => x instanceof Image;
     const near = (set, i, n, wrap) => { for (let d = 0; d <= n; d++) for (const j of [i - d, i + d]) { const q = wrap ? (j % n + n) % n : j; if (q >= 0 && ready(set[q])) return set[q]; } return null; };
     const draw = () => { const f = k > .5 / M && M ? near(O, Math.round(k * M), M, false) : near(S, ((-Math.round(a) % N) + N) % N, N, true); if (!f) return; cx.clearRect(0, 0, 1040, 650); cx.drawImage(f, 0, M ? Math.round(k * 20) : 0, 1040, 650); if (cv.hidden) { cv.hidden = false; im.style.visibility = 'hidden'; } names?.classList.toggle('on', k > .93); };
-    const loop = () => {
-      raf = 0; let go = false;
-      if (gk > 0 || k > .001) { const home = Math.round(a / N) * N; if (Math.abs(a - home) > .05 && gk > 0) { ga = home; a += (home - a) * (still ? 1 : .28); if (Math.abs(a - home) < .3) a = home; go = true; } else { k += (gk - k) * (still ? 1 : .22); if (Math.abs(gk - k) < .004) k = gk; else go = true; } }
-      else if (Math.abs(v) > .02) { ga += v; v *= .93; a = ga; go = true; }
-      else if (Math.abs(ga - a) > .02) { a += (ga - a) * (still ? 1 : .25); go = true; }
-      draw(); if (go) raf = requestAnimationFrame(loop);
+    let was = 0;   // the motion follows the clock, so it takes the same time on a slow phone and on a fast screen
+    const loop = now => {
+      raf = 0; let go = false; const n = was ? Math.min(30, Math.max(.2, (now - was) / 16.7)) : 1, part = x => still ? 1 : 1 - (1 - x) ** n; was = now;
+      if (gk > 0 || k > .001) { const home = Math.round(a / N) * N; if (Math.abs(a - home) > .05 && gk > 0) { ga = home; a += (home - a) * part(.28); if (Math.abs(a - home) < .3) a = home; go = true; } else { k += (gk - k) * part(.22); if (Math.abs(gk - k) < .004) k = gk; else go = true; } }
+      else if (Math.abs(v) > .02) { const q = Math.min(n, 6); ga += v * q; v *= .93 ** q; a = ga; go = true; }
+      else if (Math.abs(ga - a) > .02) { a += (ga - a) * part(.25); go = true; }
+      draw(); if (go) raf = requestAnimationFrame(loop); else was = 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
     const whole = () => { if (gk) { gk = 0; if (range) range.value = 0; } };
@@ -125,7 +129,7 @@
       cx.strokeStyle = '#0f1b2d'; cx.beginPath(); cx.moveTo(L, Y0); cx.lineTo(w - R, Y0); cx.stroke();
       cx.save(); cx.beginPath(); cx.rect(L, 0, w - L - R, h); cx.clip(); cx.strokeStyle = '#1d4ed8'; cx.lineWidth = 3.5; cx.lineJoin = 'round'; cx.beginPath(); tr.forEach(([t, v], i) => i ? cx.lineTo(x(t), y(v)) : cx.moveTo(x(t), y(v))); cx.stroke();
       if (note) { const nx = x(note.t); cx.strokeStyle = '#c62f24'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(nx, Y1 - 4); cx.lineTo(nx, Y0); cx.stroke(); } cx.restore();
-      if (note) { const s = `Off after ${note.s.toFixed(1)} s`, tw = cx.measureText(s).width; cx.fillStyle = '#c62f24'; cx.fillText(s, Math.max(L, Math.min(w - R - tw, x(note.t) - tw / 2)), 22 + (x(note.t) - tw / 2 < 130 ? 0 : 0)); }
+      if (note) { const s = `Off after ${note.s.toFixed(1)} s`, tw = cx.measureText(s).width; cx.fillStyle = '#c62f24'; const free = L + cx.measureText('Motor current').width + 14; cx.fillText(s, Math.min(w - R - tw, Math.max(free, x(note.t) - tw / 2)), 22); }
     };
     const tick = now => {
       raf = 0; const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now; T += dt; m = current(); const was = tr.at(-1); if (was && was[1] !== m && Math.abs(was[1] - m) > .55) tr.push([T, was[1]]); tr.push([T, m]); while (tr.length > 2 && tr[1][0] < T - W) tr.shift();

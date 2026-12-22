@@ -113,7 +113,7 @@ PROJECTS = [
 
  dict(slug='power-supply-board', title='12 V to 5 V power supply board', when='May to December 2026',
   desc='A switching power supply board designed to turn 12 volts into 5 volts. Turn it around and take it apart. A KiCad and LTspice project by Alex Vu.',
-  card='Designed to turn 12 volts into a steady 5 volts, like the charger you plug into a car. Turn it and take it apart.', mine='First design, schematic, simulation',
+  card='Designed to turn 12 volts into a steady 5 volts, like the charger you plug into a car. Turn it and take it apart.', tag='Personal project', mine='First design, schematic, simulation',
   lead='A small board designed to turn 12 volts into a steady 5 volts, like the charger you plug into a car. I worked out a first version by hand, checked it in simulation and drew the schematic in KiCad.',
   keys=[('When', 'May to December 2026'), ('Designed for', '12 V in, 5 V out at 2 A'), ('Main chip', 'TPS54331D, a switching regulator'), ('Board', '59.2 by 24.5 mm, two layers, 20 parts'), ('Tools', 'KiCad and LTspice')],
   cards=[ph('c-board', 'The power supply board: green circuit board, two green screw terminals, a large black coil and rows of tiny parts', '', clean=True), ph('c-board-chip', '', ''), ph('c-board-open', '', '', clean=True), ph('c-board-out', '', ''), ph('c-board-top', '', '', clean=True)],
@@ -150,9 +150,9 @@ PROJECTS = [
   note='The two bench tests ran at a slower test setting and were timed by the LaunchPad itself.'),
 
  dict(slug='op-amp-filter', title='Op-amp filter', when='Spring 2026',
-  desc='A high-pass filter built around an LM741 chip and tested from 500 Hz to 500 kHz by Alex Vu.',
-  card='Boosts high frequencies and holds back low ones. Tested at ten frequencies from 500 Hz to 500 kHz.', mine='Built it and tested it',
-  lead='A circuit built around an LM741 chip that boosts high frequencies and holds back low ones. I tested it at ten frequencies and recorded how strong and how delayed the output was.',
+  desc='A high-pass filter built around an LM741 chip, measured from 500 Hz to 500 kHz and compared with the math by Alex Vu.',
+  card='A bench study of how a real chip behaves compared with the math. I measured it at ten frequencies and found where it stops keeping up.', tag='Lab project', mine='Built it and measured it',
+  lead='A filter built around an LM741 chip. It boosts fast signals and holds back slow ones. I measured it at ten frequencies to see how closely a real chip follows the math, and where it stops keeping up.',
   keys=[('When', 'Spring 2026'), ('Gain', 'About 6.7 times, calculated'), ('Corner', 'About 10.6 kHz'), ('Tested', '500 Hz to 500 kHz')],
   cards=[ph('c-opamp-bench', 'The op-amp filter on a breadboard, wired to a bench power supply', ''), ph('c-opamp-chip', '', ''), ph('c-opamp-supply', '', '')],
   stage=[ph('c-opamp-bench', 'The op-amp filter on a breadboard, wired to a bench power supply', 'The circuit on the bench.', 'opamp-bench'),
@@ -160,7 +160,7 @@ PROJECTS = [
          ph('c-opamp-supply', 'A bench power supply with a color screen', 'The power supply that ran it.', 'opamp-bench')],
   how=['An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones.', 'The corner is where the output reaches about 70% of its full strength.'],
   did=['Built the circuit and measured the output at ten frequencies.', 'Recorded the strength and the delay of the output at each one and compared them with the calculated curve.'],
-  went=['Up to 20 kHz my readings follow the shape of the calculated curve, at about twice the level. Above that they fall away, most likely because the LM741 is a slow chip.'],
+  went=['The filter shape matches the math up to 20 kHz, though my readings sit at about twice the level.', 'Above that the output falls away, most likely because the LM741 is an older, slower chip. The math alone does not show that. Measuring does.'],
   nums=[('Parts', 'LM741, 10 nF capacitor, 1.5 kΩ and 10 kΩ resistors'), ('Gain', '10 kΩ ÷ 1.5 kΩ, about 6.7 times'), ('Corner', '1 ÷ (2π × 1.5 kΩ × 10 nF), about 10.6 kHz'), ('Strongest reading', '1.30 V RMS at 20 kHz'), ('Related lab', 'Low-pass, high-pass and notch filters on a breadboard')],
   note=''),
 
@@ -176,7 +176,7 @@ PROJECTS = [
          ph('c-game-cabinet', 'The cabinet: a snack box with a small hoop and backboard inside', 'The cabinet, built from a snack box.', 'game-cabinet'),
          ph('c-game-finished', 'The finished game, covered in printed photos', 'The finished game.', 'game-finished'), fg('game_blocks', 'What talks to what.')],
   how=['Press a button to start, then score as many baskets as you can before time runs out.', 'An infrared sensor detects each basket, a buzzer sounds on a score and at the end, and a small motor swings a defender paddle above the hoop to make it harder.'],
-  did=['Brainstormed the game idea and gathered the materials.', 'Made the wiring guide for the breadboard.', 'Helped build it with my team.'],
+  did=['Brainstormed the game idea and gathered the materials.', 'Made the wiring guide for the breadboard.', 'Helped build it with my team. My teammates checked and fixed the code.'],
   went=['The finished game works: it counts baskets, keeps time and moves the defender.', 'Our teaching assistant had a turn too.'], nums=[], note=''),
 
  dict(slug='traffic-light-controller', title='Traffic light controller', when='Spring 2026, solo',
@@ -294,7 +294,7 @@ def home():
     out += f'''<main id="main">
 <section class="hero" id="top" aria-label="Introduction"><div class="wrap">
 <div class="hello"><h1>Alex Vu</h1>
-<p>Electrical engineering student at the University of Houston, focused on power systems. I design circuits, simulate them and test them on the bench.</p>
+<p>I’m an electrical engineering student at the University of Houston, and power systems are what I’m into. I like building circuits that control and protect power, then testing them to see if the math holds up.</p>
 <div class="acts"><a class="btn" href="{CV}">Resume</a><a class="btn line" href="mailto:{MAIL}">Email</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div></div>
 <figure class="board"><div class="spin" data-spin="assets/spin/" data-n="{SPIN["spin"]}" data-m="0"><div class="turn">{img("board", "The power supply board Alex designed: a green circuit board with two green screw terminals, a large black coil and rows of tiny parts", "(min-width:900px) 680px, 100vw", "", "eager")}</div></div>
 <figcaption><span class="drag">Drag to turn it. </span>{link("power-supply-board", "My 12 V to 5 V power board")}</figcaption></figure>
