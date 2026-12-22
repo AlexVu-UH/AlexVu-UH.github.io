@@ -92,6 +92,10 @@ async def main():
             n = 0; await p.click('.trip summary'); await p.wait_for_timeout(700)
             for a in await p.locator('.trip a').all(): await a.click(); await p.wait_for_timeout(350); n += await p.evaluate("(i=>!!i&&i.complete&&i.naturalWidth>400&&!!i.alt)(document.querySelector('.zoom[open] img'))"); await p.keyboard.press('Escape'); await p.wait_for_timeout(80)
             ok('every convention photo opens larger, with a description for screen readers', n == await p.locator('.trip a').count() > 0, n)
+        async with page() as p:
+            out = []
+            for i in (0, 1): await p.locator('[data-mail]').nth(i).click(); await p.wait_for_timeout(300); out.append(await p.evaluate("i=>{const m=document.querySelectorAll('.mail')[i];return m?[m.innerText.includes('avu77329@gmail.com'),m.querySelectorAll('a').length,m.getBoundingClientRect().height>10]:null}", i))
+            ok('both email buttons show the address and three ways to write', out == [[True, 3, True]] * 2, out)
         async with page(path='projects/circuit-breaker.html') as p: await p.click('.fr.on .shot'); await p.wait_for_timeout(300); ok('a picture opens full screen', await p.evaluate("document.querySelector('.zoom[open] img').naturalWidth>1000")); await p.keyboard.press('Escape'); await p.wait_for_timeout(200); ok('and closes', not await p.query_selector('.zoom[open]'))
 
         # ---- the board

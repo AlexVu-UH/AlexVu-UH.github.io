@@ -1,6 +1,16 @@
-# Alex Vu, portfolio
+# Alex Vu
 
-Personal site for GitHub Pages. Plain HTML, CSS and JavaScript, with no framework. The finished pages are in this folder and can be edited by hand.
+I'm an electrical engineering student at the University of Houston, into power systems. This is the source of my portfolio.
+
+**See it live: [alexvu-uh.github.io](https://alexvu-uh.github.io/)**
+
+- [Electronic circuit breaker](https://alexvu-uh.github.io/projects/circuit-breaker.html): cuts the power when the current gets too high, with no moving parts. Team of 5.
+- [12 V to 5 V power supply board](https://alexvu-uh.github.io/projects/power-supply-board.html): turn it, zoom in, take it apart, or tap a part to see what it does.
+- [Motor protection relay](https://alexvu-uh.github.io/projects/motor-protection-relay.html): designed to shut off an overloaded motor but ignore a normal start.
+
+## How the site is made
+
+Plain HTML, CSS and JavaScript, with no framework. The finished pages are in this folder and can be edited by hand. The rest of this page is for whoever edits it next.
 
 ## What is where
 
@@ -12,7 +22,7 @@ assets/css/site.css      all styles
 assets/js/site.js        cycling cards, project panel, picture viewer, board, motor relay demo
 assets/fonts/            Space Grotesk (OFL license)
 assets/img, assets/video photos, renders and clips
-assets/spin/             the board, 40 frames turning (s00 to s39) and 18 coming apart (o01 to o18)
+assets/spin/             the board, 40 frames turning (s00 to s39), 18 coming apart (o01 to o18), and sharp ones for the zoom (z*)
 tools/build.py           all the wording, and the script that writes the pages
 tools/figs.py            the drawings and charts
 tools/photo.py           gets a new photo ready
@@ -60,4 +70,4 @@ The board is rendered in Blender Cycles from the revision 6.1 manufacturing file
 
 ## Publish
 
-GitHub Pages serves the `main` branch. This design is on `redesign-v5` until it is merged.
+GitHub Pages serves the `main` branch.

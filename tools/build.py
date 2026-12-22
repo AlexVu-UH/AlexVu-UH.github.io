@@ -238,8 +238,8 @@ def header(up, home):
 
 def contact(up=''):
     return f'''<section class="contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
-<div><h2 id="contact-h">Get in touch</h2><p>Email is the fastest way to reach me.</p></div>
-<div class="acts"><a class="btn" href="mailto:{MAIL}">{MAIL}</a><button type="button" class="btn line" data-copy="{MAIL}">Copy</button><a class="btn line" href="{up}{CV}">Resume</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div>
+<div><h2 id="contact-h">Get in touch</h2></div>
+<div class="acts"><a class="btn" href="mailto:{MAIL}" data-mail>{MAIL}</a><a class="btn line" href="{up}{CV}">Resume</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div>
 </div></section>
 <footer class="wrap foot"><span>© 2026 Alex Vu</span><a href="#top">Back to top</a></footer>
 </body>
@@ -309,7 +309,7 @@ def home():
 <section class="hero" id="top" aria-label="Introduction"><div class="wrap">
 <div class="hello"><h1>Alex Vu</h1>
 <p>I’m an electrical engineering student at the University of Houston, and power systems are what I’m into. I like building circuits that control and protect power, then testing them to see if the math holds up.</p>
-<div class="acts"><a class="btn" href="{CV}">Resume</a><a class="btn line" href="mailto:{MAIL}">Email</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div></div>
+<div class="acts"><a class="btn" href="{CV}">Resume</a><a class="btn line" href="mailto:{MAIL}" data-mail>Email</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div></div>
 <figure class="board"><div class="spin" data-spin="assets/spin/" data-n="{SPIN["spin"]}" data-m="0"><div class="turn">{img("board", "The power supply board Alex designed: a green circuit board with two green screw terminals, a large black coil and rows of tiny parts", "(min-width:900px) 680px, 100vw", "", "eager")}</div></div>
 <figcaption><span class="drag">Drag to turn it, or tap a part. </span>{link("power-supply-board", "My 12 V to 5 V power board")}</figcaption></figure>
 <dl class="facts"><div><dt>GPA to Fall 2026</dt><dd>3.65</dd></div><div><dt>Dean’s List</dt><dd>Fall 2024–Spring 2026</dd></div><div><dt>Graduating</dt><dd>May 2028</dd></div></dl>
@@ -342,7 +342,7 @@ def home():
 <section class="sec wrap about" id="about" aria-labelledby="about-h">
 {img("headshot", "Alex Vu in a black suit and tie", "13rem")}
 <div><h2 id="about-h">About me</h2>
-<p>Outside of engineering, I like the gym and rock climbing.</p>
+<p>Outside of engineering, I like the gym and bouldering.</p>
 <h3>My classes in Spring 2027</h3>
 <ul><li>Automatic Control Systems, with the lab</li><li>Circuits and Systems</li><li>Applied Electricity and Magnetism</li><li>Numerical Methods</li></ul></div>
 </section>

@@ -7,7 +7,7 @@
   const button = (html, label, props = {}) => Object.assign(document.createElement('button'), { type: 'button', innerHTML: html, ...props }, label ? { ariaLabel: label } : {});
   const plain = e => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
-  /* ------------------------------------------------ header, copy button */
+  /* ------------------------------------------------ header, email button */
   const top = $('.top'), links = $$('.top nav a').filter(a => a.getAttribute('href').startsWith('#')), secs = links.map(a => $(a.getAttribute('href')));
   let queued = false;
   const mark = () => {
@@ -17,10 +17,12 @@
     links.forEach((a, i) => i === cur && scrollY > 8 ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true }); mark();
-  for (const b of $$('[data-copy]')) { const was = b.textContent; let t = 0; b.addEventListener('click', async () => {
-    let ok = true; try { await navigator.clipboard.writeText(b.dataset.copy); } catch { ok = false; }
-    b.textContent = ok ? 'Copied' : 'Could not copy'; clearTimeout(t); t = setTimeout(() => { b.textContent = was; }, 2200);
-  }); }
+  /* a mailto link does nothing on a computer with no mail app set up, so copy the address, show it, and offer other ways to write */
+  for (const b of $$('[data-mail]')) b.addEventListener('click', async e => {
+    if (!plain(e)) return; e.preventDefault(); const row = b.parentNode, to = b.getAttribute('href').slice(7); let ok = true; try { await navigator.clipboard.writeText(to); } catch { ok = false; }
+    let p = row.nextElementSibling; if (!p?.matches('.mail')) { p = document.createElement('p'); p.className = 'mail'; p.setAttribute('role', 'status'); row.after(p); await new Promise(r => setTimeout(r, 30)); }
+    p.innerHTML = `<span><b>${to}</b>${ok ? ' copied.' : ''}</span> <span>Write in <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${to}" target="_blank" rel="noopener">Gmail</a> <a href="https://outlook.office.com/mail/deeplink/compose?to=${to}" target="_blank" rel="noopener">Outlook</a> <a href="mailto:${to}">Mail app</a></span>`;
+  });
 
   /* ------------------------------------------------ project cards that cycle through their pictures */
   let paused = still;
