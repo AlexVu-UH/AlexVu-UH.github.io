@@ -1,7 +1,7 @@
 """Blender scene of the rev 6.1 power board. Units: 1 = 1 mm."""
 import bpy, json, math, os, sys, csv, numpy as np
 from mathutils import Vector, Matrix
-R='/home/claude/v5/'; b=json.load(open('/home/claude/v4-repo/assets/js/board.json'))
+R='/home/claude/v5/'; b=json.load(open('/home/claude/v4-repo/tools/render/board.json'))
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; col=sc.collection
 def lin(c): return tuple(((v/255)/12.92 if v/255<=.04045 else ((v/255+.055)/1.055)**2.4) for v in c)+(1,)
 def mat(n,rgb,rough=.5,metal=0,coat=0,bump=0,scale=8,spec=.5,sss=0,coatr=.08,var=0):

@@ -102,6 +102,7 @@ PROJECTS = [
          ph('c-board-schematic', 'KiCad schematic of the power supply, from the regulator chip to the output', 'The schematic in KiCad. Open it to see all of it.', 'board-schematic'),
          ph('c-board-layout', 'KiCad layout view with red copper, two terminals and the coil in the middle', 'The board layout in KiCad.', 'board-layout'),
          fg('load_step', 'Simulated with worst-case part values: the output stays between 4.7 and 5.2 V when the load jumps.'),
+         ph('c-board-out', 'Close render of the output end: two capacitors, the coil and a green screw terminal', 'The output end: the coil, two capacitors and the 5 V terminal. Render.'),
          ph('c-board-top', 'The board seen straight from above', 'The board from above. Render.', '', True)],
   how=['Most electronics need a steady voltage that is different from their supply. A simple linear regulator doing this job would turn 14 watts into heat at 2 A.', 'This one switches instead. The chip turns the 12 V on and off about 570,000 times a second, and a coil and capacitors smooth the pulses into 5 V.'],
   did=['Worked out a first version by hand at 400 kHz and simulated it in LTspice.', 'Drew the schematic in KiCad, then did the first part placement and routed the power traces.', 'Changed the part values to suit the real chip, which runs at a fixed 570 kHz.', 'Finished the board files and ordered the boards and parts.'],

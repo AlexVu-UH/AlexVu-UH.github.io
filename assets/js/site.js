@@ -75,7 +75,7 @@
     const begin = () => { if (begun) return; begun = true; (async () => { const seq = []; for (const st of [8, 4, 2, 1]) for (let i = 0; i < N; i += st) if (!seq.includes(i)) seq.push(i); for (let j = 0; j < seq.length; j += 6) { if (sig?.aborted) return; await Promise.all(seq.slice(j, j + 6).map(i => get(S, i, 's'))); } })(); if (M) (async () => { for (const st of [6, 3, 1]) for (let i = st; i <= M; i += st) { if (sig?.aborted) return; if (!O[i]) await get(O, i, 'o'); } })(); };
     const ready = x => x instanceof Image;
     const near = (set, i, n, wrap) => { for (let d = 0; d <= n; d++) for (const j of [i - d, i + d]) { const q = wrap ? (j % n + n) % n : j; if (q >= 0 && ready(set[q])) return set[q]; } return null; };
-    const draw = () => { const f = k > .5 / M && M ? near(O, Math.round(k * M), M, false) : near(S, ((Math.round(a) % N) + N) % N, N, true); if (!f) return; cx.clearRect(0, 0, 1040, 650); cx.drawImage(f, 0, M ? Math.round(k * 20) : 0, 1040, 650); if (cv.hidden) { cv.hidden = false; im.style.visibility = 'hidden'; } names?.classList.toggle('on', k > .93); };
+    const draw = () => { const f = k > .5 / M && M ? near(O, Math.round(k * M), M, false) : near(S, ((-Math.round(a) % N) + N) % N, N, true); if (!f) return; cx.clearRect(0, 0, 1040, 650); cx.drawImage(f, 0, M ? Math.round(k * 20) : 0, 1040, 650); if (cv.hidden) { cv.hidden = false; im.style.visibility = 'hidden'; } names?.classList.toggle('on', k > .93); };
     const loop = () => {
       raf = 0; let go = false;
       if (gk > 0 || k > .001) { const home = Math.round(a / N) * N; if (Math.abs(a - home) > .05 && gk > 0) { ga = home; a += (home - a) * (still ? 1 : .28); if (Math.abs(a - home) < .3) a = home; go = true; } else { k += (gk - k) * (still ? 1 : .22); if (Math.abs(gk - k) < .004) k = gk; else go = true; } }
@@ -147,7 +147,7 @@
       const b = button('', $('figcaption', f).textContent.split('. ')[0].replace(/\.$/, '')), v = $('video', f), g = $('.shot img, .turn img', f), s = $('.box>svg, .rig>svg', f);
       if (v) { b.append(Object.assign(new Image(), { src: v.poster, alt: '' })); b.insertAdjacentHTML('beforeend', '<svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>'); }
       else if (g) b.append(Object.assign(new Image(), { src: g.src, alt: '' }));
-      else if (s) { const c = s.cloneNode(true); c.removeAttribute('role'); c.removeAttribute('aria-label'); c.setAttribute('aria-hidden', 'true'); b.append(c); }
+      else if (s) b.append(Object.assign(new Image(), { src: 'data:image/svg+xml,' + encodeURIComponent(new XMLSerializer().serializeToString(s).replace('<svg', '<svg font-family="sans-serif"')), alt: '' }));
       b.addEventListener('click', () => show(i)); strip.append(b);
     });
     el.append(strip); el.dataset.ready = ''; $$('[data-spin]', el).forEach(s => spin(s, sig)); $$('[data-rig]', el).forEach(r => rig(r, sig));

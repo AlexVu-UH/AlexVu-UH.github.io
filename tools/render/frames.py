@@ -22,4 +22,5 @@ def flat(src,name,scale=1,dy=0):
     imgs.save(bg.convert('RGB'),name,[1400,800,480],80)
 flat(F+'hero.png','c-board',1.0); flat(F+'open18.png' if os.path.exists(F+'open18.png') else F+'hero.png','c-board-open',1.0,20)
 flat(F+('macro-chip.png' if os.path.exists(F+'macro-chip.png') else 'hero.png'),'c-board-chip'); flat(F+('top.png' if os.path.exists(F+'top.png') else 'hero.png'),'c-board-top',.94)
+if os.path.exists(F+'macro-out.png'): flat(F+'macro-out.png','c-board-out')
 print({f:os.path.getsize(R+'img/'+f)//1024 for f in os.listdir(R+'img') if 'board' in f})

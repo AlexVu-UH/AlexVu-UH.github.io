@@ -1,6 +1,6 @@
 """Texture maps for the solder mask, drawn from the manufacturing data (board.json, units 0.01 mm)."""
 import json, numpy as np, cv2
-b=json.load(open('/home/claude/v4-repo/assets/js/board.json')); S=72; W,H=int(59.2*S),int(24.5*S)
+b=json.load(open('/home/claude/v4-repo/tools/render/board.json')); S=72; W,H=int(59.2*S),int(24.5*S)
 def pts(r): a=np.array(r,float).reshape(-1,2)/100; return np.stack([(a[:,0]+29.6)*S,(12.25-a[:,1])*S],1)
 def draw(polys,img=None):
     img=np.zeros((H,W),np.uint8) if img is None else img; sh=4

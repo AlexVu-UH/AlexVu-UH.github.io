@@ -3,7 +3,7 @@ D='/home/claude/v5/fr/'; W,H=1120,700
 def go(f,*a):
     if not os.path.exists(D+f): shot(D+f,*a)
 def dof(on,fs=2.2,obj=None):
-    cam.dof.use_dof=on
+    cam.dof.use_dof=bool(on)
     if on: cam.dof.aperture_fstop=fs; cam.dof.focus_distance=on
 apart(0); look(-28,34,207,(0,0,3)); go('hero.png',1920,1200,72)
 look(-28,34,207,(0,0,3)); go('spin00.png',W,H,28)
