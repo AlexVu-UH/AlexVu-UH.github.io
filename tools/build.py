@@ -42,6 +42,7 @@ def vi(f, poster, w, h, label, cap, sound=False): return dict(k='vid', f=f, post
 def fg(key, cap): return dict(k='fig', key=key, cap=cap)
 def spin(cap): return dict(k='spin', cap=cap)
 def rig(cap): return dict(k='rig', cap=cap)
+def live(key, fallback, cap): return dict(k='live', key=key, fallback=fallback, cap=cap)
 
 
 def frame(s, i, up):
@@ -58,6 +59,8 @@ def frame(s, i, up):
         body = (f'<div class="spin" data-spin="{up}assets/spin/" data-n="{SPIN["spin"]}" data-m="{SPIN["open"]}">'
                 f'<div class="turn">{img("board", "The power supply board: green circuit board, two green screw terminals, a large black coil and rows of tiny parts", "(min-width:1000px) 640px, 100vw", up, "eager" if i == 0 else "lazy")}</div>'
                 f'<div class="slide"><button type="button" data-t="-1" aria-label="Turn left">{LEFT}</button><button type="button" data-t="1" aria-label="Turn right">{RIGHT}</button><label><span>Whole</span><input type="range" min="0" max="100" value="0" aria-label="Take the board apart"><span>Apart</span></label></div></div>')
+    elif k == 'live':
+        body = f'<div class="live" data-live="{s["key"]}">{figs.ALL[s["fallback"]]()}</div>'
     else:
         body = f'<div class="rig" data-rig>{figs.relay_trace()}</div>'
     return f'<li class="fr k-{k}{" on" if i == 0 else ""}"><figure><div class="box">{body}</div><figcaption>{e(s["cap"])}</figcaption></figure></li>'
@@ -67,8 +70,8 @@ def slide(s, i):
     k = s['k']; on = ' class="on"' if i == 0 else ''; sz = '(min-width:1000px) 390px, (min-width:640px) 48vw, 100vw'
     if k == 'img': return img(s['name'], s['alt'] if i == 0 else '', sz, '', 'lazy' if i == 0 else 'data', (' class="' + ' '.join(filter(None, ['on' if i == 0 else '', 'clean' if s['clean'] else ''])) + '"') if i == 0 or s['clean'] else '')
     if k == 'vid': return f'<video{on} data-src="assets/video/{s["f"]}" poster="assets/img/{s["poster"]}" width="640" height="400" muted loop playsinline preload="none" data-hold="9" aria-hidden="true"></video>'
-    f = figs.relay_trace(True) if s['key'] == 'relay_trace' else figs.ALL[s['key']]()
-    return f'<div class="draw{" on" if i == 0 else ""}"' + (' data-hold="8"' if s['key'] == 'relay_trace' else '') + ('' if i == 0 else ' aria-hidden="true"') + f'>{f}</div>'
+    f = figs.ALL[s['key']]()
+    return f'<div class="draw{" on" if i == 0 else ""}"' + ('' if i == 0 else ' aria-hidden="true"') + f'>{f}</div>'
 
 
 # ---------------------------------------------------------------- the six projects
@@ -80,6 +83,7 @@ PROJECTS = [
   keys=[('My part', 'Circuit schematic and test readings'), ('Team', '5 people, Fall 2026'), ('Supply', '12 V DC'), ('Chips', 'LM324 and LM339'), ('Trips at', '50 to 150 mA, adjustable')],
   cards=[ph('c-breaker-main', 'The main breadboard, with chips, resistors and many colored jumper wires', ''), ph('c-breaker-lights', '', ''), ph('c-breaker-both', '', '')],
   stage=[ph('c-breaker-main', 'The main breadboard, with chips, resistors and many colored jumper wires', 'The main circuit, built on a breadboard.', 'breaker-main'),
+         live('breaker', 'breaker_curve', 'Drag the current up. A small overload runs for a moment, a big one is cut right away. Calculated from our schematic with the setting at 100 mA, and shown three times slower.'),
          fg('breaker_loop', 'How it decides. The same current signal goes to a fast path and a slow path.'),
          fg('breaker_curve', 'When it shuts off, calculated from our schematic. Real trip times were not measured.'),
          ph('c-breaker-lights', 'Close view of a breadboard with a green LED, a red LED and a transistor', 'The indicator board. Green and red LEDs show whether the breaker has tripped.', 'breaker-lights'),
@@ -115,10 +119,13 @@ PROJECTS = [
   card='Shuts a motor off when it is overloaded or stuck, but ignores the surge of a normal start. Try jamming one.', mine='Direction and bench testing',
   lead='A small controller that watches a motor’s current and shuts the motor off when it is overloaded. By design, a small overload trips in a second or two, and a jam in about half a second.',
   keys=[('My part', 'Direction and bench testing'), ('When', 'December 2026'), ('Runs on', 'Texas Instruments LaunchPad'), ('Firmware', 'ARM assembly, written with AI')],
-  cards=[fg('relay_trace', '')],
-  stage=[rig('Start the motor, then overload it or jam it. This runs the relay’s own trip curve in real time. It is a simulation, not measured data.'),
+  cards=[ph('c-relay-bench', 'A red Texas Instruments LaunchPad wired to a breadboard with resistors, a capacitor and an LED', ''), ph('c-relay-launchpad', '', ''), ph('c-relay-parts', '', '')],
+  stage=[ph('c-relay-bench', 'A red Texas Instruments LaunchPad wired to a breadboard with resistors, a capacitor and an LED', 'My bench setup: the LaunchPad wired to a breadboard. Resistors stand in for the motor’s current signal.', 'relay-bench'),
+         rig('Start the motor, then overload it or jam it. This runs the relay’s own trip curve in real time. It is a simulation, not measured data.'),
          fg('relay_loop', 'The full circuit. So far the LaunchPad part has been tested, with simulated current signals.'),
-         fg('relay_curve', 'The rule it follows, a standard curve used in real protection relays. Calculated.')],
+         fg('relay_curve', 'The rule it follows, a standard curve used in real protection relays. Calculated.'),
+         ph('c-relay-launchpad', 'Close view of the red LaunchPad board with jumper wires and a USB cable', 'The LaunchPad that runs the relay.'),
+         ph('c-relay-parts', 'Close view of the breadboard with resistors, a capacitor and a red LED', 'The small parts on the breadboard: resistors, a capacitor and an LED.')],
   how=['A motor draws a high current for a moment every time it starts, and that is normal. The same current for longer means the motor is stuck.', 'So the relay times the overload. A short surge passes and a lasting one trips it. The higher the current, the sooner it trips.'],
   did=['Directed an AI assistant that wrote the firmware.', 'Ran it on the board with simulated current signals and checked the results.'],
   went=['It passed my bench tests: it timed the overloads, tripped and stayed off.', 'It has not run on a real motor yet.'],
@@ -132,7 +139,7 @@ PROJECTS = [
   keys=[('When', 'Spring 2026'), ('Gain', 'About 6.7 times, calculated'), ('Corner', 'About 10.6 kHz'), ('Tested', '500 Hz to 500 kHz')],
   cards=[ph('c-opamp-bench', 'The op-amp filter on a breadboard, wired to a bench power supply', ''), ph('c-opamp-chip', '', ''), ph('c-opamp-supply', '', '')],
   stage=[ph('c-opamp-bench', 'The op-amp filter on a breadboard, wired to a bench power supply', 'The circuit on the bench.', 'opamp-bench'),
-         fg('opamp_chart', 'Line: the calculated response. Dots: my ten readings.'), fg('opamp_circuit', 'The circuit: one chip, one capacitor and two resistors.'),
+         live('opamp', 'opamp_chart', 'Drag the frequency. Slow signals barely get through and fast ones come out much bigger. Lines are calculated, dots are my ten readings.'), fg('opamp_circuit', 'The circuit: one chip, one capacitor and two resistors.'),
          ph('c-opamp-supply', 'A bench power supply with a color screen', 'The power supply that ran it.', 'opamp-bench')],
   how=['An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones.', 'The corner is where the output reaches about 70% of its full strength.'],
   did=['Built the circuit and measured the output at ten frequencies.', 'Recorded the strength and the delay of the output at each one and compared them with the calculated curve.'],
@@ -162,6 +169,7 @@ PROJECTS = [
   keys=[('When', 'Spring 2026, solo project'), ('Memory', '4 flip-flops'), ('Logic', '1 XOR gate and 7 AND gates'), ('Speed', 'About 1 step per second')],
   cards=[vi('card-lights.mp4', 'c-v-lights-640.webp', 640, 400, '', ''), ph('c-lights-close', '', ''), ph('c-lights-photo', '', '')],
   stage=[vi('traffic-light.mp4', 'lights-poster.webp', 720, 1014, 'The breadboard stepping through its light cycle', 'The finished build running at about one step a second. No sound.'),
+         live('lights', 'light_cycle', 'The same ten steps as the breadboard, drawn as a crossing. Drag to any step or let it run.'),
          fg('light_cycle', 'The full cycle, and the loop of chips that runs it.'),
          ph('c-lights-photo', 'The breadboard with its jumper wires and a column of green, yellow and red LEDs', 'The breadboard, with the lights on the right.', 'lights-photo')],
   how=['Four flip-flops remember where the lights are in the cycle. A few gates work out the next step and which lights to turn on.', 'If the circuit ever powers up in one of the unused combinations, it returns to the normal cycle by itself within one clock tick.'],

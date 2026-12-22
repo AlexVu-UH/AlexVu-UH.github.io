@@ -56,13 +56,13 @@ def breaker_curve():
 
 
 # ---------------------------------------------------------------- motor relay
-def relay_trace(live=False):
+def relay_trace():
     """Motor current over four seconds: a start surge that is ignored, then a jam that trips."""
     s = 142; X = lambda t: 40 + s * t; Y = lambda m: 326 - 74 * m
     path = f'M{X(0):.0f} {Y(0):.0f}H{X(.28):.0f}V{Y(3):.0f}H{X(.64):.0f}L{X(.97):.0f} {Y(.8):.0f}H{X(2.75):.0f}V{Y(3.6):.0f}H{X(3.29):.0f}V{Y(0):.0f}H{X(4.05):.0f}'
     b = f'<rect x="{X(.28):.0f}" y="44" width="{X(.9) - X(.28):.0f}" height="282" fill="#e8f3ec"/><rect x="{X(2.75):.0f}" y="44" width="{X(3.29) - X(2.75):.0f}" height="282" fill="#fbe9e7"/>'
     b += f'<line x1="40" x2="{X(4.05):.0f}" y1="{Y(1):.0f}" y2="{Y(1):.0f}" stroke="{SOFT}" stroke-width="2" stroke-dasharray="6 6"/><line x1="40" x2="{X(4.05):.0f}" y1="{Y(0):.0f}" y2="{Y(0):.0f}" stroke="{INK}" stroke-width="2"/>'
-    b += f'<path class="{"tr go" if live else "tr"}" pathLength="1" d="{path}" fill="none" stroke="{BLUE}" stroke-width="5" stroke-linejoin="round"/>'
+    b += f'<path d="{path}" fill="none" stroke="{BLUE}" stroke-width="5" stroke-linejoin="round"/>'
     b += T(X(1.72), Y(1) - 12, 'Limit', 18, 500, SOFT, 'middle') + T(X(.98), 74, 'Start surge:', 20, 700, GRN) + T(X(.98), 98, 'normal, ignored', 19, 400, GRN)
     b += T(X(3.38), 74, 'Jam:', 20, 700, RED) + T(X(3.38), 98, 'off in', 19, 400, RED) + T(X(3.38), 121, 'half a', 19, 400, RED) + T(X(3.38), 144, 'second', 19, 400, RED)
     b += T(40, 30, 'Motor current', 18, 500) + T(X(4.05), 356, '4 seconds', 17, 400, SOFT, 'end') + T(X(1.85), Y(.8) + 28, 'Running', 19, 500, INK, 'middle')

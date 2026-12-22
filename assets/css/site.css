@@ -59,9 +59,6 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .card:has(h3 a:focus-visible){outline:3px solid var(--blue);outline-offset:3px}.txt h3 a:focus-visible{outline:0}
 @media (hover:hover){.card:hover{border-color:var(--ink);box-shadow:0 14px 34px -18px rgba(15,27,45,.45)}.card:hover h3 a{color:var(--blue)}.card:hover .flip{opacity:1}.flip:hover{background:var(--ink);color:#fff}}
 
-/* the live drawing on the relay card */
-.on .tr.go{stroke-dasharray:1;animation:trace 7s linear infinite}@keyframes trace{0%{stroke-dashoffset:1}72%,100%{stroke-dashoffset:0}}.still .tr.go,.wait .tr.go{animation-play-state:paused}
-
 /* project view */
 .view{width:min(100vw - 2rem,77rem);max-width:none;height:min(100dvh - 2rem,60rem);max-height:none;padding:0;border:0;background:var(--card);color:inherit;overflow:hidden;box-shadow:0 40px 120px -20px rgba(8,16,32,.6)}
 .view[open]{display:flex;flex-direction:column}.view::backdrop{background:rgba(14,24,42,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
@@ -85,7 +82,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .stage figcaption{margin-top:.6rem;color:var(--soft);font-size:1rem;line-height:1.4;min-height:2.8em}
 .thumbs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}.thumbs button{position:relative;width:5.6rem;aspect-ratio:16/10;padding:0;border:1px solid var(--line);background:#fafbfd;overflow:hidden}
 .thumbs img,.thumbs svg{width:100%;height:100%;object-fit:cover;pointer-events:none}.thumbs button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:-1px}.thumbs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.thumbs .pl{position:absolute;inset:0;margin:auto;width:1.6rem;height:1.6rem;background:rgba(15,27,45,.85);color:#fff;padding:.4rem}
+.thumbs .try{position:absolute;inset:auto 0 0;background:var(--ink);color:#fff;font-size:.8rem;font-weight:500;line-height:1.45;text-align:center}.thumbs .pl{position:absolute;inset:0;margin:auto;width:1.6rem;height:1.6rem;background:rgba(15,27,45,.85);color:#fff;padding:.4rem}
 @media (hover:hover){.thumbs button:hover{border-color:var(--ink)}}
 
 /* the board: drag to turn, slide to take apart */
@@ -109,6 +106,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.4rem;hei
 .bar{display:grid;grid-template-columns:auto 1fr 3.2rem;gap:.7rem;align-items:center;padding:.45rem .9rem;border-top:1px solid var(--line);font-weight:500}.bar b{height:.8rem;background:var(--tint)}.bar b i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 0;background:#e09a26}[data-s=trip] .bar b i{background:var(--red)}.bar output{text-align:right;font-variant-numeric:tabular-nums}
 .tries{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.6rem;border-top:1px solid var(--line)}.tries button{min-height:2.9rem;border:1.5px solid var(--ink);background:#fff;font-weight:500;padding:.3rem}.tries button[data-a=start]{background:var(--ink);color:#fff}.tries button:disabled{opacity:.4;cursor:default}
 @media (hover:hover){.tries button:not(:disabled):hover{background:var(--blue);border-color:var(--blue);color:#fff}}
+
+/* drawings you can drag: breaker, op-amp filter, traffic light */
+.live{height:100%;display:flex;flex-direction:column;background:#fff}.live>svg{width:100%;height:100%;padding:2.5%}.live canvas{flex:1;min-height:0;height:0;width:100%;background:#fafbfd}
+.live .say{min-height:0;padding:.5rem .9rem;border-top:1px solid var(--line);font-size:1.02rem}.ctl{display:flex;align-items:center;gap:.6rem;padding:.35rem .5rem .35rem .9rem;border-top:1px solid var(--line)}
+.ctl label{display:flex;align-items:center;gap:.8rem;flex:1;min-width:0;font-weight:500}.ctl output{width:5.2rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ctl button{min-height:2.6rem;min-width:5rem;padding:.2rem .8rem;border:1.5px solid var(--ink);background:#fff;font-weight:500}
+@media (hover:hover){.ctl button:hover{background:var(--blue);border-color:var(--blue);color:#fff}}
 
 /* experience, skills, contact */
 .rows{margin-top:1.3rem;border-top:1px solid var(--line)}.rows li{display:grid;grid-template-columns:4rem 17rem minmax(0,1fr);gap:1.3rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
@@ -136,10 +139,10 @@ body{font-size:1rem}.top .wrap{height:3.3rem}.me{font-size:1.05rem}.top nav{marg
 .card:nth-child(n+4){flex-direction:row}.card:nth-child(n+4) .pic{width:40%;flex:none;aspect-ratio:auto;min-height:8.6rem}.card:nth-child(n+4) .txt{padding:.8rem .9rem}.card:nth-child(n+4) h3{font-size:1.1rem}.card:nth-child(n+4) .txt p{font-size:.95rem}.card:nth-child(n+4) .draw svg{height:100%}
 .view{width:100vw;height:100dvh}.vbar{padding-left:1rem}.vbar button span{display:none}.vbar [data-x] span{display:inline}.vbody{padding:1.1rem 1.1rem 2rem}.keys{display:block}.proj{gap:1.2rem}
 .thumbs button{width:calc((100% - 1.5rem)/4)}.stage figcaption{min-height:0}
-.k-rig .box,.k-spin .box{aspect-ratio:auto}.k-spin .turn{aspect-ratio:16/10;flex:none}.slide button{width:2.3rem;height:2.6rem;padding:.4rem}.slide label{gap:.5rem;padding:0 .3rem;font-size:.95rem}.rig{grid-template-columns:minmax(0,1fr)}.mot{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);justify-content:flex-start;padding:.6rem .9rem}.mot svg{width:5.4rem}.scope canvas{height:11.5rem;flex:none}.rig>svg{min-height:14rem}
+.k-rig .box,.k-spin .box,.k-live .box{aspect-ratio:auto}.live canvas{height:auto;aspect-ratio:64/33;flex:none}.live>svg{min-height:14rem}.live .say{font-size:1rem;min-height:3.4em}.ctl label{gap:.5rem}.ctl output{width:4.6rem}.k-spin .turn{aspect-ratio:16/10;flex:none}.slide button{width:2.3rem;height:2.6rem;padding:.4rem}.slide label{gap:.5rem;padding:0 .3rem;font-size:.95rem}.rig{grid-template-columns:minmax(0,1fr)}.mot{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);justify-content:flex-start;padding:.6rem .9rem}.mot svg{width:5.4rem}.scope canvas{height:11.5rem;flex:none}.rig>svg{min-height:14rem}
 .nums th,.nums td{display:block;width:auto;padding:.5rem 1rem}.nums td{border:0;padding-top:0}
 .rows li{grid-template-columns:3.2rem minmax(0,1fr);gap:.9rem}.rows img,.rows i{width:3.2rem;height:3.2rem}.rows li>p{grid-column:1/-1}.orgs,.skills,.pn{grid-template-columns:minmax(0,1fr)}.sec{padding-top:2.8rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.board .turn{animation:none}.on .tr.go{animation:none;stroke-dasharray:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}.board .turn{animation:none}}
 ::view-transition-group(shot){animation-duration:.34s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media print{.top,.segs,.flip,.thumbs,.slide,.contact .acts button,[data-pause]{display:none!important}.cards{grid-template-columns:1fr 1fr}.card{break-inside:avoid}.contact{background:none;color:inherit}.contact p{color:inherit}}
 @media (forced-colors:active){.segs i b,.cols li::before,.led,.bar b i{forced-color-adjust:none}}

@@ -140,15 +140,94 @@
     el.dataset.s = 'off'; B.mild.disabled = B.jam.disabled = true; new ResizeObserver(draw).observe(cv); document.fonts?.ready.then(draw); draw(); sig?.addEventListener('abort', () => cancelAnimationFrame(raf));
   }
 
+  /* ------------------------------------------------ drawings you can drag. Each scene has a slider, draws on a 640 x 330 sheet and steps in real time. */
+  const INK = '#0f1b2d', SOFT = '#566074', BLUE = '#1d4ed8', RED = '#c62f24', GREEN = '#13804a', AMBER = '#e09a26', LINE = '#c9d1dd';
+  const SCENES = {
+    /* Breaker: t = 0.25 / (M - 1) from the schematic, instant above 2.59 times the setting. Shown three times slower. */
+    breaker() {
+      const SET = 100, INST = 2.59; let mA = 70, f = 0, off = false, phase = 0; const loop = [[70, 45], [570, 45], [570, 285], [70, 285]], per = 2 * (500 + 240);
+      const at = d => { d = ((d % per) + per) % per; for (const [i, L] of [500, 240, 500, 240].entries()) { if (d < L) { const [x0, y0] = loop[i], [x1, y1] = loop[(i + 1) % 4]; return [x0 + (x1 - x0) * d / L, y0 + (y1 - y0) * d / L]; } d -= L; } return loop[0]; };
+      return {
+        label: 'Current', min: 0, max: 400, step: 5, value: 70, button: 'Reset', aria: 'Drawing of the breaker circuit: a 12 volt supply, a lamp as the load, the transistor switch and the sensing resistor, with dots moving at the speed of the current',
+        out: v => v + ' mA', input(v, ui) { mA = v; if (!off) ui.say(mA > SET ? 'count' : 'run', mA > SET ? 'Overload: the timer is running' : mA ? 'Normal current: stays on' : 'No current'); },
+        press(ui) { off = false; f = 0; ui.set(70); }, busy: () => !off && mA > 0,
+        tick(dt, ui) { if (off) return; const m = mA / SET; phase += mA * dt * .9; if (m >= INST) { off = true; f = 1; ui.say('trip', 'Big overload: shut off right away', true); } else if (m > 1) { const t = .25 / (m - 1); f += dt / (t * 3); if (f >= 1) { f = 1; off = true; ui.say('trip', `Small overload: shut off after ${t < 1 ? t.toFixed(2) : t.toFixed(1)} s`, true); } } else f = Math.max(0, f - dt * 2); },
+        draw(c, T) {
+          const live = off ? 0 : mA; c.lineWidth = 4; c.strokeStyle = INK; c.strokeRect(70, 45, 500, 240);
+          if (live) { c.fillStyle = AMBER; for (let d = phase % 37; d < per; d += 37) { const [x, y] = at(d); c.beginPath(); c.arc(x, y, 5.5, 0, 7); c.fill(); } }
+          c.fillStyle = '#fafbfd'; c.fillRect(50, 140, 40, 50); c.beginPath(); c.moveTo(42, 152); c.lineTo(98, 152); c.stroke(); c.lineWidth = 8; c.beginPath(); c.moveTo(54, 178); c.lineTo(86, 178); c.stroke(); T('12 V', 106, 172, 20, 700);
+          const g = Math.min(1, live / 260); if (g) { const r = c.createRadialGradient(570, 165, 8, 570, 165, 40 + 60 * g); r.addColorStop(0, `rgba(255,190,40,${.95 * g})`); r.addColorStop(1, 'rgba(255,190,40,0)'); c.fillStyle = r; c.beginPath(); c.arc(570, 165, 40 + 60 * g, 0, 7); c.fill(); }
+          c.lineWidth = 4; c.fillStyle = `rgb(255,${Math.round(255 - 40 * g)},${Math.round(255 - 170 * g)})`; c.beginPath(); c.arc(570, 165, 30, 0, 7); c.fill(); c.stroke(); c.lineWidth = 3; c.beginPath(); c.moveTo(549, 144); c.lineTo(591, 186); c.moveTo(591, 144); c.lineTo(549, 186); c.stroke(); T('Load', 528, 172, 20, 700, INK, 'right');
+          c.fillStyle = '#fafbfd'; c.fillRect(396, 262, 88, 46); c.lineWidth = 5; c.strokeStyle = off ? RED : INK; c.beginPath(); c.moveTo(484, 285); if (off) c.lineTo(410, 247); else c.lineTo(396, 285); c.stroke(); for (const x of [396, 484]) { c.fillStyle = off ? RED : INK; c.beginPath(); c.arc(x, 285, 7, 0, 7); c.fill(); } T(off ? 'Switch open' : 'Switch', 440, 322, 19, 700, off ? RED : INK, 'center');
+          c.strokeStyle = INK; c.lineWidth = 4; c.fillStyle = '#fafbfd'; c.fillRect(166, 266, 88, 38); c.beginPath(); c.moveTo(166, 285); for (let i = 0; i < 6; i++) c.lineTo(176 + i * 13.5, 285 + (i % 2 ? 11 : -11)); c.lineTo(254, 285); c.stroke(); T('2 Ω sensor', 210, 322, 19, 700, INK, 'center');
+          const x0 = 180, W = 280, X = v => x0 + W * v / 400; for (const [a, b, col] of [[0, 100, '#cfe6d8'], [100, 259, '#f6dfb4'], [259, 400, '#f2c4bf']]) { c.fillStyle = col; c.fillRect(X(a), 112, X(b) - X(a) - 2, 22); } c.fillStyle = INK; c.beginPath(); c.moveTo(X(mA), 108); c.lineTo(X(mA) - 9, 92); c.lineTo(X(mA) + 9, 92); c.fill(); T('OK', X(50), 156, 17, 500, GREEN, 'center'); T('waits', X(180), 156, 17, 500, '#8a5410', 'center'); T('cuts', X(330), 156, 17, 500, RED, 'center');
+          T('Trip timer', x0, 200, 18, 500); c.fillStyle = '#e3e8ef'; c.fillRect(x0, 210, W, 16); c.fillStyle = off ? RED : AMBER; c.fillRect(x0, 210, W * f, 16);
+        }
+      };
+    },
+    /* Op-amp filter: gain = 10k / 1.5k as a high-pass with its corner at 10.6 kHz. Dots are the lab readings. */
+    opamp() {
+      const FC = 10610, R = [[500, .068], [1000, .136], [2000, .268], [5000, .619], [10610, 1.036], [20000, 1.297], [50000, 1.248], [100000, .715], [200000, .353], [500000, .107]].map(([f, v]) => [f, v * 2 * Math.SQRT2 / .3]);
+      const gain = f => 10 / 1.5 / Math.sqrt(1 + (FC / f) ** 2), F = v => 500 * 10 ** (v / 100), name = f => f < 1000 ? Math.round(f / 10) * 10 + ' Hz' : f < 1e4 ? (f / 1000).toFixed(1) + ' kHz' : Math.round(f / 1000) + ' kHz'; let f = F(60), ph = 0;
+      return {
+        label: 'Frequency', min: 0, max: 300, step: 1, value: 60, aria: 'Left: the input wave and the output wave. Right: the calculated response curve with a marker at the chosen frequency and dots for the lab readings',
+        out: v => name(F(v)), input(v, ui) { f = F(v); const g = gain(f); ui.say('run', g < 1 ? `Held back: the output is ${g.toFixed(1)} times the input` : `The output is ${g.toFixed(1)} times the input`); }, busy: () => !still, tick(dt) { ph += dt * 3.2; },
+        draw(c, T) {
+          const g = gain(f), cyc = 1.4 + 6 * Math.log10(f / 500) / 3, sh = Math.PI * 1.5 - Math.atan(f / FC), Y = 172, wave = (A, s, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.beginPath(); for (let x = 0; x <= 280; x += 2) { const y = Y - A * Math.sin(x / 280 * cyc * 2 * Math.PI - ph + s); x ? c.lineTo(20 + x, y) : c.moveTo(20, y); } c.stroke(); };
+          c.strokeStyle = LINE; c.lineWidth = 1.5; c.beginPath(); c.moveTo(20, Y); c.lineTo(300, Y); c.stroke(); wave(15 * g, sh, BLUE, 5); wave(15, 0, AMBER, 4); T('In', 20, 40, 20, 700, '#a8650f'); T('Out', 58, 40, 20, 700, BLUE);
+          const x0 = 356, x1 = 624, y0 = 276, y1 = 40, lx = q => x0 + (x1 - x0) * Math.log(q / 400) / Math.log(625000 / 400), ly = q => y0 - (y0 - y1) * Math.log(q / .25) / Math.log(14 / .25); c.lineWidth = 1.5; for (const q of [.5, 1, 2, 5, 10]) { c.strokeStyle = '#e3e8ef'; c.beginPath(); c.moveTo(x0, ly(q)); c.lineTo(x1, ly(q)); c.stroke(); if (q !== .5) T(q + '×', x0 - 8, ly(q) + 6, 16, 400, SOFT, 'right'); }
+          c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y0); c.stroke(); for (const [q, n] of [[1e3, '1k'], [1e4, '10k'], [1e5, '100k']]) T(n, lx(q), y0 + 24, 16, 400, SOFT, 'center'); T('Hz', x1, y0 + 24, 16, 400, SOFT, 'right');
+          c.strokeStyle = BLUE; c.lineWidth = 4; c.beginPath(); for (let i = 0; i <= 80; i++) { const q = 420 * (6e5 / 420) ** (i / 80); i ? c.lineTo(lx(q), ly(gain(q))) : c.moveTo(lx(q), ly(gain(q))); } c.stroke(); for (const [q, v] of R) { c.fillStyle = '#b0501e'; c.beginPath(); c.arc(lx(q), ly(v), 5, 0, 7); c.fill(); }
+          c.strokeStyle = SOFT; c.lineWidth = 1.5; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(lx(f), y0); c.lineTo(lx(f), ly(g)); c.stroke(); c.setLineDash([]); c.fillStyle = INK; c.strokeStyle = '#fff'; c.lineWidth = 3; c.fillRect(lx(f) - 9, ly(g) - 9, 18, 18); c.strokeRect(lx(f) - 9, ly(g) - 9, 18, 18);
+        }
+      };
+    },
+    /* Traffic light: the ten steps read off the breadboard video, drawn as a crossing with cars. */
+    lights() {
+      const G = '#1f9d55', Yl = '#e8a51c', Rd = '#d8392c', seq = [...Array(4).fill([Rd, G]), [Rd, Yl], ...Array(4).fill([G, Rd]), [Yl, Rd]], CX = 320, CY = 122, HW = 40; let i = 0, t = 0, run = !still;
+      /* one lane each way in, so each road is a line of cars. d = distance along the road, the stop line is at 0 */
+      const roads = [{ from: -130, to: 260, cars: [-20, -78, 150] }, { from: -330, to: 420, cars: [-20, -78, -210, 190] }], cols = ['#1d4ed8', '#0f1b2d', '#b0501e', '#5b7f9f'];
+      const words = () => { const [a, b] = seq[i], n = { [G]: 'green', [Yl]: 'yellow', [Rd]: 'red' }; return `Road A is ${n[a]}, road B is ${n[b]}`; };
+      return {
+        label: 'Step', min: 1, max: 10, step: 1, value: 1, button: run ? 'Pause' : 'Play', aria: 'Drawing of a crossing seen from above. Cars on road A and road B stop and go with the lights', out: v => v + ' of 10',
+        input(v, ui, user) { i = v - 1; t = 0; if (user && run) { run = false; ui.button('Play'); } ui.say('run', words()); }, press(ui) { run = !run; ui.button(run ? 'Pause' : 'Play'); }, busy: () => run || !still,
+        tick(dt, ui) {
+          if (run) { t += dt; if (t >= 1) { t -= 1; i = (i + 1) % 10; ui.set(i + 1, true); } }
+          roads.forEach((r, k) => { const go = seq[i][k] === G, o = roads[1 - k].cars.some(d => d > 4 && d < 2 * HW + 46), len = r.to - r.from; r.cars.sort((a, b) => b - a); r.cars = r.cars.map((d, n) => { let nd = d + 215 * dt; if (d <= 0 && nd > 0 && (!go || o)) nd = 0; const lead = n ? r.cars[n - 1] : Infinity; if (nd > lead - 56) nd = Math.max(d, lead - 56); return nd; }).map((d, n, all) => d > r.to && Math.min(...all) > r.from + 56 ? r.from : d); });
+        },
+        draw(c, T) {
+          c.fillStyle = '#e9eef0'; c.fillRect(0, 0, 640, 244); c.fillStyle = '#48525f'; c.fillRect(CX - HW, 0, 2 * HW, 244); c.fillRect(0, CY - HW, 640, 2 * HW); c.fillStyle = '#fff'; c.fillRect(CX - HW, CY - HW - 9, 2 * HW, 5); c.fillRect(CX - HW - 9, CY - HW, 5, 2 * HW);
+          const [a, b] = seq[i]; c.save(); c.beginPath(); c.rect(0, 0, 640, 244); c.clip(); roads.forEach((r, k) => r.cars.forEach((d, n) => { c.fillStyle = cols[(n + k * 2) % 4]; const p = d - 14; k ? (c.fillRect(CX - HW + p - 42, CY - 13, 42, 26), c.fillStyle = 'rgba(255,255,255,.75)', c.fillRect(CX - HW + p - 16, CY - 10, 7, 20)) : (c.fillRect(CX - 13, CY - HW + p - 42, 26, 42), c.fillStyle = 'rgba(255,255,255,.75)', c.fillRect(CX - 10, CY - HW + p - 16, 20, 7)); })); c.restore();
+          const head = (x, y, on, n, tx, al) => { c.fillStyle = INK; c.fillRect(x, y, 26, 70); [Rd, Yl, G].forEach((q, j) => { c.fillStyle = q === on ? q : '#3a4658'; c.beginPath(); c.arc(x + 13, y + 14 + j * 21, 8.5, 0, 7); c.fill(); }); T(n, tx, y + 20, 19, 700, INK, al); }; head(CX + HW + 12, 6, a, 'Road A', CX + HW + 46); head(CX - HW - 40, CY + HW + 8, b, 'Road B', CX - HW - 48, 'right');
+          c.fillStyle = '#fff'; c.fillRect(0, 244, 640, 86); ['A', 'B'].forEach((n, k) => { c.globalAlpha = 1; T(n, 26, 272 + k * 32, 18, 700, INK, 'center'); seq.forEach((q, j) => { c.fillStyle = q[k]; c.globalAlpha = j === i ? 1 : .42; c.fillRect(48 + j * 58, 256 + k * 32, 54, 22); }); }); c.globalAlpha = 1; c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(45 + i * 58, 251, 60, 64);
+        }
+      };
+    }
+  };
+  function live(el, sig) {
+    const S = SCENES[el.dataset.live](); el.innerHTML = `<canvas role="img"></canvas><p class="say"><i class="led" aria-hidden="true"></i><span></span></p><div class="ctl"><label><span>${S.label}</span><input type="range" min="${S.min}" max="${S.max}" step="${S.step}" value="${S.value}"><output aria-live="off"></output></label>${S.button ? `<button type="button">${S.button}</button>` : ''}</div><p class="sr" role="status"></p>`;
+    const cv = $('canvas', el), cx = cv.getContext('2d'), range = $('input', el), out = $('output', el), say = $('.say span', el), loud = $('.sr', el), btn = $('button', el); let raf = 0, last = 0, seen = false; cv.setAttribute('aria-label', S.aria);
+    const paint = (c, w, h, d) => { const k = Math.min(w / 640, h / 330), z = w < 480 ? 1.32 : 1; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); c.translate((w - 640 * k) / 2, (h - 330 * k) / 2); c.scale(k, k); S.draw(c, (t, x, y, s, b = 500, col = INK, al = 'left') => { c.font = `${b} ${s * z}px "Space Grotesk",sans-serif`; c.fillStyle = col; c.textAlign = al; c.fillText(t, x, y); }); };
+    const draw = () => { const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } paint(cx, w, h, d); };
+    const loop = now => { raf = 0; const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now; S.tick(dt, ui); draw(); if (seen && S.busy() && !sig?.aborted) raf = requestAnimationFrame(loop); else last = 0; }, go = () => { if (!raf && seen) raf = requestAnimationFrame(loop); };
+    const show = user => { const v = +range.value; out.textContent = S.out(v); range.setAttribute('aria-valuetext', S.out(v)); S.input(v, ui, user); draw(); go(); };
+    const ui = { say(s, t, status) { el.dataset.s = s; if (say.textContent !== t) say.textContent = t; if (status) loud.textContent = t; }, set(v, quiet) { range.value = v; if (quiet) { out.textContent = S.out(v); range.setAttribute('aria-valuetext', S.out(v)); S.input(v, ui); } else show(); }, button(t) { btn.textContent = t; } };
+    range.addEventListener('input', () => show(true)); range.addEventListener('keydown', e => e.stopPropagation()); btn?.addEventListener('click', () => { S.press(ui); draw(); go(); });
+    new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; go(); }, { threshold: .15 }).observe(cv); new ResizeObserver(draw).observe(cv); document.fonts?.ready.then(draw); sig?.addEventListener('abort', () => cancelAnimationFrame(raf)); show();
+    const th = document.createElement('canvas'); th.width = 320; th.height = 200; paint(th.getContext('2d'), 320, 200, 1); return th.toDataURL();
+  }
+
   /* ------------------------------------------------ the stage: one large picture and a strip of small ones */
   function stage(el, sig) {
     const fr = $$('.fr', el), strip = document.createElement('div'); strip.className = 'thumbs'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Pictures and video');
     const show = i => { fr.forEach((f, j) => { const on = j === i; if (!on) $('video', f)?.pause(); f.classList.toggle('on', on); strip.children[j]?.setAttribute('aria-pressed', String(on)); }); const v = $('video', fr[i]); if (v && v.muted && !still) v.play().catch(() => {}); };
     fr.forEach((f, i) => {
-      const b = button('', $('figcaption', f).textContent.split('. ')[0].replace(/\.$/, '')), v = $('video', f), g = $('.shot img, .turn img', f), s = $('.box>svg, .rig>svg', f);
-      if (v) { b.append(Object.assign(new Image(), { src: v.poster, alt: '' })); b.insertAdjacentHTML('beforeend', '<svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>'); }
+      const L = $('[data-live]', f), shot = L && live(L, sig), b = button('', $('figcaption', f).textContent.split('. ')[0].replace(/\.$/, '')), v = $('video', f), g = $('.shot img, .turn img', f), s = $('.box>svg, .rig>svg', f);
+      if (shot) b.append(Object.assign(new Image(), { src: shot, alt: '' }));
+      else if (v) { b.append(Object.assign(new Image(), { src: v.poster, alt: '' })); b.insertAdjacentHTML('beforeend', '<svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>'); }
       else if (g) b.append(Object.assign(new Image(), { src: g.src, alt: '' }));
       else if (s) b.append(Object.assign(new Image(), { src: 'data:image/svg+xml,' + encodeURIComponent(new XMLSerializer().serializeToString(s).replace('<svg', '<svg font-family="sans-serif"')), alt: '' }));
+      if (shot || $('[data-spin],[data-rig]', f)) { b.insertAdjacentHTML('beforeend', '<span class="try">Try it</span>'); b.ariaLabel = 'Try it: ' + b.ariaLabel; }
       b.addEventListener('click', () => show(i)); strip.append(b);
     });
     el.append(strip); el.dataset.ready = ''; $$('[data-spin]', el).forEach(s => spin(s, sig)); $$('[data-rig]', el).forEach(r => rig(r, sig));
