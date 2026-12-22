@@ -176,7 +176,7 @@ PROJECTS = [
          ph('c-game-cabinet', 'The cabinet: a snack box with a small hoop and backboard inside', 'The cabinet, built from a snack box.', 'game-cabinet'),
          ph('c-game-finished', 'The finished game, covered in printed photos', 'The finished game.', 'game-finished'), fg('game_blocks', 'What talks to what.')],
   how=['Press a button to start, then score as many baskets as you can before time runs out.', 'An infrared sensor detects each basket, a buzzer sounds on a score and at the end, and a small motor swings a defender paddle above the hoop to make it harder.'],
-  did=['Brainstormed the game idea and gathered the materials.', 'Made the wiring guide for the breadboard.', 'Helped build it with my team. My teammates checked and fixed the code.'],
+  did=['Brainstormed the game idea and gathered the materials.', 'Made the wiring guide for the breadboard.', 'Helped build it with my team. I used AI to help write the code, and my teammates checked and fixed it.'],
   went=['The finished game works: it counts baskets, keeps time and moves the defender.', 'Our teaching assistant had a turn too.'], nums=[], note=''),
 
  dict(slug='traffic-light-controller', title='Traffic light controller', when='Spring 2026, solo',
