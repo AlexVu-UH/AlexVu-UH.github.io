@@ -151,7 +151,7 @@ PROJECTS = [
 
  dict(slug='op-amp-filter', title='Op-amp filter', when='Spring 2026',
   desc='A high-pass filter built around an LM741 chip, measured from 500 Hz to 500 kHz and compared with the math by Alex Vu.',
-  card='A bench study of how a real chip behaves compared with the math. I measured it at ten frequencies and found where it stops keeping up.', tag='Lab project', mine='Built it and measured it', result='Followed the math’s shape up to 20 kHz',
+  card='A bench study of how a real chip behaves compared with the math. I measured it at ten frequencies and found where it stops keeping up.', tag='Lab project', mine='Built it and measured it', result='Within 4% of the math up to 20 kHz',
   lead='A filter built around an LM741 chip. It boosts fast signals and holds back slow ones. I measured it at ten frequencies to see how closely a real chip follows the math, and where it stops keeping up.',
   keys=[('When', 'Spring 2026'), ('Gain', 'About 6.7 times, calculated'), ('Corner', 'About 10.6 kHz'), ('Tested', '500 Hz to 500 kHz')],
   cards=[ph('c-opamp-bench', 'The op-amp filter on a breadboard, wired to a bench power supply', ''), ph('c-opamp-chip', '', ''), ph('c-opamp-supply', '', '')],
@@ -160,8 +160,8 @@ PROJECTS = [
          ph('c-opamp-supply', 'A bench power supply with a color screen', 'The power supply that ran it.', 'opamp-bench')],
   how=['An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones.', 'The corner is where the output reaches about 70% of its full strength.'],
   did=['Built the circuit and measured the output at ten frequencies.', 'Recorded the strength and the delay of the output at each one and compared them with the calculated curve.'],
-  went=['The filter shape matches the math up to 20 kHz, though my readings sit at about twice the level.', 'Above that the output falls away, most likely because the LM741 is an older, slower chip. The math alone does not show that. Measuring does.'],
-  nums=[('Parts', 'LM741, 10 nF capacitor, 1.5 kΩ and 10 kΩ resistors'), ('Gain', '10 kΩ ÷ 1.5 kΩ, about 6.7 times'), ('Corner', '1 ÷ (2π × 1.5 kΩ × 10 nF), about 10.6 kHz'), ('Strongest reading', '1.30 V RMS at 20 kHz'), ('Related lab', 'Low-pass, high-pass and notch filters on a breadboard')],
+  went=['Up to 20 kHz, every reading is within 4% of the math.', 'Above that the chip falls behind: about 10% low at 50 kHz and half the expected output at 100 kHz. Most likely the LM741, an older and slower chip, cannot keep up. The math alone does not show that. Measuring does.', 'The generator was set to 0.3 V peak to peak, but the circuit most likely got 0.6 V, because a generator set for a 50 Ω load gives a circuit like this one about twice what it shows. The comparison uses 0.6 V.'],
+  nums=[('Parts', 'LM741, 10 nF capacitor, 1.5 kΩ and 10 kΩ resistors'), ('Gain', '10 kΩ ÷ 1.5 kΩ, about 6.7 times'), ('Corner', '1 ÷ (2π × 1.5 kΩ × 10 nF), about 10.6 kHz'), ('Input', '0.6 V peak to peak, most likely (see above)'), ('Strongest reading', '1.30 V RMS at 20 kHz'), ('Related lab', 'Low-pass, high-pass and notch filters on a breadboard')],
   note=''),
 
  dict(slug='basketball-game', title='Basketball arcade game', when='Fall 2026, team project',

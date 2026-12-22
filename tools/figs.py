@@ -157,7 +157,9 @@ def light_cycle():
 ALL = dict(breaker_loop=breaker_loop, breaker_curve=breaker_curve, relay_trace=relay_trace, relay_loop=relay_loop, relay_curve=relay_curve, buck_waves=buck_waves, load_step=load_step, opamp_circuit=opamp_circuit, game_blocks=game_blocks, light_cycle=light_cycle)
 
 
-# (frequency in Hz, multimeter reading in V rms) from the lab, with the input set to 0.300 V peak to peak
+# (frequency in Hz, multimeter reading in V rms) from the lab. The generator was set to 0.300 V peak to peak; Alex believes the circuit got twice that
+# (a 50 ohm setting into a high-impedance input), and the readings fit it, so the gain is worked out with 0.6 V.
+VIN = .6
 READINGS = [(500, .068), (1000, .136), (2000, .268), (5000, .619), (10610, 1.036), (20000, 1.297), (50000, 1.248), (100000, .715), (200000, .353), (500000, .107)]
 
 
@@ -168,9 +170,9 @@ def opamp_chart():
     ideal = lambda f: 10 / 1.5 / math.sqrt(1 + (10610 / f) ** 2)
     b = axes(x0, x1, y0, y1, [(x(f), s) for f, s in ((1e3, '1 kHz'), (1e4, '10 kHz'), (1e5, '100 kHz'))], [(y(g), f'{g:g}×') for g in (.5, 1, 2, 5, 10)], 'Frequency', 'Output compared with input')
     b += f'<path d="M{"L".join(f"{x(f):.1f} {y(ideal(f)):.1f}" for f in [f0 * (f1 / f0) ** (i / 90) for i in range(91)] if ideal(f) >= g0)}" fill="none" stroke="{BLUE}" stroke-width="4.5" stroke-linejoin="round"/>'
-    b += ''.join(f'<circle cx="{x(f):.1f}" cy="{y(v * 2 * math.sqrt(2) / .3):.1f}" r="7.5" fill="{COP}" stroke="#fff" stroke-width="2"/>' for f, v in READINGS)
-    b += T(x(4300), y(1.05), 'Calculated', 19, 700, BLUE) + T(x(1650), y(5.6), 'My readings', 19, 700, COP, 'end')
-    return svg(b, 'Chart of output strength against frequency. The calculated line rises until the 10.6 kilohertz corner, then levels off at about 6.7 times. The ten readings follow the same shape about twice as high up to 20 kilohertz, then fall.')
+    b += ''.join(f'<circle cx="{x(f):.1f}" cy="{y(v * 2 * math.sqrt(2) / VIN):.1f}" r="7.5" fill="{COP}" stroke="#fff" stroke-width="2"/>' for f, v in READINGS)
+    b += T(x(4300), y(1.05), 'Calculated', 19, 700, BLUE) + T(x(135000), y(3.05), 'My readings', 19, 700, COP)
+    return svg(b, 'Chart of output strength against frequency. The calculated line rises until the 10.6 kilohertz corner, then levels off at about 6.7 times. The ten readings sit on the line up to 20 kilohertz, then fall away below it.')
 
 
 ALL['opamp_chart'] = opamp_chart

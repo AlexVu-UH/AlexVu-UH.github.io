@@ -243,7 +243,7 @@
     },
     /* Op-amp filter: gain = 10k / 1.5k as a high-pass with its corner at 10.6 kHz. Dots are the lab readings. */
     opamp() {
-      const FC = 10610, R = [[500, .068], [1000, .136], [2000, .268], [5000, .619], [10610, 1.036], [20000, 1.297], [50000, 1.248], [100000, .715], [200000, .353], [500000, .107]].map(([f, v]) => [f, v * 2 * Math.SQRT2 / .3]);
+      const FC = 10610, R = [[500, .068], [1000, .136], [2000, .268], [5000, .619], [10610, 1.036], [20000, 1.297], [50000, 1.248], [100000, .715], [200000, .353], [500000, .107]].map(([f, v]) => [f, v * 2 * Math.SQRT2 / .6]);
       const gain = f => 10 / 1.5 / Math.sqrt(1 + (FC / f) ** 2), F = v => 500 * 10 ** (v / 100), name = f => f < 1000 ? Math.round(f / 10) * 10 + ' Hz' : f < 1e4 ? (f / 1000).toFixed(1) + ' kHz' : Math.round(f / 1000) + ' kHz'; let f = F(60), ph = 0;
       return {
         label: 'Frequency', min: 0, max: 300, step: 1, value: 60, aria: 'Left: the input wave and the output wave. Right: the calculated response curve with a marker at the chosen frequency and dots for the lab readings',
