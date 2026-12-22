@@ -17,6 +17,8 @@ tools/build.py           all the wording, and the script that writes the pages
 tools/figs.py            the drawings and charts
 tools/photo.py           gets a new photo ready
 tools/trip.py            crops the SHPE convention photos
+tools/notes.py           what each part on the power board does (shown when you tap it)
+tools/parts.py           puts those notes and the part positions in assets/spin/parts.json
 tools/check.py           tests
 tools/render/            how the board pictures were made
 ```

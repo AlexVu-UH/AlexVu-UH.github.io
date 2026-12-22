@@ -71,40 +71,109 @@
   function spin(el, sig) {
     const dir = new URL(el.dataset.spin, document.baseURI).href, N = +el.dataset.n, M = +el.dataset.m, turn = $('.turn', el), range = $('input', el), im = $('img', turn);
     const cv = document.createElement('canvas'), cx = cv.getContext('2d'); cv.width = 1040; cv.height = 650; cv.hidden = true; cv.setAttribute('aria-hidden', 'true'); turn.append(cv);
-    turn.tabIndex = 0; turn.setAttribute('role', 'group'); turn.setAttribute('aria-label', 'Power supply board. Use the left and right arrow keys to turn it.');
-    const S = Array(N), O = Array(M + 1); let begun = false, a = 0, k = 0, ga = 0, gk = 0, v = 0, raf = 0, names;
+    turn.tabIndex = 0; turn.setAttribute('role', 'group'); turn.setAttribute('aria-label', 'Power supply board. Use the left and right arrow keys to turn it, plus and minus to zoom, and up and down to go through its parts.');
+    const S = Array(N), O = Array(M + 1), Q = Array(N), QO = Array(1); let begun = false, a = 0, k = 0, ga = 0, gk = 0, v = 0, raf = 0, names;
+    /* zoom: z is how much closer, (vx, vy) is the point of the 1040 x 650 picture in the middle of the view; g* are where they are heading */
+    const ZMAX = 3.2, FAR = 1.05; let z = 1, gz = 1, vx = 520, vy = 325, gx = 520, gy = 325;
+    const base = () => Math.min(turn.clientWidth / 1040, turn.clientHeight / 650) || 1, zoomed = () => gz > FAR;
+    const fence = (x, y, zz) => { const q = base() * zz, w = turn.clientWidth / 2 / q, h = turn.clientHeight / 2 / q, m = (v, lo, hi, c, r) => lo + r > hi - r ? c : Math.min(hi - r, Math.max(lo + r, v)); return [m(x, 20, 1035, 520, w), m(y, 40, 635, 325, h)]; };
     const get = (set, i, f) => set[i] ||= new Promise(r => { const p = new Image(); p.decoding = 'async'; p.onload = () => { (p.decode ? p.decode().catch(() => {}) : Promise.resolve()).then(() => { set[i] = p; r(p); if (!raf) draw(); }); }; p.onerror = () => { set[i] = null; r(null); }; p.src = `${dir}${f}${String(i).padStart(2, '0')}.webp`; });
-    const begin = () => { if (begun) return; begun = true; (async () => { const seq = []; for (const st of [8, 4, 2, 1]) for (let i = 0; i < N; i += st) if (!seq.includes(i)) seq.push(i); for (let j = 0; j < seq.length; j += 6) { if (sig?.aborted) return; await Promise.all(seq.slice(j, j + 6).map(i => get(S, i, 's'))); } })(); if (M) (async () => { for (const st of [6, 3, 1]) for (let i = st; i <= M; i += st) { if (sig?.aborted) return; if (!O[i]) await get(O, i, 'o'); } })(); };
+    const begin = () => { if (begun) return; begun = true; know(); (async () => { const seq = []; for (const st of [8, 4, 2, 1]) for (let i = 0; i < N; i += st) if (!seq.includes(i)) seq.push(i); for (let j = 0; j < seq.length; j += 6) { if (sig?.aborted) return; await Promise.all(seq.slice(j, j + 6).map(i => get(S, i, 's'))); } })(); if (M) (async () => { for (const st of [6, 3, 1]) for (let i = st; i <= M; i += st) { if (sig?.aborted) return; if (!O[i]) await get(O, i, 'o'); } })(); };
     /* once the page is quiet, fetch every fourth view, so the very first drag already turns the board */
     const early = () => { if (navigator.connection?.saveData || begun) return; (async () => { for (let i = 0; i < N; i += 4) { if (sig?.aborted || begun) return; await get(S, i, 's'); } })(); };
     const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(early, { timeout: 4000 }) : setTimeout(early, 1200)); if (document.readyState === 'complete') idle(); else addEventListener('load', () => setTimeout(idle, 600), { once: true });
     const ready = x => x instanceof Image;
-    const near = (set, i, n, wrap) => { for (let d = 0; d <= n; d++) for (const j of [i - d, i + d]) { const q = wrap ? (j % n + n) % n : j; if (q >= 0 && ready(set[q])) return set[q]; } return null; };
-    const draw = () => { const f = k > .5 / M && M ? near(O, Math.round(k * M), M, false) : near(S, ((-Math.round(a) % N) + N) % N, N, true); if (!f) return; cx.clearRect(0, 0, 1040, 650); cx.drawImage(f, 0, M ? Math.round(k * 20) : 0, 1040, 650); if (cv.hidden) { cv.hidden = false; im.style.visibility = 'hidden'; } names?.classList.toggle('on', k > .93); };
+    new ResizeObserver(() => { if (z > 1) { [gx, gy] = fence(gx, gy, gz); vx = gx; vy = gy; } if (!raf && (z > 1 || sel)) draw(); }).observe(turn);
+    const near = (set, i, n, wrap) => { for (let d = 0; d <= n; d++) for (const j of [i - d, i + d]) { const q = wrap ? (j % n + n) % n : j; if (q >= 0 && ready(set[q])) return q; } return -1; };
+    let shown = 0; const at = () => ((-Math.round(a) % N) + N) % N, open = () => M && k > .5 / M;
+    /* the sharp picture for what is showing, once it has arrived (there is one for every second view, and one fully apart) */
+    const sharp = () => { if (z <= FAR) return null; const q = open() ? (k > .99 ? QO[0] : null) : Q[at()]; return ready(q) ? q : null; };
+    const fetchSharp = () => { if (!zoomed()) return; if (gk > .99 && M) get(QO, 0, 'zo'); else if (gk < .01) { const i = ((-Math.round(ga) % N) + N) % N; if (i % 2 === 0) get(Q, i, 'z'); } };
+    const draw = () => {
+      const o = open(), s = sharp(), i = o ? near(O, Math.round(k * M), M, false) : near(S, at(), N, true), f = s || (o ? O : S)[i]; if (!f) return; shown = s ? (o ? M : at()) : i; const y0 = M ? Math.round(k * 20) : 0;
+      if (z <= 1.001) { if (cv.width !== 1040 || cv.height !== 650) { cv.width = 1040; cv.height = 650; } cx.clearRect(0, 0, 1040, 650); cx.drawImage(f, 0, y0, 1040, 650); }
+      else { const d = Math.min(2, devicePixelRatio || 1), w = Math.round(turn.clientWidth * d), h = Math.round(turn.clientHeight * d), q = base() * z * d; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } cx.clearRect(0, 0, w, h); cx.imageSmoothingQuality = 'high'; cx.drawImage(f, w / 2 - vx * q, h / 2 + (y0 - vy) * q, 1040 * q, 650 * q); }
+      if (cv.hidden) { cv.hidden = false; im.style.visibility = 'hidden'; } names?.classList.toggle('on', k > .93 && z < FAR); turn.classList.toggle('moved', at() !== 0 || z > FAR); if (sel) place();
+    };
+    /* tap a part to see what it does. The camera below is the one the pictures were rendered with, so the label can follow its part as the board turns, zooms or comes apart. */
+    let parts = null, list = null, sel = null; const tag = document.createElement('div'), told = document.createElement('p'); tag.className = 'tag'; tag.hidden = true; tag.setAttribute('aria-hidden', 'true'); tag.innerHTML = '<i></i><div><b></b><span></span></div>'; told.className = 'sr'; told.setAttribute('role', 'status'); turn.append(tag); el.append(told);
+    const camera = () => {
+      const kk = open() ? shown / M : 0, s = kk * kk * (3 - 2 * kk), az = (open() ? -28 : -28 + 9 * shown) * Math.PI / 180, e = (34 - 10 * s) * Math.PI / 180, D = 207 + 93 * s, tz = 3 * (1 - s) + 2.65 * s * s, lift = 18.36 * s + .07;
+      const f = [-Math.cos(e) * Math.sin(az), Math.cos(e) * Math.cos(az), -Math.sin(e)], r = [Math.cos(az), Math.sin(az), 0], u = [r[1] * f[2], -r[0] * f[2], r[0] * f[1] - r[1] * f[0]], c = [-D * f[0], -D * f[1], tz - D * f[2]], q = base() * z, y0 = M ? Math.round(k * 20) : 0, w = turn.clientWidth / 2, h = turn.clientHeight / 2;
+      return (x, y, zz) => { const p = [x - c[0], y - c[1], zz + lift - c[2]], d = p[0] * f[0] + p[1] * f[1] + p[2] * f[2]; return [w + (520 + 2744.4 * (p[0] * r[0] + p[1] * r[1]) / d - vx) * q, h + (325 + y0 - 2744.4 * (p[0] * u[0] + p[1] * u[1] + p[2] * u[2]) / d - vy) * q, d]; };
+    };
+    const outline = (P, see) => { const [, x0, x1, y0, y1, h] = P, c = []; for (const x of [x0, x1]) for (const y of [y0, y1]) for (const zz of [0, h]) c.push(see(x, y, zz)); return c; };
+    const hull = c => { const p = [...c].sort((m, n) => m[0] - n[0] || m[1] - n[1]), half = q => { const o = []; for (const t of q) { while (o.length > 1 && (o.at(-1)[0] - o.at(-2)[0]) * (t[1] - o.at(-2)[1]) - (o.at(-1)[1] - o.at(-2)[1]) * (t[0] - o.at(-2)[0]) <= 0) o.pop(); o.push(t); } o.pop(); return o; }; return [...half(p), ...half(p.reverse())]; };
+    const inside = (h, x, y) => h.every((p, i) => { const q = h[(i + 1) % h.length]; return (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]) >= 0; });
+    const place = () => {
+      const see = camera(), c = outline(sel, see), mid = see((sel[1] + sel[2]) / 2, (sel[3] + sel[4]) / 2, sel[5]), X = c.map(p => p[0]), Y = c.map(p => p[1]), x0 = Math.min(...X) - 4, x1 = Math.max(...X) + 4, y0 = Math.min(...Y) - 4, y1 = Math.max(...Y) + 4, W = turn.clientWidth, H = turn.clientHeight, hero = el.closest('.board') && innerWidth > 960, edge = hero ? 46 : 8, lip = hero && z > FAR ? 27 : 8;
+      const gone = mid[0] < 0 || mid[0] > W || mid[1] < 0 || mid[1] > H || (list || []).some(P => P !== sel && inside(hull(outline(P, see)), mid[0], mid[1]) && see((P[1] + P[2]) / 2, (P[3] + P[4]) / 2, P[5] / 2)[2] < mid[2] - 1); /* out of view, or behind a bigger part */ tag.classList.toggle('gone', gone); if (gone) return; const [ring, box] = tag.children; ring.style.cssText = `transform:translate(${x0}px,${y0}px);width:${x1 - x0}px;height:${y1 - y0}px`;
+      const bw = box.offsetWidth, bh = box.offsetHeight, up = y0 - bh - 8, dn = y1 + 8, top = up >= lip ? up : dn + bh <= H - 8 ? dn : (y0 + y1) / 2 > H / 2 ? lip : H - bh - 8;
+      let left = Math.max(8, Math.min(W - bw - edge, (x0 + x1 - bw) / 2)); const l = tools.offsetLeft, t = tools.offsetTop, r = l + tools.offsetWidth, b = t + tools.offsetHeight;
+      if (left < r + 8 && left + bw > l - 8 && top < b + 8 && top + bh > t - 8) left = l > W / 2 ? Math.max(8, l - bw - 8) : Math.min(W - bw - 8, r + 8);
+      box.style.transform = `translate(${left}px,${top}px)`;
+    };
+    const choose = P => { sel = P; tag.hidden = !P; told.textContent = P ? `${P[0]}, ${P[6]}, ${P[7]}. ${P[8]}` : ''; if (P) { $('b', tag).textContent = `${P[6]}, ${P[7]}`; $('span', tag).textContent = P[8]; place(); } };
+    const know = () => parts ||= fetch(dir + 'parts.json').then(r => r.json()).catch(() => []).then(j => list = j);
+    const tapAt = async (x, y) => {
+      await know(); const see = camera(), r = turn.getBoundingClientRect(), px = x - r.left, py = y - r.top; let best = null, far = 1e9;
+      for (const P of list) { const c = outline(P, see), m = see((P[1] + P[2]) / 2, (P[3] + P[4]) / 2, P[5] / 2); if (inside(hull(c), px, py) && m[2] < far) { best = P; far = m[2]; } }
+      if (!best) { far = 24; for (const P of list) { const m = see((P[1] + P[2]) / 2, (P[3] + P[4]) / 2, P[5] / 2), d = Math.hypot(m[0] - px, m[1] - py); if (d < far) { best = P; far = d; } } }
+      choose(best === sel ? null : best);
+    };
     let was = 0;   // the motion follows the clock, so it takes the same time on a slow phone and on a fast screen
     const loop = now => {
       raf = 0; let go = false; const n = was ? Math.min(30, Math.max(.2, (now - was) / 16.7)) : 1, part = x => still ? 1 : 1 - (1 - x) ** n; was = now;
-      if (gk > 0 || k > .001) { const home = Math.round(a / N) * N; if (Math.abs(a - home) > .05 && gk > 0) { ga = home; a += (home - a) * part(.28); if (Math.abs(a - home) < .3) a = home; go = true; } else { k += (gk - k) * part(.22); if (Math.abs(gk - k) < .004) k = gk; else go = true; } }
-      else if (Math.abs(v) > .02) { const q = Math.min(n, 6); ga += v * q; v *= .93 ** q; a = ga; go = true; }
+      if (gk > 0 || k > .001) { const home = Math.round(a / N) * N; if (Math.abs(a - home) > .05 && gk > 0) { ga = home; a += (home - a) * part(.28); if (Math.abs(a - home) < .3) a = home; go = true; } else { k += (gk - k) * part(.22); if (Math.abs(gk - k) < .004) { k = gk; go = !gk; } else go = true; } }
+      else if (px === null && Math.abs(v) > .02) { const q = Math.min(n, 6); ga += v * q; v *= .93 ** q; a = ga; go = true; }
       else if (Math.abs(ga - a) > .02) { a += (ga - a) * part(.25); go = true; }
+      if (z !== gz || vx !== gx || vy !== gy) { const e = part(.24); z += (gz - z) * e; vx += (gx - vx) * e; vy += (gy - vy) * e; if (Math.abs(gz - z) < .004 && Math.abs(gx - vx) + Math.abs(gy - vy) < .3) { z = gz; vx = gx; vy = gy; } else go = true; }
       draw(); if (go) raf = requestAnimationFrame(loop); else was = 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    const whole = () => { if (gk) { gk = 0; if (range) range.value = 0; } };
-    const by = d => { begin(); whole(); v = 0; ga = Math.round(ga) + d; kick(); };
-    let px = null, lx = 0, lt = 0;
+    const whole = () => { if (gk) { gk = 0; if (range) { range.value = 0; range.setAttribute('aria-valuetext', 'Whole'); } } };
+    const by = d => { begin(); whole(); v = 0; ga = Math.round(ga) + d; fetchSharp(); kick(); };
+    /* zoom to a level, keeping the point under the finger or mouse where it is */
+    const tools = document.createElement('div'), hint = $('.drag', el.parentNode), turnText = hint?.textContent; tools.className = 'zoomer'; tools.setAttribute('role', 'group'); tools.setAttribute('aria-label', 'Zoom');
+    const out = button(ic('M5 12h14'), 'Zoom out', { disabled: true }), inn = button(ic('M5 12h14M12 5v14'), 'Zoom in'); tools.append(out, inn); el.append(tools);
+    const zoomTo = (n, e, now) => {
+      begin(); n = Math.min(ZMAX, Math.max(1, n)); if (n < FAR) n = 1; const r = turn.getBoundingClientRect(), q = base(), dx = e ? e.clientX - r.left - r.width / 2 : 0, dy = e ? e.clientY - r.top - r.height / 2 : 0, x = gx + dx / q / gz, y = gy + dy / q / gz;
+      /* the buttons zoom toward the chosen part, if there is one */
+      let nx = x - dx / q / n, ny = y - dy / q / n; if (!e && sel && !tag.classList.contains('gone')) { const m = camera()((sel[1] + sel[2]) / 2, (sel[3] + sel[4]) / 2, sel[5] / 2); nx = vx + (m[0] - r.width / 2) / q / z; ny = vy + (m[1] - r.height / 2) / q / z; }
+      gz = n; [gx, gy] = n === 1 ? [520, 325] : fence(nx, ny, n); if (now) { z = gz; vx = gx; vy = gy; }
+      if (zoomed()) { v = 0; if (!gk) ga = 2 * Math.round(ga / 2); } turn.classList.toggle('near', zoomed()); out.disabled = gz === 1; inn.disabled = gz > ZMAX - .01; if (hint) hint.textContent = zoomed() ? 'Drag to move, or tap a part. ' : turnText; fetchSharp(); kick();
+    };
+    const STEPS = [1, 1.9, ZMAX]; inn.addEventListener('click', () => { zoomTo(STEPS.find(s => s > gz + .05) || ZMAX); if (inn.disabled) out.focus({ preventScroll: true }); }); out.addEventListener('click', () => { zoomTo([...STEPS].reverse().find(s => s < gz - .05) || 1); if (out.disabled) inn.focus({ preventScroll: true }); });
+    let wz = 1, gs = 1; turn.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); wz = Math.min(ZMAX, Math.max(1, (zoomed() ? gz : Math.min(wz, FAR)) * Math.exp(-e.deltaY * .012))); zoomTo(wz, e, true); }, { passive: false });
+    turn.addEventListener('gesturestart', e => { e.preventDefault(); gs = gz; }); turn.addEventListener('gesturechange', e => { e.preventDefault(); if (!P.size) zoomTo(gs * e.scale, e, true); });
+    const P = new Map(); let px = null, sx = 0, lx = 0, lt = 0, ly = 0, far = 0, tap = 0, tx = 0, ty = 0, pinch = null;
+    const two = () => { const [p, q] = [...P.values()]; return { d: Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY) || 1, e: { clientX: (p.clientX + q.clientX) / 2, clientY: (p.clientY + q.clientY) / 2 } }; };
     turn.addEventListener('pointerenter', begin); turn.addEventListener('focus', begin);
-    turn.addEventListener('pointerdown', e => { if (e.button) return; begin(); whole(); px = lx = e.clientX; v = 0; ga = a; turn.setPointerCapture(e.pointerId); turn.classList.add('held'); });
-    turn.addEventListener('pointermove', e => { if (px === null) return; const w = turn.clientWidth, d = (e.clientX - lx) / w * N * .62, now = performance.now(); ga += d; v = d * Math.min(1, 16 / Math.max(4, now - lt)); lx = e.clientX; lt = now; a = ga; kick(); });
-    const up = () => { if (px === null) return; px = null; turn.classList.remove('held'); if (performance.now() - lt > 60 || still) v = 0; kick(); };
+    turn.addEventListener('pointerdown', e => {
+      if (e.button || P.size > 1) return; begin(); P.set(e.pointerId, e); try { turn.setPointerCapture(e.pointerId); } catch {} turn.classList.add('held'); v = 0; far = P.size > 1 ? 99 : 0;
+      if (P.size === 2) { pinch = { d: two().d, z: gz }; px = null; return; }
+      px = lx = sx = e.clientX; ly = e.clientY; lt = performance.now(); if (!zoomed()) ga = a;
+    });
+    turn.addEventListener('pointermove', e => {
+      if (!P.has(e.pointerId)) return; P.set(e.pointerId, e); if (pinch && P.size === 2) { const t = two(); zoomTo(pinch.z * t.d / pinch.d, t.e, true); return; }
+      if (px === null) return; far += Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly);
+      if (zoomed()) { const q = base() * gz; [gx, gy] = fence(gx - (e.clientX - lx) / q, gy - (e.clientY - ly) / q, gz); vx = gx; vy = gy; lx = e.clientX; ly = e.clientY; kick(); return; }
+      if (Math.abs(e.clientX - sx) > 8) whole(); ly = e.clientY; const w = turn.clientWidth, d = (e.clientX - lx) / w * N * 1.15, now = performance.now(); ga += d; v = d * .55 * Math.min(1, 16 / Math.max(4, now - lt)); lx = e.clientX; lt = now; a = ga; kick(); });
+    const up = e => {
+      if (!P.delete(e.pointerId)) return; if (pinch) { if (P.size === 1) { const q = [...P.values()][0]; px = lx = q.clientX; ly = q.clientY; } if (P.size < 2) pinch = null; if (P.size) return; }
+      if (P.size) return; turn.classList.remove('held'); if (px === null) return; px = null; const now = performance.now(); if (now - lt > 60 || still || e.type !== 'pointerup') v = 0;
+      /* two quick taps or clicks in one place zoom in there, or back out */
+      if (far < 8 && e.type === 'pointerup') { if (now - tap < 340 && Math.hypot(e.clientX - tx, e.clientY - ty) < 28) { tap = 0; zoomTo(zoomed() ? 1 : 2.6, e); } else { tap = now; tx = e.clientX; ty = e.clientY; tapAt(tx, ty); } } else tap = 0;
+      kick();
+    };
     turn.addEventListener('pointerup', up); turn.addEventListener('pointercancel', up); turn.addEventListener('dragstart', e => e.preventDefault());
-    turn.addEventListener('keydown', e => { const d = { ArrowLeft: -2, ArrowRight: 2 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); by(d); } });
-    $$('[data-t]', el).forEach(b => b.addEventListener('click', () => by(5 * b.dataset.t)));
+    turn.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowLeft: -2, ArrowRight: 2 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); by(d); } else if (e.key === '+' || e.key === '=') zoomTo(gz * 1.5); else if (e.key === '-') zoomTo(gz / 1.5); else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const up = e.key === 'ArrowUp'; know().then(() => { const l = list; if (l.length) choose(l[(l.indexOf(sel) + (up ? (sel ? -1 : 0) : 1) + l.length) % l.length]); if (zoomed() && sel) { const m = camera()((sel[1] + sel[2]) / 2, (sel[3] + sel[4]) / 2, sel[5] / 2), q = base() * z; [gx, gy] = fence(vx + (m[0] - turn.clientWidth / 2) / q, vy + (m[1] - turn.clientHeight / 2) / q, gz); kick(); } }); } else if (e.key === 'Escape' && (zoomed() || sel)) { e.preventDefault(); e.stopPropagation(); choose(null); zoomTo(1); } });
+    $$('[data-t]', el).forEach(b => b.addEventListener('click', () => by((zoomed() ? 4 : 5) * b.dataset.t)));
     if (range) {
       names = document.createElement('ul'); names.className = 'names'; names.setAttribute('aria-hidden', 'true'); names.innerHTML = [['Parts', 17], ['Solder mask', 42.5], ['Copper', 50], ['Fiberglass', 58.5], ['Copper', 66], ['Solder mask', 72.5]].map(([t, y]) => `<li style="top:${y}%">${t}</li>`).join('');
       const fit = document.createElement('div'); fit.style.cssText = 'position:absolute;inset:0;margin:auto;pointer-events:none'; fit.append(names); turn.append(fit);
       const size = () => { const w = turn.clientWidth, h = turn.clientHeight, s = Math.min(w / 16, h / 10); fit.style.width = s * 16 + 'px'; fit.style.height = s * 10 + 'px'; }; new ResizeObserver(size).observe(turn);
-      range.addEventListener('input', () => { begin(); v = 0; gk = range.value / 100; range.setAttribute('aria-valuetext', gk > .97 ? 'Apart' : gk < .03 ? 'Whole' : Math.round(gk * 100) + '% apart'); kick(); });
+      range.addEventListener('input', () => { begin(); v = 0; gk = range.value / 100; fetchSharp(); range.setAttribute('aria-valuetext', gk > .97 ? 'Apart' : gk < .03 ? 'Whole' : Math.round(gk * 100) + '% apart'); kick(); });
       range.addEventListener('keydown', e => e.stopPropagation()); setTimeout(begin, 400);
     }
     sig?.addEventListener('abort', () => cancelAnimationFrame(raf));
