@@ -1,34 +1,59 @@
-# Alex Vu — portfolio
+# Alex Vu, portfolio
 
-One-page portfolio site for GitHub Pages. Plain HTML, CSS and a little inline JavaScript. No build step.
+Personal site for GitHub Pages. Plain HTML, CSS and JavaScript, with no framework. The finished pages are in this folder and can be edited by hand.
 
-## Structure
-
-```
-index.html              home page (hero, projects, experience, involvement, skills, contact)
-projects/*.html         one page per project (generated from the same template)
-404.html                not-found page
-assets/css/v2.css       all styles (light and dark themes)
-assets/js/v2.js         theme switch, card slideshows, gallery, nav highlight
-assets/fonts/           self-hosted Space Grotesk and IBM Plex Mono
-assets/media/           project photos, videos and logos
-sitemap.xml, robots.txt, .nojekyll
-```
-
-## How projects work
-
-Each project has a card in `index.html` (`article.card`) and its own page in `projects/`. A card with `data-slides` on its `.media` cycles through its photos and videos. Each item can carry a caption in `data-cap`. A video with `data-audio` gets a "Sound on" button. A project page with several `<figure>` items in `.gallery` auto-advances and has arrows.
-
-To add photos or video, put the files in `assets/media/`, then add an `<img>` or `<video>` to the card's `.media` and a `<figure>` to the project page's `.gallery`. Changed media should get a version query such as `?v=2` because browsers cache by file name.
-
-## Local preview
+## What is where
 
 ```
-python3 -m http.server 8765
+index.html               home page
+projects/*.html          one page per project (the home page opens these in a panel)
+404.html                 page-not-found page
+assets/css/site.css      all styles
+assets/js/site.js        cycling cards, project panel, picture viewer, board, motor relay demo
+assets/fonts/            Space Grotesk (OFL license)
+assets/img, assets/video photos, renders and clips
+assets/spin/             the board, 40 frames turning (s00 to s39) and 18 coming apart (o01 to o18)
+tools/build.py           all the wording, and the script that writes the pages
+tools/figs.py            the drawings and charts
+tools/photo.py           gets a new photo ready
+tools/trip.py            crops the SHPE convention photos
+tools/check.py           tests
 ```
 
-Then open http://localhost:8765/
+## Change the text
 
-## Deploy
+All wording is in `tools/build.py`. The six projects are in the `PROJECTS` list. Edit it, then run:
 
-GitHub Pages is currently off. To publish: Settings → Pages → Deploy from branch → `main` / root.
+```
+python3 tools/build.py
+```
+
+This rewrites the pages. If you edit an HTML file by hand, make the same edit in `tools/build.py`, or the next run will undo it.
+
+## Add a photo
+
+```
+python3 tools/photo.py ~/Pictures/relay.jpg relay-bench 0.5 0.6
+```
+
+The two numbers say which part of the photo to keep in view. Then add this line to the project's `stage` list in `tools/build.py`, and to its `cards` list to show it on the home page:
+
+```
+ph('c-relay-bench', 'What the photo shows, for screen readers', 'The caption.', 'relay-bench'),
+```
+
+## Preview and test
+
+```
+python3 -m http.server 8790
+python3 tools/check.py http://localhost:8790/
+```
+
+`check.py` needs Playwright and Google Chrome. It tries the buttons, links, sliders and demos at seven screen sizes, with reduced motion, without JavaScript, and on a phone. Set `AXE` to the path of `axe.min.js` to add an accessibility scan.
+
+## The board pictures
+
+
+## Publish
+
+GitHub Pages serves the `main` branch. This design is on `redesign-v5` until it is merged.
