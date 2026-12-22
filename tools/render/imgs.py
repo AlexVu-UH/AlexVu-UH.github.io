@@ -16,3 +16,4 @@ if __name__=='__main__':
     card(E+'opamp-bench-e.png','opamp-bench',.5,.7); card(E+'opamp-bench-e.png','opamp-supply',.5,.1); card(M+'basketball-finished.jpg','game-finished',.5,.56); card(M+'basketball-inside.jpg','game-inside',.55,.4); card(M+'basketball-cabinet.jpg','game-cabinet',.42,.42)
     card(E+'traffic-light-photo-e.png','lights-photo',.5,.62); card(M+'buck-layout.jpg','board-layout',.5,.5)
     for n in ('game','lights'): card(f'/home/claude/v5/build/card-{n}.png','v-'+n)
+    card(E+'opamp-bench-e.png','opamp-chip',.52,.585,2.0); card(E+'traffic-light-photo-e.png','lights-close',.82,.80,1.75)

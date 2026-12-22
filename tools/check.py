@@ -62,7 +62,7 @@ async def main():
             a = await p.evaluate(idx); await p.wait_for_timeout(9000); c = await p.evaluate(idx); ok('cards cycle by themselves', sum(x != y for x, y in zip(a[:3], c[:3])) >= 2, (a, c))
             ok('pictures in the cards load', await p.evaluate("[...document.querySelectorAll('.pic>img.on')].every(i=>i.complete&&i.naturalWidth>0)"))
             await p.click('[data-pause]'); a = await p.evaluate(idx); await p.wait_for_timeout(6500); ok('the pause button stops them', a == await p.evaluate(idx)); ok('the pause button changes its label', 'Play' in await p.inner_text('[data-pause]'))
-            await p.hover('.card h3 a >> nth=0'); a = await p.evaluate(idx); await p.locator('.card').nth(0).locator('.flip[data-d="1"]').click(); c = await p.evaluate(idx); ok('the arrow changes one card and opens nothing', c[0] == (a[0] + 1) % 4 and c[1:] == a[1:] and not await p.query_selector('.view[open]'), (a, c))
+            await p.hover('.card h3 a >> nth=0'); a = await p.evaluate(idx); await p.locator('.card').nth(0).locator('.flip[data-d="1"]').click(); c = await p.evaluate(idx); ok('the arrow changes one card and opens nothing', c[0] == (a[0] + 1) % 3 and c[1:] == a[1:] and not await p.query_selector('.view[open]'), (a, c))
 
         # ---- opening a project over the page
         async with page() as p:

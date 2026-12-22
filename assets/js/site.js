@@ -38,12 +38,13 @@
       items.forEach((x, j) => x.classList.toggle('on', j === i));
       bars.forEach((b, j) => { b.className = j < i ? 'past' : j === i ? 'now' : ''; b.style.setProperty('--t', (+items[i].dataset.hold || 4.6) + 's'); }); video();
     };
+    if (items.length < 2) segs.remove();
     bars.forEach(b => b.firstChild.addEventListener('animationend', () => show(i + 1)));
-    for (const d of [-1, 1]) { const b = button(d < 0 ? LEFT : RIGHT, '', { className: 'flip', tabIndex: -1 }); b.dataset.d = d; b.setAttribute('aria-hidden', 'true'); b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); show(i + d); }); pic.append(b); }
+    if (items.length > 1) for (const d of [-1, 1]) { const b = button(d < 0 ? LEFT : RIGHT, '', { className: 'flip', tabIndex: -1 }); b.dataset.d = d; b.setAttribute('aria-hidden', 'true'); b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); show(i + d); }); pic.append(b); }
     const card = pic.closest('.card'); let sx = null, sy = 0, slid = false;
     card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; hold(); } }); card.addEventListener('pointerleave', () => { over = false; hold(); });
     card.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; slid = false; }, { passive: true });
-    card.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.6) { slid = true; show(i + (dx < 0 ? 1 : -1)); } }, { passive: true });
+    card.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (items.length > 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.6) { slid = true; show(i + (dx < 0 ? 1 : -1)); } }, { passive: true });
     card.addEventListener('click', e => { if (slid) { slid = false; e.preventDefault(); e.stopPropagation(); } }, true);
     new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) load(items[(i + 1) % items.length]); hold(); }, { threshold: .4 }).observe(pic);
     if (still) pic.classList.add('still');
