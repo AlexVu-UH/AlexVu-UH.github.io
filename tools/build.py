@@ -95,27 +95,27 @@ MARKS = [((61, 88), (74.5, 82), 'The LaunchPad reads the signal, times it and de
 PROJECTS = [
  dict(slug='circuit-breaker', title='Electronic circuit breaker', when='Fall 2026, team of 5',
   desc='A 12 volt circuit breaker with no moving parts, built by a team of five. Alex Vu drew the schematic and took the test readings.',
-  card='Cuts the power when the current gets too high: slowly for a small overload, right away for a big one. No moving parts.', tag='Team of 5, my part', mine='Schematic and test readings', result='Tripped within 4 mA of all three settings',
+  card='I drew the circuit for a breaker with no moving parts. It cuts the power slowly for a small overload and right away for a big one.', tag='My part', mine='Schematic and test readings', result='Tripped within 4 mA of all three settings',
   lead='A breaker with no moving parts. It watches the current going to a load and switches it off when the current gets too high: slowly for a small overload, right away for a big one.',
   keys=[('My part', 'Circuit schematic and test readings'), ('Team', '5 people, Fall 2026'), ('Supply', '12 V DC'), ('Chips', 'LM324 and LM339'), ('Trips at', '50 to 150 mA, adjustable')],
   cards=[ph('c-breaker-main', 'The main breadboard, with chips, resistors and many colored jumper wires', ''), ph('c-breaker-lights', '', ''), ph('c-breaker-both', '', '')],
   stage=[ph('c-breaker-main', 'The main breadboard, with chips, resistors and many colored jumper wires', 'The main circuit, built on a breadboard.', 'breaker-main'),
-         live('breaker', 'breaker_curve', 'Drag the current up. A small overload runs for a moment, a big one is cut right away. Calculated from our schematic with the setting at 100 mA, and shown three times slower.'),
+         live('breaker', 'breaker_curve', 'Drag the current up. A small overload runs for a moment, a big one is cut right away. Calculated from the schematic with the setting at 100 mA, and shown three times slower.'),
          fg('breaker_loop', 'How it decides. The same current signal goes to a fast path and a slow path.'),
-         fg('breaker_trips', 'Measured on the breadboard. Our goal was to trip within 10% of the setting, and all three did.'),
-         fg('breaker_curve', 'How fast it shuts off. The line is calculated from our schematic and the dots are our oscilloscope readings.'),
+         fg('breaker_trips', 'Measured on the breadboard. The goal was to trip within 10% of the setting, and all three did.'),
+         fg('breaker_curve', 'How fast it shuts off. The line is calculated from the schematic and the dots are oscilloscope readings.'),
          ph('c-breaker-lights', 'Close view of a breadboard with a green LED, a red LED and a transistor', 'The indicator board. Green and red LEDs show whether the breaker has tripped.', 'breaker-lights'),
          ph('c-breaker-both', 'Both breadboards joined by jumper wires', 'Both boards wired together.', 'breaker-both')],
   how=['A household breaker uses a strip that bends as it heats for small overloads, and a magnet for big ones. This one does both jobs with analog circuits alone: no processor and no code.', 'A 2 Ω resistor turns the load current into a small voltage. Op-amps boost it, then two circuits judge it: one acts at once, the other waits.'],
-  did=['Drew the circuit schematic. My teammates built the breadboards.', 'Took the test readings with a multimeter and checked them against our 10 written specifications.', 'Resized the load resistors to 100 Ω, 5 W after the first ones overheated.'],
-  went=['With the dial at 50, 100 and 150 mA, it tripped at 54, 102 and 148 mA. Our goal was to be within 10%.', 'It stayed on for 10 minutes at 90% of its trip current. After a trip it stayed off until someone pressed reset.', 'Our team timed the trips with an oscilloscope: 1.03 s at 120% of the trip current, 0.22 s at 200%, and 0.4 ms at 300%.'],
-  nums=[('Trip current', 'Measured 54, 102 and 148 mA, set to 50, 100 and 150 mA'), ('Delayed trip', 'Measured 1.03 s at 120%, 0.45 s at 150% and 0.22 s at 200%'), ('Instant trip', 'Measured 0.40 ms at 300% and 0.32 ms at 350%. Our limit was 1 ms'), ('Load current', 'Measured 115 mA with 100 Ω at 12 V. Calculated: 116 mA'), ('Voltage lost in the switch', 'Measured 0.21 V at 150 mA. Our limit was 0.5 V'), ('Current left after a trip', 'Measured 37 µA. Our limit was 100 µA'), ('Current sensing', '2 Ω resistor: 100 mA gives 0.2 V'), ('Where the instant trip starts', 'About 2.6 times the setting, calculated (5.04 V against 1.95 V)'), ('Test load', '100 Ω, 5 W, which turns 1.4 W into heat at 12 V')],
+  did=['I drew the circuit schematic.', 'I took the test readings with a multimeter and checked them against 10 written specifications.', 'I resized the load resistors to 100 Ω, 5 W after the first ones overheated.'],
+  went=['With the dial at 50, 100 and 150 mA, it tripped at 54, 102 and 148 mA. The goal was to be within 10%.', 'It stayed on for 10 minutes at 90% of its trip current, and after a trip it stayed off until reset.', 'Timed with an oscilloscope, it tripped in 1.03 s at 120% of the trip current, 0.22 s at 200%, and 0.4 ms at 300%.'],
+  nums=[('Trip current', 'Measured 54, 102 and 148 mA, set to 50, 100 and 150 mA'), ('Delayed trip', 'Measured 1.03 s at 120%, 0.45 s at 150% and 0.22 s at 200%'), ('Instant trip', 'Measured 0.40 ms at 300% and 0.32 ms at 350%. The limit was 1 ms'), ('Load current', 'Measured 115 mA with 100 Ω at 12 V. Calculated: 116 mA'), ('Voltage lost in the switch', 'Measured 0.21 V at 150 mA. The limit was 0.5 V'), ('Current left after a trip', 'Measured 37 µA. The limit was 100 µA'), ('Current sensing', '2 Ω resistor: 100 mA gives 0.2 V'), ('Where the instant trip starts', 'About 2.6 times the setting, calculated (5.04 V against 1.95 V)'), ('Test load', '100 Ω, 5 W, which turns 1.4 W into heat at 12 V')],
   note='Percentages are of the current where it trips. The trip times were read with an oscilloscope.'),
 
  dict(slug='power-supply-board', title='12 V to 5 V power supply board', when='May to December 2026',
   desc='A switching power supply board designed to turn 12 volts into 5 volts. Turn it around and take it apart. A KiCad and LTspice project by Alex Vu.',
-  card='Designed to turn 12 volts into a steady 5 volts, like the charger you plug into a car. Turn it and take it apart.', tag='Personal project', mine='First design, schematic, simulation', result='4.95 V at full load, simulated',
-  lead='A small board designed to turn 12 volts into a steady 5 volts, like the charger you plug into a car. I worked out a first version by hand, checked it in simulation and drew the schematic in KiCad.',
+  card='I designed this board to turn 12 volts into a steady 5 volts, like the charger you plug into a car. Turn it and take it apart.', tag='Personal project', mine='First design, schematic, simulation', result='4.95 V at full load, simulated',
+  lead='I designed this small board to turn 12 volts into a steady 5 volts, like the charger you plug into a car. I worked out a first version by hand, checked it in simulation and drew the schematic in KiCad.',
   keys=[('When', 'May to December 2026'), ('Designed for', '12 V in, 5 V out at 2 A'), ('Main chip', 'TPS54331D, a switching regulator'), ('Board', '59.2 by 24.5 mm, two layers, 20 parts'), ('Tools', 'KiCad and LTspice')],
   cards=[ph('c-board', 'The power supply board: green circuit board, two green screw terminals, a large black coil and rows of tiny parts', '', clean=True), ph('c-board-chip', '', ''), ph('c-board-open', '', '', clean=True), ph('c-board-out', '', ''), ph('c-board-top', '', '', clean=True)],
   stage=[spin('Drag to turn it, slide to take it apart, zoom in, or tap any part to see what it does. A render made from the board’s own manufacturing files.'),
@@ -127,15 +127,15 @@ PROJECTS = [
          ph('c-board-out', 'Close render of the output end: two capacitors, the coil and a green screw terminal', 'The output end: the coil, two capacitors and the 5 V terminal. Render.'),
          ph('c-board-top', 'The board seen straight from above', 'The board from above. Render.', '', True)],
   how=['Most electronics need a steady voltage that is different from their supply. A simple linear regulator doing this job would turn 14 watts into heat at 2 A.', 'This one switches instead. The chip turns the 12 V on and off about 570,000 times a second, and a coil and capacitors smooth the pulses into 5 V.'],
-  did=['Worked out a first version by hand at 400 kHz and simulated it in LTspice.', 'Drew the schematic in KiCad, then did the first part placement and routed the power traces.', 'Changed the part values to suit the real chip, which runs at a fixed 570 kHz.', 'Finished the board files and ordered the boards and parts.'],
+  did=['I worked out a first version by hand at 400 kHz and simulated it in LTspice.', 'I drew the schematic in KiCad, did the first part placement and routed the power traces.', 'I changed the part values to suit the real chip, which runs at a fixed 570 kHz.', 'I finished the board files and ordered the boards and parts.'],
   went=['For the first version I estimated 50 mV of output ripple by hand. The simulation gave 48.3 mV.', 'The boards and parts are ordered, so it is not built yet. The numbers here come from calculation and simulation, not bench measurements.'],
   nums=[('Coil', '12 µH'), ('Output capacitors', 'Two of 22 µF'), ('Output voltage', '4.95 V at 2 A, simulated'), ('Output ripple', '2.7 mV, simulated with the final parts'), ('Load jump, 0.5 to 2 A', 'Dips 0.19 V with typical parts and is back within 1% in about 0.3 ms, simulated'), ('Start-up', 'About 4 ms, simulated'), ('Efficiency', 'About 92% at full load, calculated'), ('Board', 'Two copper layers, 1.6 mm thick, 46 ground vias')],
   note='Values for the final version of the board. Its simulations ran in ngspice; LTspice was for the first version.'),
 
  dict(slug='motor-protection-relay', title='Motor protection relay', when='December 2026',
   desc='Overload protection for a small motor on a Texas Instruments LaunchPad. Designed to ignore a normal start and catch a stuck motor. A project by Alex Vu.',
-  card='My next step after the team breaker. Designed to shut off an overloaded or stuck motor, but ignore the surge of a normal start.', tag='Solo project', mine='Direction and bench testing', result='Tripped within milliseconds of the math, on simulated current',
-  lead='My own next step after the team circuit breaker. It watches a motor’s current and shuts the motor off when it is overloaded. The rules live in software, so settings change without rewiring, and it follows the kind of trip curve that real protection relays use.',
+  card='I’m building a relay that shuts off an overloaded or stuck motor but ignores the surge of a normal start.', tag='Solo project', mine='Direction and bench testing', result='Tripped within milliseconds of the math, on simulated current',
+  lead='I wanted to take the circuit breaker a step further. This relay watches a motor’s current and shuts the motor off when it is overloaded. The rules live in software, so settings change without rewiring, and it follows the kind of trip curve that real protection relays use.',
   keys=[('Project', 'Solo, December 2026'), ('My part', 'Direction and bench testing'), ('Runs on', 'Texas Instruments LaunchPad'), ('Firmware', 'ARM assembly, written with AI')],
   cards=[ph('c-relay-bench', 'A red Texas Instruments LaunchPad wired to a breadboard with resistors, a capacitor and an LED', ''), ph('c-relay-launchpad', '', ''), ph('c-relay-parts', '', '')],
   stage=[marked(ph('c-relay-bench', 'A red Texas Instruments LaunchPad wired to a breadboard with resistors, a capacitor and an LED, with six numbered labels', 'My bench test setup.', 'relay-bench'), MARKS),
@@ -145,45 +145,45 @@ PROJECTS = [
          ph('c-relay-launchpad', 'Close view of the red LaunchPad board with jumper wires and a USB cable', 'The LaunchPad that runs the relay.'),
          ph('c-relay-parts', 'Close view of the breadboard with resistors, a capacitor and a red LED', 'The test parts: resistors and a capacitor that make the test signal, and the LED that stands in for the motor.')],
   how=['A motor draws a high current for a moment every time it starts, and that is normal. The same current for longer means the motor is stuck.', 'So the relay times the overload. A short surge passes and a lasting one trips it. The higher the current, the sooner it trips.'],
-  did=['Directed an AI assistant that wrote the firmware.', 'Built the test circuit and ran six bench tests with simulated current signals.', 'Compared every trip with the time the curve predicts.'],
+  did=['I directed an AI assistant that wrote the firmware.', 'I built the test circuit and ran six bench tests with simulated current signals.', 'I compared every trip with the time the curve predicts.'],
   went=['It tripped at 1.93 s and 1.05 s, both within a few milliseconds of the calculated times.', 'After a trip it stays off, and it refuses a reset for 60 seconds.', 'It has not run on a real motor yet.'],
   nums=[('Trip curve', 'IEC standard inverse, a rule used in real protection relays'), ('Small overload, 1.5 times', 'About 1.7 s, calculated'), ('Jam, 3.6 times', 'About 0.5 s, calculated'), ('Bench test, 2.05 times', 'Tripped at 1.934 s. Calculated: 1.932 to 1.936 s'), ('Bench test, 3.7 times', 'Tripped at 1.051 s. Calculated: 1.051 to 1.052 s'), ('Very high current', 'A separate instant trip after three high readings in a row'), ('Current sensing', '0.1 Ω resistor and an amplifier of about 10 times'), ('Backup', 'A 1.6 A fuse. On paper, the relay acts before it')],
   note='The two bench tests ran at a slower test setting and were timed by the LaunchPad itself.'),
 
  dict(slug='op-amp-filter', title='Op-amp filter', when='Spring 2026',
   desc='A high-pass filter built around an LM741 chip, measured from 500 Hz to 500 kHz and compared with the math by Alex Vu.',
-  card='A bench study of how a real chip behaves compared with the math. I measured it at ten frequencies and found where it stops keeping up.', tag='Lab project', mine='Built it and measured it', result='Within 4% of the math up to 20 kHz',
-  lead='A filter built around an LM741 chip. It boosts fast signals and holds back slow ones. I measured it at ten frequencies to see how closely a real chip follows the math, and where it stops keeping up.',
+  card='I built a filter around a real chip, measured it at ten frequencies and found where it stops keeping up with the math.', tag='Lab project', mine='Built it and measured it', result='Within 4% of the math up to 20 kHz',
+  lead='I built this filter around an LM741 chip. It boosts fast signals and holds back slow ones. I measured it at ten frequencies to see how closely a real chip follows the math, and where it stops keeping up.',
   keys=[('When', 'Spring 2026'), ('Gain', 'About 6.7 times, calculated'), ('Corner', 'About 10.6 kHz'), ('Tested', '500 Hz to 500 kHz')],
   cards=[ph('c-opamp-bench', 'The op-amp filter on a breadboard, wired to a bench power supply', ''), ph('c-opamp-chip', '', ''), ph('c-opamp-supply', '', '')],
   stage=[ph('c-opamp-bench', 'The op-amp filter on a breadboard, wired to a bench power supply', 'The circuit on the bench.', 'opamp-bench'),
          live('opamp', 'opamp_chart', 'Drag the frequency. Slow signals barely get through and fast ones come out much bigger. Lines are calculated, dots are my ten readings.'), fg('opamp_circuit', 'The circuit: one chip, one capacitor and two resistors.'),
          ph('c-opamp-supply', 'A bench power supply with a color screen', 'The power supply that ran it.', 'opamp-bench')],
   how=['An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones.', 'The corner is where the output reaches about 70% of its full strength.'],
-  did=['Built the circuit and measured the output at ten frequencies.', 'Recorded the strength and the delay of the output at each one and compared them with the calculated curve.'],
+  did=['I built the circuit and measured the output at ten frequencies.', 'I recorded the strength and the delay of the output at each one and compared them with the calculated curve.'],
   went=['Up to 20 kHz, every reading is within 4% of the math.', 'Above that the chip falls behind: about 10% low at 50 kHz and half the expected output at 100 kHz. Most likely the LM741, an older and slower chip, cannot keep up. The math alone does not show that. Measuring does.', 'The generator was set to 0.3 V peak to peak, but the circuit most likely got 0.6 V, because a generator set for a 50 Ω load gives a circuit like this one about twice what it shows. The comparison uses 0.6 V.'],
   nums=[('Parts', 'LM741, 10 nF capacitor, 1.5 kΩ and 10 kΩ resistors'), ('Gain', '10 kΩ ÷ 1.5 kΩ, about 6.7 times'), ('Corner', '1 ÷ (2π × 1.5 kΩ × 10 nF), about 10.6 kHz'), ('Input', '0.6 V peak to peak, most likely (see above)'), ('Strongest reading', '1.30 V RMS at 20 kHz'), ('Related lab', 'Low-pass, high-pass and notch filters on a breadboard')],
   note=''),
 
  dict(slug='basketball-game', title='Basketball arcade game', when='Fall 2026, team project',
   desc='A tabletop basketball game built by a team of students on a Texas Instruments LaunchPad, with a sensor, a buzzer and a moving defender.',
-  card='A tabletop game my team built. A sensor counts baskets while a moving defender gets in the way.', tag='Team, my part', mine='Ideas, materials, wiring guide', result='It works: counts baskets and keeps time',
-  lead='A tabletop arcade game for our microprocessor systems class. A sensor counts your baskets while a motorized defender swings in front of the hoop.',
+  card='I brainstormed the game, gathered the parts and made the wiring guide. A sensor counts baskets while a moving defender gets in the way.', tag='My part', mine='Ideas, materials, wiring guide', result='It works: counts baskets and keeps time',
+  lead='A tabletop arcade game for my microprocessor systems class. A sensor counts your baskets while a motorized defender swings in front of the hoop.',
   keys=[('My part', 'Ideas, materials, wiring guide and building'), ('When', 'Fall 2026, team project'), ('Runs on', 'Texas Instruments LaunchPad'), ('Sensor', 'Infrared')],
   cards=[vi('card-game.mp4', 'c-v-game-640.webp', 640, 400, '', ''), ph('c-game-cabinet', '', ''), ph('c-game-inside', '', ''), ph('c-game-finished', '', '')],
-  stage=[vi('game-ta.mp4', 'game-ta-poster.webp', 960, 540, 'A teaching assistant plays the game at a classroom bench', 'Our TA playing the game. No sound.'),
+  stage=[vi('game-ta.mp4', 'game-ta-poster.webp', 960, 540, 'A teaching assistant plays the game at a classroom bench', 'A teaching assistant playing the game. No sound.'),
          ph('c-game-inside', 'Inside the game: the hoop above, a LaunchPad board and a breadboard below', 'Inside: the LaunchPad, score LEDs, buttons and buzzer, with the servo above the hoop.', 'game-inside'),
-         vi('game-test.mp4', 'game-test-poster.webp', 480, 854, 'A groupmate tests the finished game on a table', 'Testing right after we got everything working. Has sound.', True),
+         vi('game-test.mp4', 'game-test-poster.webp', 480, 854, 'A groupmate tests the finished game on a table', 'Testing right after it first worked. Has sound.', True),
          ph('c-game-cabinet', 'The cabinet: a snack box with a small hoop and backboard inside', 'The cabinet, built from a snack box.', 'game-cabinet'),
          ph('c-game-finished', 'The finished game, covered in printed photos', 'The finished game.', 'game-finished'), fg('game_blocks', 'What talks to what.')],
   how=['Press a button to start, then score as many baskets as you can before time runs out.', 'An infrared sensor detects each basket, a buzzer sounds on a score and at the end, and a small motor swings a defender paddle above the hoop to make it harder.'],
-  did=['Brainstormed the game idea and gathered the materials.', 'Made the wiring guide for the breadboard.', 'Helped build it with my team. I used AI to help write the code, and my teammates checked and fixed it.'],
-  went=['The finished game works: it counts baskets, keeps time and moves the defender.', 'Our teaching assistant had a turn too.'], nums=[], note=''),
+  did=['I brainstormed the game idea and gathered the materials.', 'I made the wiring guide for the breadboard.', 'I helped build it, and I used AI to help write the code.'],
+  went=['The finished game works: it counts baskets, keeps time and moves the defender.', 'A teaching assistant played it too.'], nums=[], note=''),
 
  dict(slug='traffic-light-controller', title='Traffic light controller', when='Spring 2026, solo',
   desc='Two sets of traffic lights run by basic logic chips on a breadboard, with no microcontroller. A project by Alex Vu.',
-  card='Runs two sets of traffic lights with basic logic chips and no microcontroller.', tag='Solo project', mine='Logic, wiring and testing', result='All ten steps worked as designed',
-  lead='Two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.',
+  card='I built two sets of traffic lights that run on basic logic chips, with no microcontroller.', tag='Solo project', mine='Logic, wiring and testing', result='All ten steps worked as designed',
+  lead='I built two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.',
   keys=[('When', 'Spring 2026, solo project'), ('Memory', '4 flip-flops'), ('Logic', '1 XOR gate and 7 AND gates'), ('Speed', 'About 1 step per second')],
   cards=[vi('card-lights.mp4', 'c-v-lights-640.webp', 640, 400, '', ''), ph('c-lights-close', '', ''), ph('c-lights-photo', '', '')],
   stage=[vi('traffic-light.mp4', 'lights-poster.webp', 720, 1014, 'The breadboard stepping through its light cycle', 'The finished build running at about one step a second. No sound.'),
@@ -191,7 +191,7 @@ PROJECTS = [
          fg('light_cycle', 'The full cycle, and the loop of chips that runs it.'),
          ph('c-lights-photo', 'The breadboard with its jumper wires and a column of green, yellow and red LEDs', 'The breadboard, with the lights on the right.', 'lights-photo')],
   how=['Four flip-flops remember where the lights are in the cycle. A few gates work out the next step and which lights to turn on.', 'If the circuit ever powers up in one of the unused combinations, it returns to the normal cycle by itself within one clock tick.'],
-  did=['Worked out the logic by hand with Boolean algebra and Karnaugh maps.', 'Reduced it to four flip-flops, one XOR gate and seven AND gates.', 'Wired it on a breadboard and ran it at about 1 Hz.'],
+  did=['I worked out the logic by hand with Boolean algebra and Karnaugh maps.', 'I reduced it to four flip-flops, one XOR gate and seven AND gates.', 'I wired it on a breadboard and ran it at about 1 Hz.'],
   went=['Every light behaved as designed.'], nums=[('Steps', '10 of the 16 combinations four flip-flops can hold'), ('Each road', 'Green for 4 steps, yellow for 1, red for 5'), ('Clock', 'About 1 Hz')], note=''),
 ]
 BY = {p['slug']: p for p in PROJECTS}
@@ -256,7 +256,7 @@ def project_body(p, up):
     return f'''<article class="proj" data-slug="{p["slug"]}">
 <div class="lead"><h1 tabindex="-1">{e(p["title"])}</h1><p>{e(p["lead"])}</p>{keys(p["keys"])}</div>
 <div class="stage" data-stage><ul class="frames">{"".join(frame(s, i, up) for i, s in enumerate(p["stage"]))}</ul></div>
-<div class="cols"><section><h2>How it works</h2>{par(p["how"])}</section><section><h2>What I did</h2>{lst(p["did"])}</section><section><h2>How it went</h2>{par(p["went"])}</section></div>
+<div class="cols"><section><h2>How it works</h2>{par(p["how"])}</section><section><h2>What I did</h2>{lst(p["did"])}</section><section><h2>The result</h2>{par(p["went"])}</section></div>
 {nums}
 </article>'''
 
@@ -330,8 +330,8 @@ def home():
 <li><i aria-hidden="true">SPD</i><div><h3>Co-Founder and Technician</h3><p class="at">Sienna Pro Detail, Houston, TX<br>Sep 2020 to Mar 2022</p></div><p>I co-founded and ran a small car detailing business, with scheduling and inventory systems that supported 3 or more vehicles a week, and handled customers and daily operations.</p></li>
 </ul>
 <ul class="orgs">
-<li><img src="assets/img/logo-shpe-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>SHPE at the University of Houston</h3><p>Member of the Society of Hispanic Professional Engineers. I help set up chapter events, and I went to the 2026 SHPE National Convention in Indianapolis.</p></div>{trip()}</li>
-<li><img src="assets/img/logo-aiche-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>AIChE at the University of Houston</h3><p>Member of the American Institute of Chemical Engineers student chapter, and a regular at its events.</p></div></li>
+<li><img src="assets/img/logo-shpe-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>SHPE at the University of Houston</h3><p>I’m a member of the Society of Hispanic Professional Engineers. I help set up chapter events, and I went to the 2026 SHPE National Convention in Indianapolis.</p></div>{trip()}</li>
+<li><img src="assets/img/logo-aiche-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>AIChE at the University of Houston</h3><p>I’m a member of the American Institute of Chemical Engineers student chapter and a regular at its events.</p></div></li>
 </ul>
 </section>
 
