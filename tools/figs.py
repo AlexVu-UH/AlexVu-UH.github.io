@@ -44,15 +44,21 @@ def axes(x0, x1, y0, y1, xt, yt, xl, yl):
     return b + T((x0 + x1) / 2, y0 + 54, xl, 18, 500, INK, 'middle') + T(x0 - 44, y1 - 18, yl, 18, 500, INK)
 
 
+# (current as a multiple of the trip current, seconds until it shut off), read with an oscilloscope, from the team's report
+TIMES = [(1.2, 1.03), (1.5, .45), (2, .22), (3, .0004), (3.5, .00032)]
+
+
 def breaker_curve():
     x0, x1, y0, y1 = 66, 616, 326, 48; sx = lambda m: x0 + (x1 - x0) * m / 4; sy = lambda t: y0 - (y0 - y1) * t / 2
-    pts = [(m / 100, .25 / (m / 100 - 1)) for m in range(113, 260)]
+    pts = [(m / 100, .21 / (m / 100 - 1)) for m in range(110, 260)]
     b = f'<rect x="{sx(2.59):.0f}" y="{y1}" width="{x1 - sx(2.59):.0f}" height="{y0 - y1}" fill="#fbe9e7"/><rect x="{x0}" y="{y1}" width="{sx(1) - x0:.0f}" height="{y0 - y1}" fill="#e8f3ec"/>'
     b += axes(x0, x1, y0, y1, [(sx(m), f'{m}×') for m in (1, 2, 3, 4)], [(sy(t), f'{t:g} s') for t in (.5, 1, 1.5, 2)], 'Current, compared with the setting', 'Time before it shuts off')
     b += f'<path d="M{"L".join(f"{sx(m):.1f} {sy(t):.1f}" for m, t in pts if t < 2)}L{sx(2.59):.1f} {y0}" fill="none" stroke="{BLUE}" stroke-width="4.5" stroke-linejoin="round"/>'
+    b += ''.join(f'<circle cx="{sx(m):.1f}" cy="{sy(t):.1f}" r="8" fill="{COP}" stroke="#fff" stroke-width="2"/>' for m, t in TIMES)
+    b += f'<path d="M330 24H358" stroke="{BLUE}" stroke-width="4.5"/>' + T(366, 30, 'Calculated', 17, 500, BLUE) + f'<circle cx="482" cy="24" r="8" fill="{COP}"/>' + T(498, 30, 'Measured', 17, 500, COP)
     b += T(sx(.5), y1 + 128, 'Stays on', 20, 700, GRN, 'middle') + T(sx(1.36), y1 + 96, 'Small overload:', 19, 700) + T(sx(1.36), y1 + 119, 'waits, then', 19, 400) + T(sx(1.36), y1 + 142, 'shuts off', 19, 400)
     b += T(sx(3.3), y1 + 96, 'Over 2.6×:', 20, 700, RED, 'middle') + T(sx(3.3), y1 + 119, 'off right away', 19, 400, RED, 'middle')
-    return svg(b, 'Chart of current against time. Below the setting the breaker stays on. A small overload shuts off after a delay that gets shorter as the current rises. Above about 2.6 times the setting it shuts off right away.')
+    return svg(b, 'Chart of current against time. Below the setting the breaker stays on. A small overload shuts off after a delay that gets shorter as the current rises. Above about 2.6 times the setting it shuts off right away. Five measured points sit close to the line: 1.03, 0.45 and 0.22 seconds at 1.2, 1.5 and 2 times, and under half a millisecond at 3 and 3.5 times.')
 
 
 # ---------------------------------------------------------------- motor relay
@@ -154,10 +160,29 @@ def light_cycle():
     return svg(b, 'Top: the ten-step cycle. Road A is red for five steps while road B is green for four and yellow for one, then they swap. Bottom: a clock drives four flip-flops, which feed eight logic gates that set the lights and the next step.')
 
 
-ALL = dict(breaker_loop=breaker_loop, breaker_curve=breaker_curve, relay_trace=relay_trace, relay_loop=relay_loop, relay_curve=relay_curve, buck_waves=buck_waves, load_step=load_step, opamp_circuit=opamp_circuit, game_blocks=game_blocks, light_cycle=light_cycle)
+# (dial setting, current where it tripped) in mA, from the multimeter readings Alex sent on 22 December 2026
+TRIPS = [(50, 54), (100, 102), (150, 148)]
 
 
-# (frequency in Hz, multimeter reading in V rms) from the lab, with the input set to 0.300 V peak to peak
+def breaker_trips():
+    """Each dial setting: the band it was allowed to trip in, and where it did."""
+    x0, x1, y0, y1 = 118, 616, 326, 48; x = lambda i: x0 + (x1 - x0) * i / 180
+    b = ''.join(f'<line x1="{x(v):.0f}" x2="{x(v):.0f}" y1="{y1}" y2="{y0}" stroke="#e3e8ef" stroke-width="1.5"/>' + T(x(v), y0 + 26, f'{v}', 17, 400, SOFT, 'middle') for v in (0, 50, 100, 150))
+    b += f'<line x1="{x0}" x2="{x1}" y1="{y0}" y2="{y0}" stroke="{INK}" stroke-width="2"/>' + T((x0 + x1) / 2, y0 + 54, 'Current where it tripped, in mA', 18, 500, INK, 'middle') + T(20, 30, 'Dial set to', 18, 500, INK)
+    for i, (s, m) in enumerate(TRIPS):
+        y = y1 + 46 + i * 92
+        b += T(20, y + 7, f'{s} mA', 20, 700) + f'<rect x="{x(.9 * s):.1f}" y="{y - 24}" width="{x(1.1 * s) - x(.9 * s):.1f}" height="48" fill="#d3eadc"/><line x1="{x(s):.1f}" x2="{x(s):.1f}" y1="{y - 24}" y2="{y + 24}" stroke="{GRN}" stroke-width="2.5"/>'
+        b += f'<circle cx="{x(m):.1f}" cy="{y}" r="9" fill="{COP}" stroke="#fff" stroke-width="2"/>' + (T(x(1.1 * s) + 12, y + 7, f'{m} mA', 20, 700, COP) if s < 150 else T(x(.9 * s) - 12, y + 7, f'{m} mA', 20, 700, COP, 'end'))
+    b += f'<rect x="330" y="14" width="22" height="18" fill="#d3eadc"/>' + T(360, 30, 'Allowed', 17, 500, GRN) + f'<circle cx="462" cy="23" r="8" fill="{COP}"/>' + T(478, 30, 'Measured', 17, 500, COP)
+    return svg(b, 'Chart of the measured trip currents. With the dial at 50, 100 and 150 milliamps the breaker tripped at 54, 102 and 148 milliamps. All three are inside the allowed band of plus or minus 10 percent.')
+
+
+ALL = dict(breaker_trips=breaker_trips, breaker_loop=breaker_loop, breaker_curve=breaker_curve, relay_trace=relay_trace, relay_loop=relay_loop, relay_curve=relay_curve, buck_waves=buck_waves, load_step=load_step, opamp_circuit=opamp_circuit, game_blocks=game_blocks, light_cycle=light_cycle)
+
+
+# (frequency in Hz, multimeter reading in V rms) from the lab. The generator was set to 0.300 V peak to peak; Alex believes the circuit got twice that
+# (a 50 ohm setting into a high-impedance input), and the readings fit it, so the gain is worked out with 0.6 V.
+VIN = .6
 READINGS = [(500, .068), (1000, .136), (2000, .268), (5000, .619), (10610, 1.036), (20000, 1.297), (50000, 1.248), (100000, .715), (200000, .353), (500000, .107)]
 
 
@@ -168,9 +193,9 @@ def opamp_chart():
     ideal = lambda f: 10 / 1.5 / math.sqrt(1 + (10610 / f) ** 2)
     b = axes(x0, x1, y0, y1, [(x(f), s) for f, s in ((1e3, '1 kHz'), (1e4, '10 kHz'), (1e5, '100 kHz'))], [(y(g), f'{g:g}×') for g in (.5, 1, 2, 5, 10)], 'Frequency', 'Output compared with input')
     b += f'<path d="M{"L".join(f"{x(f):.1f} {y(ideal(f)):.1f}" for f in [f0 * (f1 / f0) ** (i / 90) for i in range(91)] if ideal(f) >= g0)}" fill="none" stroke="{BLUE}" stroke-width="4.5" stroke-linejoin="round"/>'
-    b += ''.join(f'<circle cx="{x(f):.1f}" cy="{y(v * 2 * math.sqrt(2) / .3):.1f}" r="7.5" fill="{COP}" stroke="#fff" stroke-width="2"/>' for f, v in READINGS)
-    b += T(x(4300), y(1.05), 'Calculated', 19, 700, BLUE) + T(x(1650), y(5.6), 'My readings', 19, 700, COP, 'end')
-    return svg(b, 'Chart of output strength against frequency. The calculated line rises until the 10.6 kilohertz corner, then levels off at about 6.7 times. The ten readings follow the same shape about twice as high up to 20 kilohertz, then fall.')
+    b += ''.join(f'<circle cx="{x(f):.1f}" cy="{y(v * 2 * math.sqrt(2) / VIN):.1f}" r="7.5" fill="{COP}" stroke="#fff" stroke-width="2"/>' for f, v in READINGS)
+    b += T(x(4300), y(1.05), 'Calculated', 19, 700, BLUE) + T(x(135000), y(3.05), 'My readings', 19, 700, COP)
+    return svg(b, 'Chart of output strength against frequency. The calculated line rises until the 10.6 kilohertz corner, then levels off at about 6.7 times. The ten readings sit on the line up to 20 kilohertz, then fall away below it.')
 
 
 ALL['opamp_chart'] = opamp_chart
