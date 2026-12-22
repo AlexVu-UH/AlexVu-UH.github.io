@@ -1,5 +1,5 @@
 """Turn a KiCad Gerber X2 set into plain vector data (per net, per part).
-Usage: python3 tools/gerber.py FOLDER   (needs the shapely package). Writes assets/js/board.json."""
+Usage: python3 tools/gerber.py FOLDER   (needs the shapely package). Writes tools/render/board.json."""
 import glob, os, re, json, math, sys
 from collections import defaultdict
 from shapely.geometry import Polygon, LineString, Point, MultiPolygon, box
@@ -7,7 +7,7 @@ from shapely.ops import unary_union
 from shapely import affinity
 
 SRC = glob.glob(os.path.join(sys.argv[1], '*.GTL'))[0][:-3]
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'js', 'board.json')
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools', 'render', 'board.json')
 R = 20  # arc resolution
 
 

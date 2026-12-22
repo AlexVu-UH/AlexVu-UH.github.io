@@ -1,117 +1,128 @@
-"""Behavior checks for the site. Usage: python3 tools/check.py http://localhost:8790/
-For the accessibility scan, set AXE to the path of axe.min.js (npm package axe-core)."""
-import os, sys, re, pathlib
-from playwright.sync_api import sync_playwright
-U=sys.argv[1]; ROOT=pathlib.Path(__file__).resolve().parent.parent
-AXE=pathlib.Path(os.environ.get('AXE','node_modules/axe-core/axe.min.js'))
-GL=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']
-PAGES=['index.html','404.html']+['projects/'+p.name for p in sorted((ROOT/'projects').glob('*.html'))]
-bad=0
-def ok(name,cond,info=''):
-    global bad; bad+=not cond; print(('pass ' if cond else 'FAIL ')+name+(f'  [{info}]' if info!='' else ''))
-def links():
-    miss=[]
-    for p in PAGES:
-        t=(ROOT/p).read_text(); base=(ROOT/p).parent
-        ids=set(re.findall(r'\bid="([^"]+)"',t)); 
-        if len(ids)!=len(re.findall(r'\bid="([^"]+)"',t)): miss.append(p+': repeated id')
-        refs=re.findall(r'(?:href|src|poster)="([^"]+)"',t)+[u.split()[0] for s in re.findall(r'srcset="([^"]+)"',t) for u in s.split(',')]
+"""Behavior checks for the site.
+Usage: python3 -m http.server 8790 &  then  python3 tools/check.py http://localhost:8790/
+Needs Playwright and Chrome. Set AXE=/path/to/axe.min.js to add the accessibility pass."""
+import sys, os, re, glob, asyncio, contextlib
+from playwright.async_api import async_playwright
+BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8790/').rstrip('/') + '/'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); AXE = os.environ.get('AXE'); fails = []; count = 0
+SLUGS = ['circuit-breaker', 'power-supply-board', 'motor-protection-relay', 'op-amp-filter', 'basketball-game', 'traffic-light-controller']
+
+
+def ok(name, cond, info=''):
+    global count; count += 1
+    print(('ok   ' if cond else 'FAIL ') + name + (f'  [{info}]' if info != '' and not cond else ''), flush=True)
+    if not cond: fails.append(name)
+
+
+def files():
+    miss = []; used = set()
+    for f in glob.glob(ROOT + '/*.html') + glob.glob(ROOT + '/projects/*.html'):
+        t = open(f).read(); d = os.path.dirname(f)
+        refs = re.findall(r'(?:src|href|poster|data-src)="([^"]+)"', t) + [u.split()[0] for s in re.findall(r'(?:srcset|imagesrcset)="([^"]+)"', t) for u in s.split(', ')]
         for r in refs:
-            if re.match(r'(https?:|mailto:|data:)',r): continue
-            f,_,h=r.partition('#'); q=(base/f) if not f.startswith('/') else ROOT/f[1:]
-            if not f: tgt=t
-            else:
-                if q.is_dir(): q=q/'index.html'
-                if not q.exists(): miss.append(f'{p} -> {r}'); continue
-                tgt=q.read_text() if q.suffix=='.html' else ''
-            if h and f'id="{h}"' not in tgt: miss.append(f'{p} -> {r} (no such id)')
-    ok('every local link, picture and anchor exists',not miss,miss or '')
-links()
-with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=GL)
-    errs=[]
-    def page(w=1440,h=900,**k):
-        c=b.new_context(viewport={'width':w,'height':h},**k); p=c.new_page(); p.on('pageerror',lambda e:errs.append(str(e))); p.on('console',lambda m:errs.append(m.text) if m.type=='error' else None); return c,p
-    # home
-    c,p=page(permissions=['clipboard-read','clipboard-write']); p.goto(U+'index.html'); p.wait_for_selector('.is3d',timeout=60000)
-    ok('home: 3D board starts',True)
-    d=p.locator('.demo'); d.scroll_into_view_if_needed(); say=p.locator('.demo .say span')
-    p.click('[data-try=big]'); p.wait_for_function("document.querySelector('.demo').dataset.s=='trip'",timeout=60000); ok('relay demo: jam trips',True,say.inner_text())
-    p.click('[data-try=surge]'); p.wait_for_function("document.querySelector('.demo .say span').textContent.includes('kept running')",timeout=60000); ok('relay demo: normal start keeps running',True,say.inner_text())
-    p.click('[data-try=mild]'); p.wait_for_function("document.querySelector('.demo').dataset.s=='trip'",timeout=90000); ok('relay demo: small overload trips late',True,say.inner_text())
-    p.locator('.demo [name=load]').focus(); [p.keyboard.press('ArrowLeft') for _ in range(9)]; p.wait_for_timeout(300); ok('relay demo: slider works from keyboard',d.get_attribute('data-s')!='trip',say.inner_text())
-    for k in ('vin','sw','vout','gnd'):
-        p.click(f'button[data-net={k}]'); ok(f'copper map: {k}',p.locator('.netmap').first.get_attribute('data-on')==k and p.locator(f'button[data-net={k}]').get_attribute('aria-pressed')=='true')
-    p.click('button[data-net=gnd]'); ok('copper map: second click clears',p.locator('.netmap').first.get_attribute('data-on') is None)
-    p.click('[data-copy]'); p.wait_for_timeout(200); ok('email copies',p.evaluate('navigator.clipboard.readText()')=='avu77329@gmail.com')
-    p.locator('video[data-clip]').scroll_into_view_if_needed(); p.wait_for_timeout(1200); ok('clip plays on screen',not p.evaluate("document.querySelector('video[data-clip]').paused"))
-    p.click('.play'); p.wait_for_timeout(200); ok('clip pauses',p.evaluate("document.querySelector('video[data-clip]').paused"))
-    p.goto(U+'index.html#projects'); p.wait_for_timeout(900); y=p.evaluate("document.querySelector('#projects').getBoundingClientRect().top"); ok('Projects link lands on the section',-5<y<140,round(y))
-    p.keyboard.press('Home'); p.reload(); p.wait_for_timeout(300); p.keyboard.press('Tab'); ok('first Tab is the skip link','skip' in p.evaluate("(document.activeElement.className+document.activeElement.textContent).toLowerCase()"))
-    c.close()
-    # breaker page
-    c,p=page(); p.goto(U+'projects/circuit-breaker.html'); p.click('[data-try=big]'); p.wait_for_function("document.querySelector('.demo').dataset.s=='trip'",timeout=60000); ok('breaker demo: big overload',True,p.locator('.demo .say span').inner_text())
-    p.click('[data-try=mild]'); p.wait_for_function("document.querySelector('.demo .say span').textContent.includes('seconds')",timeout=90000); ok('breaker demo: small overload',True,p.locator('.demo .say span').inner_text())
-    p.locator('a[data-zoom]').first.click(); ok('pictures open full screen',p.evaluate("document.querySelector('dialog').open")); n=p.locator('.box .bar span').inner_text(); p.keyboard.press('ArrowRight'); n2=p.locator('.box .bar span').inner_text(); p.keyboard.press('Escape'); ok('arrow keys and Esc work',n!=n2 and not p.evaluate("document.querySelector('dialog').open"),f'{n} -> {n2}')
-    ok('focus returns to the picture',p.evaluate("document.activeElement.matches('a[data-zoom]')")); c.close()
-    # board page
-    c,p=page(); p.goto(U+'projects/power-supply-board.html'); p.wait_for_selector('.viewer.is3d',timeout=60000)
-    def shot(): return p.locator('.viewer').screenshot()
-    p.wait_for_timeout(800); a=shot(); p.locator('.viewer canvas').focus(); [p.keyboard.press('ArrowRight') for _ in range(4)]; p.wait_for_timeout(700); z=shot(); ok('board turns with arrow keys',a!=z)
-    x=p.locator('.viewer').bounding_box(); p.mouse.move(x['x']+700,x['y']+300); p.mouse.down(); p.mouse.move(x['x']+560,x['y']+320,steps=4); p.mouse.up(); p.wait_for_timeout(1500); a=shot(); ok('board turns with drag',a!=z)
-    p.locator('.slide input').fill('100'); p.wait_for_timeout(3500); z=shot(); ok('slider takes the board apart',a!=z); c.close()
-    ok('no script errors',not errs,errs or ''); errs.clear()
-    # fallbacks
-    c,p=page(reduced_motion='reduce'); p.goto(U+'index.html'); p.wait_for_timeout(1500); ok('reduced motion: no 3D, still picture shown',p.locator('.is3d').count()==0 and p.evaluate("document.querySelector('.poster img').naturalWidth>0"))
-    ok('reduced motion: name and facts on the first screen',p.evaluate("(()=>{const r=document.querySelector('.hello h1').getBoundingClientRect(),f=document.querySelector('.facts').getBoundingClientRect(),a=document.querySelector('.apart h2').getBoundingClientRect();return r.top>40&&r.bottom<innerHeight&&f.bottom<=innerHeight+2&&a.top>=innerHeight-2})()")); p.goto(U+'projects/traffic-light-controller.html'); p.wait_for_timeout(600); ok('reduced motion: clip stays paused',p.evaluate("document.querySelector('video').paused")); c.close()
-    c,p=page(java_script_enabled=False); p.goto(U+'index.html'); p.wait_for_timeout(500); ok('no JavaScript: text present','Hiring interns' in p.inner_text('body'),p.locator('body').bounding_box()['height']); c.close()
-    c,p=page(); p.goto(U+'index.html'); p.wait_for_selector('.is3d',timeout=60000); p.evaluate('__board.settle(.4)'); o=p.evaluate("[getComputedStyle(document.querySelector('.facts')).opacity,getComputedStyle(document.querySelector('.apart>div')).opacity]"); p.evaluate('__board.settle(1)'); o+=p.evaluate("[getComputedStyle(document.querySelector('.apart>div')).opacity]"); ok('text clears the moving board, then returns',o==['0','0','1'],o); c.close()
-    # bugs found in review, kept as tests
-    c,p=page(); p.goto(U+'index.html'); p.wait_for_selector('.is3d',timeout=60000); p.wait_for_timeout(2500); stuck=0
-    for _ in range(6):
-        p.evaluate("(()=>{const r=document.documentElement;r.style.scrollBehavior='auto';scrollTo(0,5000);return new Promise(f=>setTimeout(()=>{scrollTo(0,0);f()},60))})()"); 
-        try: p.wait_for_function("+getComputedStyle(document.querySelector('.facts')).opacity>.98",timeout=9000)
-        except Exception: stuck+=1
-    ok('opening recovers after a fast jump down and up',stuck==0,stuck or '')
-    p.evaluate("window.__x=document.querySelector('.stick canvas').getContext('webgl2').getExtension('WEBGL_lose_context');__x.loseContext()"); p.wait_for_timeout(400); a=p.locator('.is3d').count(); p.evaluate('__x.restoreContext()'); p.wait_for_timeout(1200); ok('lost 3D context: still picture, then the board again',a==0 and p.locator('.is3d').count()==1)
-    p.evaluate("document.querySelector('.demo').scrollIntoView({block:'center'})"); p.evaluate("(()=>{const l=document.querySelector('.demo [name=load]');l.value=1.5;l.dispatchEvent(new Event('input'));window.__t=performance.now();setTimeout(()=>{l.value=4;l.dispatchEvent(new Event('input'))},1300);const say=document.querySelector('.demo .say span');new MutationObserver(()=>{if(say.textContent.startsWith('Shut'))window.__e=(performance.now()-__t)/1000}).observe(say,{childList:true,characterData:true,subtree:true})})()")
-    p.wait_for_function('window.__e',timeout=60000); s=float(re.search(r'([\d.]+) sec',p.locator('.demo .say span').inner_text()).group(1)); ok('demo reports the time that really passed',s>1.0,f"{s} s shown, {p.evaluate('__e'):.1f} s on the clock")
-    p.evaluate('scrollTo(0,document.documentElement.scrollHeight)'); p.wait_for_timeout(500); ok('menu marks Contact at the page end',p.evaluate("document.querySelector('.top nav a[aria-current]').textContent")=='Contact'); c.close()
-    c,p=page(390,844,has_touch=True,is_mobile=True); p.goto(U+'index.html'); p.wait_for_selector('.is3d',timeout=60000); p.evaluate("document.documentElement.style.scrollBehavior='auto';scrollTo(0,420)"); p.wait_for_timeout(1500)
-    ok('phone: hidden link cannot be tapped',p.evaluate("(()=>{const a=document.querySelector('.apart .go'),r=a.getBoundingClientRect();return getComputedStyle(a).pointerEvents=='none'||r.top>innerHeight})()"))
-    p.goto(U+'projects/circuit-breaker.html'); p.locator('a[data-zoom]').first.tap(); p.wait_for_timeout(400); cdp=c.new_cdp_session(p)
-    def swipe(x0,x1):
-        cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x0,'y':420}]})
-        for i in range(1,9): cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x0+(x1-x0)*i/8,'y':420}]})
-        cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]}); p.wait_for_timeout(300)
-    n=p.locator('.box .bar span').inner_text(); swipe(320,60); n2=p.locator('.box .bar span').inner_text(); swipe(60,320); ok('phone: swipe moves between pictures and stays on the page',n!=n2 and 'circuit-breaker' in p.url,f'{n} -> {n2}'); c.close()
-    c,p=page(1280,800); p.goto(U+'projects/circuit-breaker.html'); p.locator('a[data-zoom]').first.click(); y=p.evaluate('scrollY'); p.mouse.move(600,400); p.mouse.wheel(0,900); p.wait_for_timeout(400); ok('page does not scroll behind the picture viewer',p.evaluate('scrollY')==y); c.close()
-    c,p=page(); p.goto(U+'projects/power-supply-board.html'); p.wait_for_selector('.viewer.is3d',timeout=60000); p.locator('.slide input').focus(); p.keyboard.press('Shift+Tab'); ok('3D board shows keyboard focus',p.evaluate("document.activeElement.tagName=='CANVAS'&&getComputedStyle(document.querySelector('.viewer'),'::after').borderTopWidth=='2px'")); c.close()
-    # opening screen: words never touch the board, and the facts are on screen, at sizes that once failed
-    for w,h in ((390,844),(390,664),(375,553),(360,740),(844,390),(667,375),(768,1024),(1024,768),(1092,500),(1280,640),(1440,900),(2560,1440)):
-        c,p=page(w,h); p.goto(U+'index.html'); p.wait_for_selector('.is3d',timeout=60000)
-        r=p.evaluate("""async()=>{__board.settle(0);await new Promise(f=>setTimeout(f,300));const c=document.querySelector('.stick canvas'),g=document.createElement('canvas');g.width=innerWidth;g.height=innerHeight;const x=g.getContext('2d',{willReadFrequently:true});__board.settle(0);x.drawImage(c,0,0,g.width,g.height);
-          const hit=[];for(const s of ['.hello h1','.hello p','.hello .btn','.hello .btn.line','.facts div:nth-child(1)','.facts div:nth-child(2)','.facts div:nth-child(3)','.facts div:nth-child(4)']){const e=document.querySelector(s),q=document.createRange();q.selectNodeContents(e);const b=s.includes('btn')?e.getBoundingClientRect():q.getBoundingClientRect();if(b.bottom>innerHeight+2)hit.push(s+' off screen');const d=x.getImageData(Math.max(0,b.left),Math.max(0,b.top),Math.max(1,b.width),Math.max(1,b.height)).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>200)n++;if(n>40)hit.push(s+' on the board')}return hit}""")
-        ok(f'opening at {w}x{h}: words clear of the board',not r,r or ''); c.close()
-    # layout and accessibility
-    for w,h in ((320,640),(390,844),(768,1024),(1024,768),(1440,900),(1920,1080)):
-        over=[]; tiny=set()
-        for f in PAGES:
-            c,p=page(w,h,reduced_motion='reduce'); p.goto(U+f); p.wait_for_timeout(150)
-            if p.evaluate('document.documentElement.scrollWidth')>w: over.append(f)
-            if w==390: tiny|=set(p.evaluate("""[...document.querySelectorAll('button,input,nav a,.btn,.go')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<24).map(e=>e.outerHTML.slice(0,60))"""))
-            c.close()
-        ok(f'no sideways scrolling at {w}px',not over,over or '')
-        if w==390: ok('touch targets at least 24px tall',not tiny,tiny or '')
-    for w,h in ((1440,900),(390,844)) if AXE.exists() else ():
-        tot={}
-        for f in PAGES:
-            c,p=page(w,h,reduced_motion='reduce'); p.goto(U+f); p.add_script_tag(path=str(AXE)); r=p.evaluate("axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']})")
-            for v in r['violations']: tot.setdefault(v['id'],[]).append((f,v['nodes'][0]['html'][:110],len(v['nodes'])))
-            c.close()
-        ok(f'axe accessibility scan, all pages at {w}px',not tot,tot or '')
-    b.close()
-    # no WebGL at all
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--disable-gpu','--disable-3d-apis']); p=b.new_page(viewport={'width':1440,'height':900}); p.goto(U+'index.html'); p.wait_for_timeout(1500)
-    ok('no WebGL: still picture shown',p.locator('.is3d').count()==0 and p.evaluate("getComputedStyle(document.querySelector('.poster')).display!='none'")); ok('no WebGL: name and facts on the first screen',p.evaluate("(()=>{const r=document.querySelector('.hello h1').getBoundingClientRect(),f=document.querySelector('.facts').getBoundingClientRect(),a=document.querySelector('.apart h2').getBoundingClientRect();return r.top>40&&r.bottom<innerHeight&&f.bottom<=innerHeight+2&&a.top>=innerHeight-2})()")); b.close()
-print('\nfailed:',bad)
+            if re.match(r'(https?:|mailto:|#|data:)', r) or r == '/': continue
+            q, _, h = r.partition('#'); p = os.path.normpath(ROOT + q if q.startswith('/') else os.path.join(d, q)); used.add(p)
+            if not os.path.exists(p): miss.append((os.path.basename(f), r))
+            elif h and p.endswith('.html') and f'id="{h}"' not in open(p).read(): miss.append((os.path.basename(f), r))
+    ok('every link and file exists', not miss, miss[:4])
+    un = [os.path.basename(p) for p in glob.glob(ROOT + '/assets/img/*') + glob.glob(ROOT + '/assets/video/*') if p not in used and 'share' not in p]
+    ok('no unused pictures or videos', not un, un[:8])
+    t = ' '.join(re.sub(r'<(script|style)[^>]*>.*?</\1>', '', open(f).read(), flags=re.S) for f in glob.glob(ROOT + '/index.html') + glob.glob(ROOT + '/projects/*.html')); words = re.sub(r'<[^>]+>', ' ', t)
+    ok('no em dashes, no leftover words', not re.search('\u2014|lorem|TODO|undefined|None\\b|synchronous', words), re.findall('.{20}(?:\u2014|TODO|undefined|None\\b|synchronous).{20}', words)[:3])
+
+
+async def main():
+    files()
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox', '--disable-gpu'])
+
+        @contextlib.asynccontextmanager
+        async def page(w=1440, h=900, path='', **k):
+            c = await b.new_context(viewport=dict(width=w, height=h), **k); p = await c.new_page(); p.errs = []
+            p.on('pageerror', lambda e: p.errs.append(str(e)[:200])); p.on('console', lambda m: p.errs.append(m.text[:200]) if m.type == 'error' else None)
+            await p.goto(BASE + path, wait_until='load')
+            try: yield p
+            finally: await c.close()
+        phone = dict(w=390, h=844, has_touch=True, is_mobile=True)
+        opened = '.view[open] .stage[data-ready]'
+
+        # ---- layout
+        for w, h in ((1440, 900), (1920, 1080), (1100, 800), (820, 1180), (390, 844), (320, 640), (844, 390)):
+            for path in ['', 'projects/power-supply-board.html', 'projects/motor-protection-relay.html']:
+                async with page(w, h, path) as p:
+                    await p.wait_for_timeout(250); over = await p.evaluate("""()=>{const W=document.documentElement.clientWidth,out=[];if(document.documentElement.scrollWidth>W)out.push('page '+document.documentElement.scrollWidth);for(const e of document.querySelectorAll('h1,h2,h3,p,a,button,dd,dt,li,td,th,summary')){const r=e.getBoundingClientRect();if(r.width&&r.right>W+1&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('.names,.skip'))out.push(e.tagName+' '+e.textContent.slice(0,30))}return out.slice(0,3)}""")
+                    ok(f'nothing runs off the side, {w}x{h} /{path}', not over and not p.errs, over + p.errs)
+        async with page() as p:
+            m = await p.evaluate("[document.querySelector('.cards').getBoundingClientRect().bottom/innerHeight,document.documentElement.scrollHeight/innerHeight,document.querySelector('.cards').getBoundingClientRect().top/innerHeight]")
+            ok('all six projects within two screens', m[0] < 2, m); ok('home page under four screens', m[1] < 4, m); ok('project pictures start on the first screen', m[2] < .85, m)
+
+        # ---- cards
+        async with page() as p:
+            await p.evaluate("document.querySelector('.cards').scrollIntoView({behavior:'instant'})"); idx = "[...document.querySelectorAll('.pic')].map(p=>[...p.children].findIndex(x=>x.classList.contains('on')))"
+            a = await p.evaluate(idx); await p.wait_for_timeout(9000); c = await p.evaluate(idx); ok('cards cycle by themselves', sum(x != y for x, y in zip(a[:3], c[:3])) >= 2, (a, c))
+            ok('pictures in the cards load', await p.evaluate("[...document.querySelectorAll('.pic>img.on')].every(i=>i.complete&&i.naturalWidth>0)"))
+            await p.click('[data-pause]'); a = await p.evaluate(idx); await p.wait_for_timeout(6500); ok('the pause button stops them', a == await p.evaluate(idx)); ok('the pause button changes its label', 'Play' in await p.inner_text('[data-pause]'))
+            await p.hover('.card h3 a >> nth=0'); a = await p.evaluate(idx); await p.locator('.card').nth(0).locator('.flip[data-d="1"]').click(); c = await p.evaluate(idx); ok('the arrow changes one card and opens nothing', c[0] == (a[0] + 1) % 4 and c[1:] == a[1:] and not await p.query_selector('.view[open]'), (a, c))
+
+        # ---- opening a project over the page
+        async with page() as p:
+            await p.evaluate("scrollTo({top:600,behavior:'instant'})"); await p.locator('.card').nth(1).locator('.txt p').first.click(force=True); await p.wait_for_selector(opened); await p.wait_for_timeout(600)
+            ok('clicking a card opens it over the page', await p.evaluate("location.hash==='#power-supply-board'&&scrollY===600&&document.querySelector('.view h1').textContent.includes('power supply')"))
+            ok('focus moves into the project', await p.evaluate("document.querySelector('.view').contains(document.activeElement)"))
+            await p.mouse.move(700, 850); await p.mouse.wheel(0, 3000); await p.wait_for_timeout(300); ok('the page behind does not scroll', await p.evaluate("scrollY===600&&document.querySelector('.vbody').scrollTop>50"))
+            await p.click('[data-go="1"]'); await p.wait_for_function("document.querySelector('.view h1')?.textContent.includes('Motor')"); ok('next shows the next project from the top', await p.evaluate("location.hash==='#motor-protection-relay'&&document.querySelector('.vbody').scrollTop===0"))
+            await p.keyboard.press('Escape'); await p.wait_for_timeout(500); ok('Escape closes it in the same place', await p.evaluate("!document.querySelector('.view[open]')&&location.hash===''&&scrollY===600"), await p.evaluate("[location.hash,scrollY]"))
+            ok('focus returns to the card', await p.evaluate("document.activeElement.dataset.open==='power-supply-board'"), await p.evaluate("document.activeElement.outerHTML.slice(0,90)"))
+            await p.locator('.card h3 a').nth(0).focus(); await p.keyboard.press('Enter'); await p.wait_for_selector(opened); await p.wait_for_timeout(500); await p.go_back(); await p.wait_for_timeout(500); ok('the Back button closes it', await p.evaluate("!document.querySelector('.view[open]')&&!!document.querySelector('.cards')"))
+            await p.go_forward(); await p.wait_for_selector(opened); ok('the Forward button opens it again', True); await p.wait_for_timeout(400); await p.mouse.click(8, 450); await p.wait_for_timeout(400); ok('clicking outside closes it', not await p.query_selector('.view[open]')); ok('no script errors', not p.errs, p.errs)
+        async with page(path='index.html#op-amp-filter') as p: await p.wait_for_selector(opened); ok('a shared link opens the project', 'Op-amp' in await p.inner_text('.view h1')); await p.click('[data-x]'); await p.wait_for_timeout(300); ok('and closes to the home page', await p.evaluate("location.hash===''&&!document.querySelector('.view[open]')"))
+        async with page() as p:
+            await p.route('**/projects/*.html', lambda r: r.abort() if r.request.resource_type == 'fetch' else r.continue_()); await p.locator('.card h3 a').nth(0).click(); await p.wait_for_url('**/projects/circuit-breaker.html'); ok('if loading fails, the link still goes to the page', True)
+
+        # ---- stage
+        for s in SLUGS:
+            async with page(path=f'projects/{s}.html') as p:
+                await p.wait_for_selector('.stage[data-ready]'); n = await p.locator('.thumbs button').count(); bad = []
+                for i in range(n):
+                    await p.locator('.thumbs button').nth(i).click(); await p.wait_for_timeout(260)
+                    r = await p.evaluate("""()=>{const f=document.querySelectorAll('.fr.on');if(f.length!==1)return 'frames '+f.length;const im=f[0].querySelector('.shot img');if(im&&!(im.complete&&im.naturalWidth))return 'picture';const v=f[0].querySelector('video');if(v&&v.error)return 'video';const r=f[0].querySelector('.box').getBoundingClientRect();return r.width>500&&r.height>300?'':'size '+r.width+' '+r.height}""")
+                    if r: bad.append((i, r))
+                ok(f'{s}: all {n} pictures show', n >= 3 and not bad and not p.errs, bad + p.errs)
+        async with page(path='projects/circuit-breaker.html') as p: await p.click('.fr.on .shot'); await p.wait_for_timeout(300); ok('a picture opens full screen', await p.evaluate("document.querySelector('.zoom[open] img').naturalWidth>1000")); await p.keyboard.press('Escape'); await p.wait_for_timeout(200); ok('and closes', not await p.query_selector('.zoom[open]'))
+
+        # ---- the board
+        async with page(path='projects/power-supply-board.html') as p:
+            sig = "(()=>{const c=document.querySelector('.turn canvas'),d=c.getContext('2d').getImageData(0,0,1040,650).data;let h=0;for(let i=3;i<d.length;i+=997)h=(h*31+d[i-1]+d[i])>>>0;return h})()"
+            await p.wait_for_function("performance.getEntriesByType('resource').filter(e=>/spin\\//.test(e.name)).length>=58", timeout=40000); await p.wait_for_timeout(800); a = await p.evaluate(sig); bx = await p.locator('.turn').bounding_box(); x, y = bx['x'] + bx['width'] / 2, bx['y'] + bx['height'] / 2
+            await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + 120, y, steps=6); await p.wait_for_timeout(200); await p.mouse.up(); await p.wait_for_timeout(700); c = await p.evaluate(sig); ok('dragging turns the board', a != c)
+            await p.click('[data-t="1"]'); await p.wait_for_timeout(900); d = await p.evaluate(sig); ok('the turn buttons work', c != d); await p.focus('.turn'); await p.keyboard.press('ArrowRight'); await p.wait_for_timeout(800); g = await p.evaluate(sig); ok('the arrow keys work', g != d)
+            await p.fill('.slide input', '100'); await p.wait_for_timeout(2200); ok('the slider takes it apart and names the layers', await p.evaluate("getComputedStyle(document.querySelector('.names')).opacity==='1'") and g != await p.evaluate(sig))
+            await p.fill('.slide input', '0'); await p.wait_for_timeout(2200); ok('and puts it back together', a == await p.evaluate(sig))
+        async with page() as p:
+            await p.wait_for_timeout(600); n = await p.evaluate("performance.getEntriesByType('resource').filter(e=>/spin\\//.test(e.name)).length"); ok('the home page waits to load the turning frames', n == 0, n)
+
+        # ---- motor relay
+        async with page(path='projects/motor-protection-relay.html') as p:
+            async def state(s, t): await p.wait_for_function(f"document.querySelector('.rig').dataset.s==='{s}'", timeout=t)
+            say = lambda: p.inner_text('.say span')
+            await p.click('[data-a=start]'); await state('run', 6000); ok('a normal start does not trip', 'ignored' in await say(), await say()); await p.click('[data-a=mild]'); await state('trip', 9000); ok('a small overload trips at 1.7 s', '1.7 seconds' in await say(), await say())
+            await p.click('[data-a=start]'); await state('run', 6000); await p.click('[data-a=jam]'); await state('trip', 6000); ok('a jam trips at 0.5 s', '0.5 seconds' in await say(), await say()); ok('buttons follow the state', await p.evaluate("document.querySelector('[data-a=jam]').disabled&&!document.querySelector('[data-a=start]').disabled"))
+
+        # ---- reduced motion, no script, phones
+        async with page(reduced_motion='reduce') as p:
+            idx = "[...document.querySelectorAll('.pic')].map(p=>[...p.children].findIndex(x=>x.classList.contains('on')))"; await p.evaluate("document.querySelector('.cards').scrollIntoView({behavior:'instant'})"); await p.wait_for_timeout(1500); a = await p.evaluate(idx); await p.wait_for_timeout(6500); ok('with reduced motion nothing moves by itself', a == await p.evaluate(idx) and await p.evaluate("[...document.querySelectorAll('.pic video')].every(v=>v.paused)"))
+        async with page(java_script_enabled=False) as p: await p.click('.card h3 a >> nth=0'); await p.wait_for_load_state(); ok('without JavaScript a card goes to its page and shows every picture', 'circuit-breaker.html' in p.url and await p.locator('.fr .box >> visible=true').count() == 5)
+        async with page(**phone) as p:
+            await p.locator('.card').nth(0).scroll_into_view_if_needed(); await p.locator('.card h3 a').nth(1).tap(); await p.wait_for_selector(opened); await p.wait_for_timeout(500); r = await p.evaluate("(()=>{const v=document.querySelector('.view').getBoundingClientRect(),b=document.querySelector('.view .vbody');return [v.width,v.height,b.scrollWidth-b.clientWidth]})()"); ok('on a phone the project fills the screen', r[0] == 390 and r[1] == 844 and r[2] <= 0, r)
+            small = await p.evaluate("[...document.querySelectorAll('.view button,.view a,.view input')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.width<24||r.height<24)}).map(e=>e.outerHTML.slice(0,60))"); ok('touch targets are big enough', not small, small[:3])
+
+        # ---- accessibility
+        if AXE:
+            src = open(AXE).read()
+            for path, w, act in [('', 1440, None), ('', 390, None), ('', 1440, 'open')] + [(f'projects/{s}.html', 1440, None) for s in SLUGS] + [('projects/power-supply-board.html', 390, None)]:
+                async with page(w, 900, path, reduced_motion='reduce') as p:
+                    if act: await p.locator('.card h3 a').nth(2).click(); await p.wait_for_selector(opened)
+                    await p.wait_for_timeout(500); await p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)"); await p.evaluate(src); v = await p.evaluate("axe.run(document,{resultTypes:['violations']}).then(r=>r.violations.map(v=>v.id+': '+v.nodes[0].target+' ('+v.nodes.length+')'))"); ok(f'accessibility /{path} {w}{" opened" if act else ""}', not v, v)
+        await b.close()
+    print(f'\n{count - len(fails)} of {count} passed' + (': ' + ', '.join(fails) if fails else '')); sys.exit(bool(fails))
+asyncio.run(main())

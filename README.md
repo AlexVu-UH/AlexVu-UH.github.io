@@ -6,40 +6,41 @@ Personal site for GitHub Pages. Plain HTML, CSS and JavaScript, with no framewor
 
 ```
 index.html               home page
-projects/*.html          one page per project
+projects/*.html          one page per project (the home page opens these in a panel)
 404.html                 page-not-found page
 assets/css/site.css      all styles
-assets/js/site.js        small behaviors: demos, copper map, picture viewer, copy email
-assets/js/scene.js       runs the 3D board (home page and board page)
-assets/js/board.js       builds the 3D board from board.json
-assets/js/board.json     board shapes read from the revision 6.1 manufacturing files
-assets/js/three.min.js   Three.js r188, only the parts this site uses (MIT license)
-assets/fonts/            Mona Sans, cut down to the characters used (OFL license)
-assets/img, assets/video photos, stills and clips
-tools/                   scripts that write the files above
+assets/js/site.js        cycling cards, project panel, picture viewer, board, motor relay demo
+assets/fonts/            Space Grotesk (OFL license)
+assets/img, assets/video photos, renders and clips
+assets/spin/             the board, 40 frames turning (s00 to s39) and 18 coming apart (o01 to o18)
+tools/build.py           all the wording, and the script that writes the pages
+tools/figs.py            the drawings and charts
+tools/photo.py           gets a new photo ready
+tools/check.py           tests
+tools/render/            how the board pictures were made
 ```
 
 ## Change the text
 
-All wording is in `tools/build.py`. Edit it, then run:
+All wording is in `tools/build.py`. The six projects are in the `PROJECTS` list. Edit it, then run:
 
 ```
 python3 tools/build.py
 ```
 
-This rewrites `index.html`, `404.html`, `sitemap.xml` and the pages in `projects/`. If you edit an HTML file by hand, make the same edit in `tools/build.py`, or the next run will undo it.
+This rewrites the pages. If you edit an HTML file by hand, make the same edit in `tools/build.py`, or the next run will undo it.
 
 ## Add a photo
 
 ```
-python3 tools/photo.py ~/Pictures/board.jpg board
+python3 tools/photo.py ~/Pictures/relay.jpg relay-bench 0.5 0.6
 ```
 
-Then add it to that project's `pics([...])` list in `tools/build.py`: name, description for screen readers, caption, and 0.
+The two numbers say which part of the photo to keep in view. Then add this line to the project's `stage` list in `tools/build.py`, and to its `cards` list to show it on the home page:
 
-## Update the board
-
-Export Gerber X2 and drill files from KiCad into a folder, then run `python3 tools/gerber.py FOLDER` (needs the `shapely` package). The colors are one line, `COLORS`, near the top of `assets/js/board.js`.
+```
+ph('c-relay-bench', 'What the photo shows, for screen readers', 'The caption.', 'relay-bench'),
+```
 
 ## Preview and test
 
@@ -48,8 +49,12 @@ python3 -m http.server 8790
 python3 tools/check.py http://localhost:8790/
 ```
 
-`check.py` needs Playwright and Google Chrome. It tries every button, slider and link, the versions without 3D and without JavaScript, the opening at twelve screen sizes, every page at six widths, and an accessibility scan (set `AXE` to the path of `axe.min.js`).
+`check.py` needs Playwright and Google Chrome. It tries the buttons, links, sliders and demos at seven screen sizes, with reduced motion, without JavaScript, and on a phone. Set `AXE` to the path of `axe.min.js` to add an accessibility scan.
+
+## The board pictures
+
+The board is rendered in Blender Cycles from the revision 6.1 manufacturing files (copper, solder mask, silkscreen, drills) and the pick-and-place file. The part shapes are KiCad's own 3D library, by the KiCad library contributors, [CC-BY-SA 4.0 with the KiCad design exception](https://www.kicad.org/libraries/license/). `tools/render` holds the scripts. They keep the folder paths of the computer they ran on, so change those before running them again.
 
 ## Publish
 
-GitHub Pages serves the `main` branch. This design is on `redesign-v4` until it is merged.
+GitHub Pages serves the `main` branch. This design is on `redesign-v5` until it is merged.
