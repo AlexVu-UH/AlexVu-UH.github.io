@@ -154,7 +154,24 @@ def light_cycle():
     return svg(b, 'Top: the ten-step cycle. Road A is red for five steps while road B is green for four and yellow for one, then they swap. Bottom: a clock drives four flip-flops, which feed eight logic gates that set the lights and the next step.')
 
 
-ALL = dict(breaker_loop=breaker_loop, breaker_curve=breaker_curve, relay_trace=relay_trace, relay_loop=relay_loop, relay_curve=relay_curve, buck_waves=buck_waves, load_step=load_step, opamp_circuit=opamp_circuit, game_blocks=game_blocks, light_cycle=light_cycle)
+# (dial setting, current where it tripped) in mA, from the multimeter readings Alex sent on 22 December 2026
+TRIPS = [(50, 54), (100, 102), (150, 148)]
+
+
+def breaker_trips():
+    """Each dial setting: the band it was allowed to trip in, and where it did."""
+    x0, x1, y0, y1 = 118, 616, 326, 48; x = lambda i: x0 + (x1 - x0) * i / 180
+    b = ''.join(f'<line x1="{x(v):.0f}" x2="{x(v):.0f}" y1="{y1}" y2="{y0}" stroke="#e3e8ef" stroke-width="1.5"/>' + T(x(v), y0 + 26, f'{v}', 17, 400, SOFT, 'middle') for v in (0, 50, 100, 150))
+    b += f'<line x1="{x0}" x2="{x1}" y1="{y0}" y2="{y0}" stroke="{INK}" stroke-width="2"/>' + T((x0 + x1) / 2, y0 + 54, 'Current where it tripped, in mA', 18, 500, INK, 'middle') + T(20, 30, 'Dial set to', 18, 500, INK)
+    for i, (s, m) in enumerate(TRIPS):
+        y = y1 + 46 + i * 92
+        b += T(20, y + 7, f'{s} mA', 20, 700) + f'<rect x="{x(.9 * s):.1f}" y="{y - 24}" width="{x(1.1 * s) - x(.9 * s):.1f}" height="48" fill="#d3eadc"/><line x1="{x(s):.1f}" x2="{x(s):.1f}" y1="{y - 24}" y2="{y + 24}" stroke="{GRN}" stroke-width="2.5"/>'
+        b += f'<circle cx="{x(m):.1f}" cy="{y}" r="9" fill="{COP}" stroke="#fff" stroke-width="2"/>' + (T(x(1.1 * s) + 12, y + 7, f'{m} mA', 20, 700, COP) if s < 150 else T(x(.9 * s) - 12, y + 7, f'{m} mA', 20, 700, COP, 'end'))
+    b += f'<rect x="330" y="14" width="22" height="18" fill="#d3eadc"/>' + T(360, 30, 'Allowed', 17, 500, GRN) + f'<circle cx="462" cy="23" r="8" fill="{COP}"/>' + T(478, 30, 'Measured', 17, 500, COP)
+    return svg(b, 'Chart of the measured trip currents. With the dial at 50, 100 and 150 milliamps the breaker tripped at 54, 102 and 148 milliamps. All three are inside the allowed band of plus or minus 10 percent.')
+
+
+ALL = dict(breaker_trips=breaker_trips, breaker_loop=breaker_loop, breaker_curve=breaker_curve, relay_trace=relay_trace, relay_loop=relay_loop, relay_curve=relay_curve, buck_waves=buck_waves, load_step=load_step, opamp_circuit=opamp_circuit, game_blocks=game_blocks, light_cycle=light_cycle)
 
 
 # (frequency in Hz, multimeter reading in V rms) from the lab. The generator was set to 0.300 V peak to peak; Alex believes the circuit got twice that
