@@ -8,6 +8,7 @@ import figs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'https://alexvu-uh.github.io/'
+CV = 'assets/Alex_Vu_Resume.pdf'
 MAIL, LI, GH = 'avu77329@gmail.com', 'https://www.linkedin.com/in/alex-vu-ab5340327/', 'https://github.com/AlexVu-UH'
 SPIN = json.load(open(ROOT + '/assets/spin/frames.json'))
 IC = lambda p, s=2: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{s}" stroke-linecap="square" aria-hidden="true"><path d="{p}"/></svg>'
@@ -42,7 +43,17 @@ def vi(f, poster, w, h, label, cap, sound=False): return dict(k='vid', f=f, post
 def fg(key, cap): return dict(k='fig', key=key, cap=cap)
 def spin(cap): return dict(k='spin', cap=cap)
 def rig(cap): return dict(k='rig', cap=cap)
+def marked(p, marks): return {**p, 'marks': marks}
 def live(key, fallback, cap): return dict(k='live', key=key, fallback=fallback, cap=cap)
+
+
+def marks(s):
+    if 'marks' not in s: return ''
+    return ('<span class="marks" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">' + ''.join(f'<path d="M{x} {y}L{a} {b}"/>' for (x, y), (a, b), _ in s['marks']) + '</svg>'
+            + ''.join(f'<b style="left:{x}%;top:{y}%">{n}</b>' for n, ((x, y), _, _) in enumerate(s['marks'], 1)) + '</span>')
+
+
+def legend(s): return '<ol class="legend">' + ''.join(f'<li>{e(t)}</li>' for *_, t in s['marks']) + '</ol>' if 'marks' in s else ''
 
 
 def frame(s, i, up):
@@ -50,7 +61,7 @@ def frame(s, i, up):
     if k == 'img':
         im = img(s['name'], s['alt'], '(min-width:1000px) 700px, 100vw', up, 'eager' if i == 0 else 'lazy')
         big = f'{up}assets/img/{s["full"] or s["name"]}-{widths(s["full"] or s["name"])[-1]}.webp'
-        body = f'<a class="shot{" clean" if s["clean"] else ""}" href="{big}" data-zoom="{e(s["cap"])}">{im}</a>'
+        body = f'<a class="shot{" clean" if s["clean"] else ""}" href="{big}" data-zoom="{e(s["cap"])}">{im}{marks(s)}</a>'
     elif k == 'vid':
         body = f'<video src="{up}assets/video/{s["f"]}" poster="{up}assets/img/{s["poster"]}" width="{s["w"]}" height="{s["h"]}" controls playsinline preload="none"{"" if s["sound"] else " muted loop"} aria-label="{e(s["alt"])}"></video>'
     elif k == 'fig':
@@ -63,7 +74,7 @@ def frame(s, i, up):
         body = f'<div class="live" data-live="{s["key"]}">{figs.ALL[s["fallback"]]()}</div>'
     else:
         body = f'<div class="rig" data-rig>{figs.relay_trace()}</div>'
-    return f'<li class="fr k-{k}{" on" if i == 0 else ""}"><figure><div class="box">{body}</div><figcaption>{e(s["cap"])}</figcaption></figure></li>'
+    return f'<li class="fr k-{k}{" on" if i == 0 else ""}"><figure><div class="box">{body}</div><figcaption>{e(s["cap"])}{legend(s)}</figcaption></figure></li>'
 
 
 def slide(s, i):
@@ -74,11 +85,17 @@ def slide(s, i):
     return f'<div class="draw{" on" if i == 0 else ""}"' + ('' if i == 0 else ' aria-hidden="true"') + f'>{f}</div>'
 
 
+# number, where the label sits, what it points at (percent of the picture), what it is
+MARKS = [((61, 88), (74.5, 82), 'The LaunchPad reads the signal, times it and decides.'), ((67, 36), (75, 38), 'USB powers it and loads the program.'),
+         ((28, 41), (15, 38), 'Two resistors and a capacitor make a steady test voltage. It stands in for the motor’s current.'), ((33, 53), (17.5, 51), 'The blue wire carries that voltage to the LaunchPad.'),
+         ((28, 65), (17.5, 61.5), 'The green wire brings the LaunchPad’s decision back.'), ((17, 80), (7.5, 73), 'The LED stands in for the motor. On means running, off means tripped.')]
+
+
 # ---------------------------------------------------------------- the six projects
 PROJECTS = [
  dict(slug='circuit-breaker', title='Electronic circuit breaker', when='Fall 2026, team of 5',
   desc='A 12 volt circuit breaker with no moving parts, built by a team of five. Alex Vu drew the schematic and took the test readings.',
-  card='Cuts the power when the current gets too high: slowly for a small overload, right away for a big one. No moving parts.', mine='Schematic and test readings',
+  card='Cuts the power when the current gets too high: slowly for a small overload, right away for a big one. No moving parts.', tag='Team of 5, my part', mine='Schematic and test readings',
   lead='A breaker with no moving parts. It watches the current going to a load and switches it off when the current gets too high: slowly for a small overload, right away for a big one.',
   keys=[('My part', 'Circuit schematic and test readings'), ('Team', '5 people, Fall 2026'), ('Supply', '12 V DC'), ('Chips', 'LM324 and LM339'), ('Trips at', '50 to 150 mA, adjustable')],
   cards=[ph('c-breaker-main', 'The main breadboard, with chips, resistors and many colored jumper wires', ''), ph('c-breaker-lights', '', ''), ph('c-breaker-both', '', '')],
@@ -88,7 +105,7 @@ PROJECTS = [
          fg('breaker_curve', 'When it shuts off, calculated from our schematic. Real trip times were not measured.'),
          ph('c-breaker-lights', 'Close view of a breadboard with a green LED, a red LED and a transistor', 'The indicator board. Green and red LEDs show whether the breaker has tripped.', 'breaker-lights'),
          ph('c-breaker-both', 'Both breadboards joined by jumper wires', 'Both boards wired together.', 'breaker-both')],
-  how=['A household breaker uses a strip that bends as it heats for small overloads, and a magnet for big ones. This one does both jobs with electronics.', 'A 2 Ω resistor turns the load current into a small voltage. Op-amps boost it, then two circuits judge it: one acts at once, the other waits.'],
+  how=['A household breaker uses a strip that bends as it heats for small overloads, and a magnet for big ones. This one does both jobs with analog circuits alone: no processor and no code.', 'A 2 Ω resistor turns the load current into a small voltage. Op-amps boost it, then two circuits judge it: one acts at once, the other waits.'],
   did=['Drew the circuit schematic. My teammates built the breadboards.', 'Took the test readings with a multimeter and checked them against our 10 written specifications.', 'Resized the load resistors to 100 Ω, 5 W after the first ones overheated.'],
   went=['The readings agreed with our calculated and simulated numbers.', 'Without a timer I could not measure trip times well, so I leave them out.'],
   nums=[('Current sensing', '2 Ω resistor: 100 mA gives 0.2 V'), ('Adjustable setting', '50 to 150 mA'), ('Instant trip', 'About 2.6 times the setting (5.04 V against 1.95 V)'), ('Delayed trip', 'About 0.5 s at 1.5 times the setting, 0.25 s at 2 times'), ('Test load', '100 Ω, 5 W, which turns 1.4 W into heat at 12 V')],
@@ -116,21 +133,21 @@ PROJECTS = [
 
  dict(slug='motor-protection-relay', title='Motor protection relay', when='December 2026',
   desc='Overload protection for a small motor on a Texas Instruments LaunchPad. Designed to ignore a normal start and catch a stuck motor. A project by Alex Vu.',
-  card='Shuts a motor off when it is overloaded or stuck, but ignores the surge of a normal start. Try jamming one.', mine='Direction and bench testing',
-  lead='A small controller that watches a motor’s current and shuts the motor off when it is overloaded. By design, a small overload trips in a second or two, and a jam in about half a second.',
-  keys=[('My part', 'Direction and bench testing'), ('When', 'December 2026'), ('Runs on', 'Texas Instruments LaunchPad'), ('Firmware', 'ARM assembly, written with AI')],
+  card='My next step after the team breaker. It shuts off an overloaded or stuck motor, but ignores the surge of a normal start.', tag='Solo project', mine='Direction and bench testing',
+  lead='My own next step after the team circuit breaker. It watches a motor’s current and shuts the motor off when it is overloaded. The rules live in software, so settings change without rewiring, and it follows the kind of trip curve that real protection relays use.',
+  keys=[('Project', 'Solo, December 2026'), ('My part', 'Direction and bench testing'), ('Runs on', 'Texas Instruments LaunchPad'), ('Firmware', 'ARM assembly, written with AI')],
   cards=[ph('c-relay-bench', 'A red Texas Instruments LaunchPad wired to a breadboard with resistors, a capacitor and an LED', ''), ph('c-relay-launchpad', '', ''), ph('c-relay-parts', '', '')],
-  stage=[ph('c-relay-bench', 'A red Texas Instruments LaunchPad wired to a breadboard with resistors, a capacitor and an LED', 'My bench setup: the LaunchPad wired to a breadboard. Resistors stand in for the motor’s current signal.', 'relay-bench'),
+  stage=[marked(ph('c-relay-bench', 'A red Texas Instruments LaunchPad wired to a breadboard with resistors, a capacitor and an LED, with six numbered labels', 'My bench test setup.', 'relay-bench'), MARKS),
          rig('Start the motor, then overload it or jam it. This runs the relay’s own trip curve in real time. It is a simulation, not measured data.'),
          fg('relay_loop', 'The full circuit. So far the LaunchPad part has been tested, with simulated current signals.'),
          fg('relay_curve', 'The rule it follows, a standard curve used in real protection relays. Calculated.'),
          ph('c-relay-launchpad', 'Close view of the red LaunchPad board with jumper wires and a USB cable', 'The LaunchPad that runs the relay.'),
-         ph('c-relay-parts', 'Close view of the breadboard with resistors, a capacitor and a red LED', 'The small parts on the breadboard: resistors, a capacitor and an LED.')],
+         ph('c-relay-parts', 'Close view of the breadboard with resistors, a capacitor and a red LED', 'The test parts: resistors and a capacitor that make the test signal, and the LED that stands in for the motor.')],
   how=['A motor draws a high current for a moment every time it starts, and that is normal. The same current for longer means the motor is stuck.', 'So the relay times the overload. A short surge passes and a lasting one trips it. The higher the current, the sooner it trips.'],
-  did=['Directed an AI assistant that wrote the firmware.', 'Ran it on the board with simulated current signals and checked the results.'],
-  went=['It passed my bench tests: it timed the overloads, tripped and stayed off.', 'It has not run on a real motor yet.'],
-  nums=[('Trip curve', 'IEC standard inverse, a rule used in real protection relays'), ('Small overload, 1.5 times', 'About 1.7 s, calculated'), ('Jam, 3.6 times', 'About 0.5 s, calculated'), ('Bench test', 'Trips at 1.93 s and 1.05 s, timed by the LaunchPad at a slower test setting'), ('Very high current', 'A separate instant trip after three high readings in a row'), ('Current sensing', '0.1 Ω resistor and an amplifier of about 10 times'), ('Backup', 'A 1.6 A fuse. On paper, the relay acts before it')],
-  note=''),
+  did=['Directed an AI assistant that wrote the firmware.', 'Built the test circuit and ran six bench tests with simulated current signals.', 'Compared every trip with the time the curve predicts.'],
+  went=['It tripped at 1.93 s and 1.05 s, both within a few milliseconds of the calculated times.', 'After a trip it stays off, and it refuses a reset for 60 seconds.', 'It has not run on a real motor yet.'],
+  nums=[('Trip curve', 'IEC standard inverse, a rule used in real protection relays'), ('Small overload, 1.5 times', 'About 1.7 s, calculated'), ('Jam, 3.6 times', 'About 0.5 s, calculated'), ('Bench test, 2.05 times', 'Tripped at 1.934 s. Calculated: 1.932 to 1.936 s'), ('Bench test, 3.7 times', 'Tripped at 1.051 s. Calculated: 1.051 to 1.052 s'), ('Very high current', 'A separate instant trip after three high readings in a row'), ('Current sensing', '0.1 Ω resistor and an amplifier of about 10 times'), ('Backup', 'A 1.6 A fuse. On paper, the relay acts before it')],
+  note='The two bench tests ran at a slower test setting and were timed by the LaunchPad itself.'),
 
  dict(slug='op-amp-filter', title='Op-amp filter', when='Spring 2026',
   desc='A high-pass filter built around an LM741 chip and tested from 500 Hz to 500 kHz by Alex Vu.',
@@ -143,13 +160,13 @@ PROJECTS = [
          ph('c-opamp-supply', 'A bench power supply with a color screen', 'The power supply that ran it.', 'opamp-bench')],
   how=['An op-amp is a chip that amplifies signals. Wired with a capacitor and two resistors, it becomes a high-pass filter, which holds back slow signals and boosts fast ones.', 'The corner is where the output reaches about 70% of its full strength.'],
   did=['Built the circuit and measured the output at ten frequencies.', 'Recorded the strength and the delay of the output at each one and compared them with the calculated curve.'],
-  went=['Up to 20 kHz my readings follow the shape of the calculated curve, but about twice as high every time. A constant factor like that points to the input level, not the filter. I have not confirmed it.', 'Above 20 kHz the readings fall away, most likely because the LM741 is a slow chip.'],
+  went=['Up to 20 kHz my readings follow the shape of the calculated curve, at about twice the level. Above that they fall away, most likely because the LM741 is a slow chip.'],
   nums=[('Parts', 'LM741, 10 nF capacitor, 1.5 kΩ and 10 kΩ resistors'), ('Gain', '10 kΩ ÷ 1.5 kΩ, about 6.7 times'), ('Corner', '1 ÷ (2π × 1.5 kΩ × 10 nF), about 10.6 kHz'), ('Strongest reading', '1.30 V RMS at 20 kHz'), ('Related lab', 'Low-pass, high-pass and notch filters on a breadboard')],
   note=''),
 
  dict(slug='basketball-game', title='Basketball arcade game', when='Fall 2026, team project',
   desc='A tabletop basketball game built by a team of students on a Texas Instruments LaunchPad, with a sensor, a buzzer and a moving defender.',
-  card='A tabletop game my team built. A sensor counts baskets while a moving defender gets in the way.', mine='Ideas, materials, wiring guide, building',
+  card='A tabletop game my team built. A sensor counts baskets while a moving defender gets in the way.', tag='Team, my part', mine='Ideas, materials, wiring guide',
   lead='A tabletop arcade game for our microprocessor systems class. A sensor counts your baskets while a motorized defender swings in front of the hoop.',
   keys=[('My part', 'Ideas, materials, wiring guide and building'), ('When', 'Fall 2026, team project'), ('Runs on', 'Texas Instruments LaunchPad'), ('Sensor', 'Infrared')],
   cards=[vi('card-game.mp4', 'c-v-game-640.webp', 640, 400, '', ''), ph('c-game-cabinet', '', ''), ph('c-game-inside', '', ''), ph('c-game-finished', '', '')],
@@ -164,7 +181,7 @@ PROJECTS = [
 
  dict(slug='traffic-light-controller', title='Traffic light controller', when='Spring 2026, solo',
   desc='Two sets of traffic lights run by basic logic chips on a breadboard, with no microcontroller. A project by Alex Vu.',
-  card='Runs two sets of traffic lights with basic logic chips and no microcontroller.', mine='All of it',
+  card='Runs two sets of traffic lights with basic logic chips and no microcontroller.', tag='Solo project', mine='Logic, wiring and testing',
   lead='Two sets of lights for a two-way intersection, run by basic logic chips on a breadboard with no microcontroller. It steps through ten stages at about once a second, so every change is easy to see.',
   keys=[('When', 'Spring 2026, solo project'), ('Memory', '4 flip-flops'), ('Logic', '1 XOR gate and 7 AND gates'), ('Speed', 'About 1 step per second')],
   cards=[vi('card-lights.mp4', 'c-v-lights-640.webp', 640, 400, '', ''), ph('c-lights-close', '', ''), ph('c-lights-photo', '', '')],
@@ -219,10 +236,10 @@ def header(up, home):
             f'<nav aria-label="Main"><a href="{h}#projects">Projects</a><a href="{h}#experience">Experience</a><a href="{h}#skills">Skills</a><a href="{h}#contact">Contact</a></nav></div></header>\n')
 
 
-def contact():
+def contact(up=''):
     return f'''<section class="contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
-<div><h2 id="contact-h">Hiring interns or co-ops?</h2><p>I would like to hear from you. Email is the fastest way to reach me.</p></div>
-<div class="acts"><a class="btn" href="mailto:{MAIL}">{MAIL}</a><button type="button" class="btn line" data-copy="{MAIL}">Copy</button><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div>
+<div><h2 id="contact-h">Get in touch</h2><p>Email is the fastest way to reach me.</p></div>
+<div class="acts"><a class="btn" href="mailto:{MAIL}">{MAIL}</a><button type="button" class="btn line" data-copy="{MAIL}">Copy</button><a class="btn line" href="{up}{CV}">Resume</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div>
 </div></section>
 <footer class="wrap foot"><span>© 2026 Alex Vu</span><a href="#top">Back to top</a></footer>
 </body>
@@ -251,14 +268,14 @@ def project(i):
 {project_body(p, "../")}
 <nav class="pn" aria-label="Other projects"><a href="{a["slug"]}.html"><span>Previous</span>{e(a["title"])}</a><a href="{b["slug"]}.html"><span>Next</span>{e(b["title"])}</a></nav>
 </main>
-''' + contact()
+''' + contact('../')
     open(f'{ROOT}/projects/{p["slug"]}.html', 'w').write(glue(out))
 
 
 # ---------------------------------------------------------------- home
 def card(p):
     return f'''<li class="card"><div class="pic" data-cycle>{"".join(slide(s, i) for i, s in enumerate(p["cards"]))}</div>
-<div class="txt"><h3>{link(p["slug"], e(p["title"]))}</h3><p>{e(p["card"])}</p><p class="mine"><span>My part</span> {e(p["mine"])}</p></div></li>
+<div class="txt"><h3>{link(p["slug"], e(p["title"]))}</h3><p>{e(p["card"])}</p><p class="mine"><span>{e(p.get("tag", "My part"))}</span> {e(p["mine"])}</p></div></li>
 '''
 
 
@@ -266,21 +283,22 @@ def home():
     person = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Alex Vu", "url": URL, "email": MAIL, "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Houston"}, "knowsAbout": ["Power systems", "Circuit protection", "Power electronics", "Digital logic"], "sameAs": [LI, GH]})
     ws = widths('board')
     out = head('Alex Vu, electrical engineering student, University of Houston',
-               'Electrical engineering student at the University of Houston, open to internships and co-ops. Power systems, circuit design, simulation and bench testing.', '',
+               'Electrical engineering student at the University of Houston. Power systems, circuit design, simulation and bench testing.', '',
                extra=f'<link rel="preload" as="image" href="assets/img/board-{ws[-1]}.webp" imagesrcset="{", ".join(f"assets/img/board-{w}.webp {w}w" for w in ws)}" imagesizes="(min-width:900px) 680px, 100vw" fetchpriority="high">\n<script type="application/ld+json">{person}</script>\n')
     out += header('', True)
     sk = [('Board design in KiCad, simulation in LTspice', [('power-supply-board', 'Power supply board')]), ('Overcurrent protection', [('circuit-breaker', 'Circuit breaker'), ('motor-protection-relay', 'Motor relay')]),
           ('Microcontroller wiring and testing', [('motor-protection-relay', 'Motor relay'), ('basketball-game', 'Basketball game')]), ('Op-amp circuits', [('circuit-breaker', 'Circuit breaker'), ('op-amp-filter', 'Op-amp filter')]),
-          ('Bench testing with an oscilloscope and multimeter', [('op-amp-filter', 'Op-amp filter'), ('circuit-breaker', 'Circuit breaker')]), ('Digital logic', [('traffic-light-controller', 'Traffic light controller')])]
-    skills = ''.join(f'<li><h3>{e(a)}</h3><p>{" ".join(link(k, e(t)) for k, t in b)}</p></li>' for a, b in sk)
+          ('Bench testing with an oscilloscope and multimeter', [('op-amp-filter', 'Op-amp filter'), ('circuit-breaker', 'Circuit breaker')]), ('Digital logic', [('traffic-light-controller', 'Traffic light controller')]),
+          ('CAD', 'Fusion 360, Inventor, AutoCAD'), ('Programming', 'C, MATLAB, a little Python'), ('Also', 'Soldering, Excel')]
+    skills = ''.join(f'<li><h3>{e(a)}</h3><p>{e(b) if isinstance(b, str) else " ".join(link(k, e(t)) for k, t in b)}</p></li>' for a, b in sk)
     out += f'''<main id="main">
 <section class="hero" id="top" aria-label="Introduction"><div class="wrap">
 <div class="hello"><h1>Alex Vu</h1>
 <p>Electrical engineering student at the University of Houston, focused on power systems. I design circuits, simulate them and test them on the bench.</p>
-<div class="acts"><a class="btn" href="mailto:{MAIL}">Email me</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div></div>
+<div class="acts"><a class="btn" href="{CV}">Resume</a><a class="btn line" href="mailto:{MAIL}">Email</a><a class="btn line" href="{LI}" rel="noopener">LinkedIn</a><a class="btn line" href="{GH}" rel="noopener">GitHub</a></div></div>
 <figure class="board"><div class="spin" data-spin="assets/spin/" data-n="{SPIN["spin"]}" data-m="0"><div class="turn">{img("board", "The power supply board Alex designed: a green circuit board with two green screw terminals, a large black coil and rows of tiny parts", "(min-width:900px) 680px, 100vw", "", "eager")}</div></div>
 <figcaption><span class="drag">Drag to turn it. </span>{link("power-supply-board", "My 12 V to 5 V power board")}</figcaption></figure>
-<dl class="facts"><div><dt>GPA to Spring 2026</dt><dd>3.75</dd></div><div><dt>Dean’s List</dt><dd>Fall 2024–Spring 2026</dd></div><div><dt>Graduating</dt><dd>May 2028</dd></div><div><dt>Open to</dt><dd>Internships and co-ops</dd></div></dl>
+<dl class="facts"><div><dt>GPA to Spring 2026</dt><dd>3.75</dd></div><div><dt>Dean’s List</dt><dd>Fall 2024–Spring 2026</dd></div><div><dt>Graduating</dt><dd>May 2028</dd></div></dl>
 </div></section>
 
 <section class="sec wrap" id="projects" aria-labelledby="projects-h">
@@ -305,7 +323,6 @@ def home():
 <section class="sec wrap" id="skills" aria-labelledby="skills-h">
 <h2 id="skills-h">Skills, and where I used them</h2>
 <ul class="skills">{skills}</ul>
-<p class="also">I also use C, MATLAB, Excel and a little Python, and I solder.</p>
 </section>
 </main>
 ''' + contact()
