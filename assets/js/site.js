@@ -219,7 +219,7 @@
   /* ------------------------------------------------ drawings you can drag. Each scene has a slider, draws on a 640 x 330 sheet and steps in real time. */
   const INK = '#0f1b2d', SOFT = '#566074', BLUE = '#1d4ed8', RED = '#c62f24', GREEN = '#13804a', AMBER = '#e09a26', LINE = '#c9d1dd';
   const SCENES = {
-    /* Breaker: t = 0.25 / (M - 1) from the schematic, instant above 2.59 times the setting. Shown three times slower. */
+    /* Breaker: t = 0.21 / (M - 1) from the schematic (the timer rests about 0.3 V above its 1.95 V level), instant above 2.59 times the setting. Shown three times slower. */
     breaker() {
       const SET = 100, INST = 2.59; let mA = 70, f = 0, off = false, phase = 0; const loop = [[70, 45], [570, 45], [570, 285], [70, 285]], per = 2 * (500 + 240);
       const at = d => { d = ((d % per) + per) % per; for (const [i, L] of [500, 240, 500, 240].entries()) { if (d < L) { const [x0, y0] = loop[i], [x1, y1] = loop[(i + 1) % 4]; return [x0 + (x1 - x0) * d / L, y0 + (y1 - y0) * d / L]; } d -= L; } return loop[0]; };
@@ -227,7 +227,7 @@
         label: 'Current', min: 0, max: 400, step: 5, value: 70, button: 'Reset', aria: 'Drawing of the breaker circuit: a 12 volt supply, a lamp as the load, the sensing resistor and the transistor switch, with dots moving at the speed of the current',
         out: v => v + ' mA', input(v, ui) { mA = v; if (!off) ui.say(mA > SET ? 'count' : 'run', mA > SET ? 'Overload: the timer is running' : mA ? 'Normal current: stays on' : 'No current'); },
         press(ui) { off = false; f = 0; ui.set(70); }, busy: () => !off && mA > 0,
-        tick(dt, ui) { if (off) return; const m = mA / SET; phase += mA * dt * .9; if (m >= INST) { off = true; f = 1; ui.say('trip', 'Big overload: shut off right away', true); } else if (m > 1) { const t = .25 / (m - 1); f += dt / (t * 3); if (f >= 1) { f = 1; off = true; ui.say('trip', `Small overload: shut off after ${t < 1 ? t.toFixed(2) : t.toFixed(1)} s`, true); } } else f = Math.max(0, f - dt * 2); },
+        tick(dt, ui) { if (off) return; const m = mA / SET; phase += mA * dt * .9; if (m >= INST) { off = true; f = 1; ui.say('trip', 'Big overload: shut off right away', true); } else if (m > 1) { const t = .21 / (m - 1); f += dt / (t * 3); if (f >= 1) { f = 1; off = true; ui.say('trip', `Small overload: shut off after ${t < 1 ? t.toFixed(2) : t.toFixed(1)} s`, true); } } else f = Math.max(0, f - dt * 2); },
         draw(c, T) {
           const live = off ? 0 : mA; c.lineWidth = 4; c.strokeStyle = INK; c.strokeRect(70, 45, 500, 240);
           if (live) { c.fillStyle = AMBER; for (let d = phase % 37; d < per; d += 37) { const [x, y] = at(d); c.beginPath(); c.arc(x, y, 5.5, 0, 7); c.fill(); } }

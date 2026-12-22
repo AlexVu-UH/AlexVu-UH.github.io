@@ -44,15 +44,21 @@ def axes(x0, x1, y0, y1, xt, yt, xl, yl):
     return b + T((x0 + x1) / 2, y0 + 54, xl, 18, 500, INK, 'middle') + T(x0 - 44, y1 - 18, yl, 18, 500, INK)
 
 
+# (current as a multiple of the trip current, seconds until it shut off), read with an oscilloscope, from the team's report
+TIMES = [(1.2, 1.03), (1.5, .45), (2, .22), (3, .0004), (3.5, .00032)]
+
+
 def breaker_curve():
     x0, x1, y0, y1 = 66, 616, 326, 48; sx = lambda m: x0 + (x1 - x0) * m / 4; sy = lambda t: y0 - (y0 - y1) * t / 2
-    pts = [(m / 100, .25 / (m / 100 - 1)) for m in range(113, 260)]
+    pts = [(m / 100, .21 / (m / 100 - 1)) for m in range(110, 260)]
     b = f'<rect x="{sx(2.59):.0f}" y="{y1}" width="{x1 - sx(2.59):.0f}" height="{y0 - y1}" fill="#fbe9e7"/><rect x="{x0}" y="{y1}" width="{sx(1) - x0:.0f}" height="{y0 - y1}" fill="#e8f3ec"/>'
     b += axes(x0, x1, y0, y1, [(sx(m), f'{m}×') for m in (1, 2, 3, 4)], [(sy(t), f'{t:g} s') for t in (.5, 1, 1.5, 2)], 'Current, compared with the setting', 'Time before it shuts off')
     b += f'<path d="M{"L".join(f"{sx(m):.1f} {sy(t):.1f}" for m, t in pts if t < 2)}L{sx(2.59):.1f} {y0}" fill="none" stroke="{BLUE}" stroke-width="4.5" stroke-linejoin="round"/>'
+    b += ''.join(f'<circle cx="{sx(m):.1f}" cy="{sy(t):.1f}" r="8" fill="{COP}" stroke="#fff" stroke-width="2"/>' for m, t in TIMES)
+    b += f'<path d="M330 24H358" stroke="{BLUE}" stroke-width="4.5"/>' + T(366, 30, 'Calculated', 17, 500, BLUE) + f'<circle cx="482" cy="24" r="8" fill="{COP}"/>' + T(498, 30, 'Measured', 17, 500, COP)
     b += T(sx(.5), y1 + 128, 'Stays on', 20, 700, GRN, 'middle') + T(sx(1.36), y1 + 96, 'Small overload:', 19, 700) + T(sx(1.36), y1 + 119, 'waits, then', 19, 400) + T(sx(1.36), y1 + 142, 'shuts off', 19, 400)
     b += T(sx(3.3), y1 + 96, 'Over 2.6×:', 20, 700, RED, 'middle') + T(sx(3.3), y1 + 119, 'off right away', 19, 400, RED, 'middle')
-    return svg(b, 'Chart of current against time. Below the setting the breaker stays on. A small overload shuts off after a delay that gets shorter as the current rises. Above about 2.6 times the setting it shuts off right away.')
+    return svg(b, 'Chart of current against time. Below the setting the breaker stays on. A small overload shuts off after a delay that gets shorter as the current rises. Above about 2.6 times the setting it shuts off right away. Five measured points sit close to the line: 1.03, 0.45 and 0.22 seconds at 1.2, 1.5 and 2 times, and under half a millisecond at 3 and 3.5 times.')
 
 
 # ---------------------------------------------------------------- motor relay
