@@ -102,6 +102,7 @@ PROJECTS = [
   stage=[ph('c-breaker-main', 'The main breadboard, with chips, resistors and many colored jumper wires', 'The main circuit, built on a breadboard.', 'breaker-main'),
          live('breaker', 'breaker_curve', 'Drag the current up. A small overload runs for a moment, a big one is cut right away. Calculated from our schematic with the setting at 100 mA, and shown three times slower.'),
          fg('breaker_loop', 'How it decides. The same current signal goes to a fast path and a slow path.'),
+         ph('c-breaker-schematic', 'Schematic of the breaker. A 2 ohm resistor sits between the load and the transistor switch. An LM324 stage boosts its voltage 2.14 times, a 10 kilohm dial sets the trip level, and a second stage boosts it 13 times. An LM339 trips at once above 5.04 volts. An LM324 timer and a second LM339 trip after a delay above 1.95 volts. Both feed a latch that turns the switch off.', 'The main circuit, redrawn from our iCircuit file. The latch is shown as one block and a few small parts are left out.', 'breaker-schematic', True),
          fg('breaker_curve', 'When it shuts off, calculated from our schematic. Real trip times were not measured.'),
          ph('c-breaker-lights', 'Close view of a breadboard with a green LED, a red LED and a transistor', 'The indicator board. Green and red LEDs show whether the breaker has tripped.', 'breaker-lights'),
          ph('c-breaker-both', 'Both breadboards joined by jumper wires', 'Both boards wired together.', 'breaker-both')],

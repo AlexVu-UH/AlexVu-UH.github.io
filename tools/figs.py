@@ -29,13 +29,13 @@ def svg(body, label, vb='0 0 640 400', cls='fig'):
 # ---------------------------------------------------------------- circuit breaker
 def breaker_loop():
     b = T(20, 34, 'Power path', 17, 500, SOFT)
-    b += A('0,92 24,92') + B(24, 50, 158, 84, 'Load', 'what it protects') + A('182,92 240,92') + B(240, 50, 158, 84, 'Transistor', 'the switch', RED) + A('398,92 456,92') + B(456, 50, 160, 84, '2 Ω resistor', 'senses current')
-    b += A('536,134 536,214', BLUE) + B(456, 216, 160, 116, 'LM324', 'op-amps boost|the signal', BLUE)
-    b += A('456,240 428,240', BLUE) + A('456,308 428,308', BLUE)
-    b += B(196, 200, 232, 64, 'Big overload', 'comparator: off right away', INK, '#fff', 19) + B(196, 278, 232, 64, 'Small overload', 'timer: off after a delay', INK, '#fff', 19)
-    b += A('196,232 120,232 120,310', RED, end=False) + A('196,310 120,310', RED, end=False) + A('120,232 120,168 319,168 319,136', RED) + T(108, 276, 'Trip', 20, 700, RED, 'end')
+    b += A('0,92 24,92') + B(24, 50, 158, 84, 'Load', 'what it protects') + A('182,92 240,92') + B(240, 50, 160, 84, '2 Ω resistor', 'senses current') + A('400,92 458,92') + B(458, 50, 158, 84, 'Transistor', 'the switch', RED)
+    b += A('320,134 320,168 104,168 104,214', BLUE) + B(24, 216, 160, 116, 'LM324', 'op-amps boost|the signal', BLUE)
+    b += A('184,240 212,240', BLUE) + A('184,308 212,308', BLUE)
+    b += B(214, 200, 232, 64, 'Big overload', 'comparator: off right away', INK, '#fff', 19) + B(214, 278, 232, 64, 'Small overload', 'timer: off after a delay', INK, '#fff', 19)
+    b += A('446,232 537,232', RED, end=False) + A('446,310 537,310 537,136', RED) + T(550, 230, 'Trip', 20, 700, RED)
     b += T(320, 380, 'Current is sensed, boosted, judged two ways, then cut.', 18, 400, SOFT, 'middle')
-    return svg(b, 'Diagram of the circuit breaker. Current flows through the load, a transistor switch and a 2 ohm resistor. Op-amps boost the resistor voltage. A comparator trips right away on a big overload and a timer trips after a delay on a small one. Either one opens the transistor.')
+    return svg(b, 'Diagram of the circuit breaker. Current flows through the load, a 2 ohm resistor and a transistor switch. Op-amps boost the resistor voltage. A comparator trips right away on a big overload and a timer trips after a delay on a small one. Either one opens the transistor.')
 
 
 def axes(x0, x1, y0, y1, xt, yt, xl, yl):
