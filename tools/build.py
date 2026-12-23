@@ -330,7 +330,7 @@ def home():
 <li><i aria-hidden="true">SPD</i><div><h3>Co-Founder and Technician</h3><p class="at">Sienna Pro Detail, Houston, TX<br>Sep 2020 to Mar 2022</p></div><p>I co-founded and ran a small car detailing business, with scheduling and inventory systems that supported 3 or more vehicles a week, and handled customers and daily operations.</p></li>
 </ul>
 <ul class="orgs">
-<li><img src="assets/img/logo-shpe-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>SHPE at the University of Houston</h3><p>Member of the Society of Hispanic Professional Engineers. I help set up chapter events, and I went to the 2026 SHPE National Convention in Indianapolis.</p></div>{trip()}</li>
+<li><img src="assets/img/logo-shpe-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>SHPE at the University of Houston</h3><p>Member of the Society of Hispanic Professional Engineers, and on its MemberSHPE committee. I help set up chapter events, and I went to the 2026 SHPE National Convention in Indianapolis.</p></div>{trip()}</li>
 <li><img src="assets/img/logo-aiche-uh.webp" width="150" height="150" alt="" loading="lazy"><div><h3>AIChE at the University of Houston</h3><p>Member of the American Institute of Chemical Engineers student chapter, and a regular at its events.</p></div></li>
 </ul>
 </section>
