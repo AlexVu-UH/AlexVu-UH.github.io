@@ -52,7 +52,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .pic>.on{opacity:1;visibility:visible;transition:opacity .7s}.draw{background:#fafbfd;padding:3%}.draw svg{width:100%;height:100%}
 .segs{position:absolute;inset:auto 0 0;display:flex;gap:4px;padding:8px;z-index:2;pointer-events:none}
 .segs i{flex:1;height:4px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(15,27,45,.16);overflow:hidden}.segs i b{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 0;transform:scaleX(0)}
-.segs i.past b{transform:none}.segs i.now b{animation:fill var(--t,5s) linear forwards}.still .segs i.now b{animation:none;transform:none}.wait .segs i.now b{animation-play-state:paused}@keyframes fill{to{transform:none}}
+.segs i.past b{transform:none}.segs i.now b{animation:fill var(--t,5s) linear forwards}.btn[hidden]{display:none}.wait .segs i.now b{animation-play-state:paused}@keyframes fill{to{transform:none}}
 .flip{position:absolute;top:0;bottom:0;margin:auto 0;width:2.5rem;height:2.5rem;padding:.55rem;border:0;background:rgba(255,255,255,.94);color:var(--ink);z-index:4;opacity:0;transition:opacity .15s}.flip[data-d="-1"]{left:0}.flip[data-d="1"]{right:0}
 .txt{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.05rem}.txt h3{font-size:1.28rem}.txt h3 a{text-decoration:none}.txt h3 a::after{content:"";position:absolute;inset:0;z-index:3}
 .txt p{margin-top:.4rem;color:var(--ink2);font-size:1rem;line-height:1.45}.txt .mine{margin-top:auto;padding-top:.75rem}.txt .mine p{margin-top:.15rem;color:var(--ink);font-size:.95rem;line-height:1.4}.mine span{color:var(--soft);margin-right:.35rem}
@@ -159,3 +159,4 @@ body{font-size:1rem}.top .wrap{height:3.3rem}.me{font-size:1.05rem}.top nav{marg
 ::view-transition-group(shot){animation-duration:.34s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media print{.top,.segs,.flip,.thumbs,.slide,.zoomer,[data-pause]{display:none!important}.cards{grid-template-columns:1fr 1fr}.card{break-inside:avoid}.contact{background:none;color:inherit}.contact p{color:inherit}}
 @media (forced-colors:active){.segs i b,.cols li::before,.led,.bar b i{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.pic>*{transition:none!important}}

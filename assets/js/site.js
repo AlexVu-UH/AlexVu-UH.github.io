@@ -25,14 +25,14 @@
   });
 
   /* ------------------------------------------------ project cards that cycle through their pictures */
-  let paused = still;
+  let paused = false;   // pictures change for everyone; Pause stops them
   const cycles = $$('[data-cycle]').map((pic, n) => {
     const small = pic.clientWidth < 240; if (small) $$('.draw', pic).forEach(d => { if (!d.classList.contains('on')) d.remove(); });   // drawings are too small to read there
     const items = [...pic.children], segs = Object.assign(document.createElement('div'), { className: 'segs' }); let i = 0, seen = false, over = false, on = false;
     segs.setAttribute('aria-hidden', 'true'); segs.innerHTML = '<i><b></b></i>'.repeat(items.length); pic.append(segs);
     const bars = [...segs.children];
     const load = el => { if (!el) return; if (el.dataset.srcset) { el.sizes = el.sizes; el.srcset = el.dataset.srcset; delete el.dataset.srcset; } if (el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; } };
-    const video = () => { const v = items[i]; if (v.tagName !== 'VIDEO') return; if (on && seen) v.play().catch(() => {}); else v.pause(); };
+    const video = () => { const v = items[i]; if (v.tagName !== 'VIDEO') return; if (on && seen && !still) v.play().catch(() => {}); else v.pause(); };
     const hold = () => { pic.classList.toggle('wait', !on || !seen || over); video(); };
     const show = k => {
       const was = items[i]; i = (k + items.length) % items.length; const el = items[i]; load(el); load(items[(i + 1) % items.length]);
@@ -49,14 +49,13 @@
     card.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (items.length > 1 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.6) { slid = true; show(i + (dx < 0 ? 1 : -1)); } }, { passive: true });
     card.addEventListener('click', e => { if (slid) { slid = false; e.preventDefault(); e.stopPropagation(); } }, true);
     new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) load(items[(i + 1) % items.length]); hold(); }, { threshold: .4 }).observe(pic);
-    if (still) pic.classList.add('still');
     /* start the cards a moment apart, so they never all change at once */
-    setTimeout(() => { load(items[i]); show(i); on = !still && !paused; hold(); }, 250 + n * 750);
+    setTimeout(() => { load(items[i]); show(i); on = !paused; hold(); }, 250 + n * 750);
     return { set(v) { on = v; hold(); } };
   });
   for (const a of $$('.trip a')) a.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); enlarge(a); } });
   const pause = $('[data-pause]');
-  if (pause && cycles.length && !still) {
+  if (pause && cycles.length) {
     pause.hidden = false;
     pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Play pictures' : 'Pause pictures'; cycles.forEach(c => c.set(!paused)); });
   }
